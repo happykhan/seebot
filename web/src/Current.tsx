@@ -346,13 +346,58 @@ const languages: Record<string, string> = {
   rust: 'Rust',
 }
 
+const quickChecks = [
+  { label: 'Help exits zero', metric: behaviour[1] },
+  { label: 'Version text', metric: behaviour[2] },
+  { label: 'Unknown option exits nonzero', metric: behaviour[3] },
+]
+
+function Indicator({ tool, metric }: { tool: Tool; metric: Metric }) {
+  const result = metric.measure(tool)
+  const marker = help.includes(metric) || metric.id === 'version' || metric.id === 'text'
+  if (metric.id === 'noargs' && result !== null) return <span>{state(result)}</span>
+  if (result === null) return <span className="signal unknown">Unassessed</span>
+  if (result) return <span className="signal met">{marker ? 'Match' : 'Met'}</span>
+  return marker ? (
+    <span className="signal review">No match</span>
+  ) : (
+    <span className="signal unmet">Unmet</span>
+  )
+}
+
+function Key() {
+  return (
+    <div className="signal-key">
+      <span className="signal met">Met or matched</span>
+      <span className="signal review">No text match · review</span>
+      <span className="signal unmet">Check unmet</span>
+      <span className="signal unknown">Unassessed</span>
+    </div>
+  )
+}
+
+function QuickChecks({ tool }: { tool: Tool }) {
+  return (
+    <span className="quick-checks">
+      {quickChecks.map(({ label, metric }) => (
+        <span key={metric.id}>
+          <span className="check-name">{label}</span>
+          <Indicator tool={tool} metric={metric} />
+        </span>
+      ))}
+    </span>
+  )
+}
+
 function Results({ tool, rows }: { tool: Tool; rows: Metric[] }) {
   return (
     <dl className="result-list">
       {rows.map((m) => (
         <div key={m.id}>
           <dt>{m.title}</dt>
-          <dd>{state(m.measure(tool))}</dd>
+          <dd>
+            <Indicator tool={tool} metric={m} />
+          </dd>
         </div>
       ))}
     </dl>
@@ -483,9 +528,12 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
                   </dt>
                   <dd>
                     {doc[k] === 'NO_MATCH' ? (
-                      'No match'
+                      <span className="signal review">No match</span>
                     ) : (
-                      <a href={`${doc.commit.replace('/commit/', '/blob/')}/README.md#L${doc[k]}`}>
+                      <a
+                        className="signal met"
+                        href={`${doc.commit.replace('/commit/', '/blob/')}/README.md#L${doc[k]}`}
+                      >
                         Line {doc[k]}
                       </a>
                     )}
@@ -495,7 +543,9 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
             </dl>
           </>
         ) : (
-          <p>No verified root README.md screen available for this revision.</p>
+          <p className="signal unknown">
+            No verified root README.md screen available for this revision.
+          </p>
         )}
         {s && (
           <p>
@@ -716,6 +766,19 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           )}{' '}
           · <a href={repo}>Project repository</a>
         </p>
+        {tool && (
+          <div className="report-checks">
+            <QuickChecks tool={tool} />
+            <Key />
+            <button
+              onClick={() =>
+                jump(sections.findIndex(([title]) => title === 'Command-line usability'))
+              }
+            >
+              View command evidence
+            </button>
+          </div>
+        )}
         <select
           aria-label="Jump to report section"
           value=""
@@ -830,12 +893,31 @@ export function Software({ id }: { id?: string }) {
           ` · ${stewardshipOnly.length} with stewardship evidence only`}
       </p>
       {metric && <h2>{metric.title}</h2>}
+      {tools.length > 0 && metric?.id !== 'noargs' && <Key />}
+      {!metric && tools.length > 0 && (
+        <div aria-hidden="true" className="directory-head">
+          <span>Software</span>
+          <span>Command</span>
+          <span>Language</span>
+          <span>Version</span>
+          <span className="quick-checks">
+            {quickChecks.map((c) => (
+              <span key={c.label}>{c.label}</span>
+            ))}
+          </span>
+        </div>
+      )}
       {tools.map((t) => (
-        <a className="tool-row" key={t.project} href={`#/software/${t.project}${suffix}`}>
+        <a
+          className={`tool-row${metric ? '' : ' with-checks'}`}
+          key={t.project}
+          href={`#/software/${t.project}${suffix}`}
+        >
           <strong>{t.name}</strong>
           <code>{t.command}</code>
           <span>{t.language}</span>
-          <span>{metric ? state(metric.measure(t)) : t.version}</span>
+          <span>{metric ? <Indicator tool={t} metric={metric} /> : t.version}</span>
+          {!metric && <QuickChecks tool={t} />}
         </a>
       ))}
       {stewardshipOnly.length > 0 && (

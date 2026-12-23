@@ -267,6 +267,134 @@
 .result-list dd {
   font-size: 14px;
   font-weight: 600;
+  flex-shrink: 0;
+}
+.signal::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: 0.02em;
+  background: var(--neutral);
+}
+.signal.met::before {
+  background: var(--positive);
+}
+.signal.unmet::before {
+  background: var(--negative);
+}
+.signal.review::before {
+  background: #f1c232;
+  box-shadow: inset 0 0 0 1px #946b14;
+}
+.signal-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 16px 0;
+}
+.quick-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 8px;
+  font-size: 13px;
+}
+.quick-checks > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.quick-checks .signal,
+.tool-row .signal {
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+}
+.report-checks .quick-checks {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  color: var(--muted);
+}
+.report-checks .signal {
+  font-size: 15px;
+}
+.report-checks .signal-key {
+  margin: 12px 0 0;
+}
+.report-checks button {
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.tool-row.with-checks,
+.directory-head {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.65fr 0.65fr 3fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.directory-head {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  align-items: end;
+}
+.directory-head .quick-checks {
+  align-items: end;
+}
+.tool-row.with-checks span:last-child {
+  text-align: left;
+}
+@media (min-width: 981px) {
+  .tool-row .check-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 980px) {
+  .directory-head {
+    display: none;
+  }
+  .tool-row.with-checks {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  .tool-row.with-checks :is(code, span:nth-child(4)) {
+    text-align: right;
+  }
+  .tool-row .quick-checks {
+    grid-column: 1/-1;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .quick-checks {
+    display: block;
+  }
+  .quick-checks > span {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 0;
+    gap: 12px;
+  }
+  .quick-checks .signal {
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+  .signal-key {
+    gap: 6px 13px;
+  }
 }
 .guidance-checklist header {
   display: flex;
