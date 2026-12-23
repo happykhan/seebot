@@ -60,6 +60,31 @@ test('Stewardship figures and records', async ({ page: p }) => {
   await expect(p.locator('.replies .stack-row').last()).toContainText('62.2%')
   await expect(p.locator('.year-five')).toContainText('18 (49%)')
   await check(p, 'study')
+  const plot = p.locator('.scatter')
+  const points = plot.locator('.point')
+  expect(
+    await points.evaluateAll(
+      (nodes) =>
+        new Set(
+          nodes.map((node) => {
+            const style = getComputedStyle(node, '::before')
+            return [style.width, style.height, style.backgroundColor].join()
+          }),
+        ).size,
+    ),
+  ).toBe(1)
+  await expect(plot.locator('.point-label')).toHaveCount(0)
+  const figure = plot.locator('xpath=ancestor::section[1]')
+  await expect(figure).not.toContainText(/pandaseq|sambamba/i)
+  await expect(figure).toContainText('82.7%')
+  if (shots) await figure.screenshot({ path: `${shots}/downloads-${p.viewportSize()?.width}.png` })
+  const point = plot.getByRole('button', { name: /^pandaseq:/i })
+  if (test.info().project.use.isMobile) await point.tap()
+  else await point.click()
+  await expect(p.locator('.point-details')).toContainText('164,325')
+  await p.getByText('Clear selection').click()
+  await points.first().press('Enter')
+  await expect(p.locator('.point-details a').first()).toHaveText('bactopia')
   await p.goto('./#/software/fastp')
   await p.getByText('Stewardship record').click()
   await expect(p.getByRole('heading', { name: 'fastp stewardship' })).toBeVisible()

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Copy, dateLabel, useParams } from './common'
 import data from './study.json'
 import './study.css'
@@ -163,30 +163,23 @@ function Publication() {
   )
 }
 
-const labels: Record<string, string> = {
-  bedtools: 'BEDTools',
-  bamtools: 'BamTools',
-  pandaseq: 'PANDAseq',
-  sambamba: 'Sambamba',
-  kraken: 'Kraken',
-  bfc: 'BFC',
-}
 function Downloads() {
+  const [selection, select] = useState<Project[]>([])
   const groups = bands.map((b) => projects.filter((p) => p.band === b).map((p) => p.downloads))
   const x = (m: number) => `${(100 * m) / 144}%`
   const y = (n: number) => `${(100 * Math.log(3300000 / n)) / Math.log(3300000 / 20)}%`
   return (
     <>
       <p>
-        Eleven projects had no observed activity for at least five years. PANDAseq accounted for{' '}
-        <strong>164,325 of their 188,789 downloads</strong>. Six others each exceeded 1,000.
+        The 27 projects with no observed activity for at least two calendar years recorded 298,440
+        downloads. Two packages accounted for <strong>82.7% of those downloads</strong>.
       </p>
       <figure>
         <b>Annual Bioconda downloads (log scale)</b>
         <div
           className="scatter"
-          role="img"
-          aria-label="Annual downloads against months since last public activity, one point per project. Exact values follow in Project records."
+          role="group"
+          aria-label="Annual downloads by months since last observed activity. Select a point for project details."
         >
           {[100, 1000, 10000, 100000, 1000000].map((n) => (
             <span className="horizontal" key={n} style={{ top: y(n) }}>
@@ -203,32 +196,46 @@ function Downloads() {
             </span>
           ))}
           {projects.map((p) => (
-            <span
+            <button
               key={p.name}
-              title={`${p.name}: ${fmt(p.downloads)} downloads, ${p.months.toFixed(2)} months`}
-              className={`point ${p.name}`}
+              type="button"
+              aria-label={`${p.name}: ${fmt(p.downloads)} downloads, ${p.months.toFixed(2)} months`}
+              aria-pressed={selection.includes(p)}
+              className="point"
+              onClick={(event) => {
+                if (!event.detail) return select([p])
+                // Include overlapping targets, especially on narrow screens.
+                const points = event.currentTarget.parentElement!.querySelectorAll('.point')
+                select(
+                  projects.filter((_, i) => {
+                    const rect = points[i].getBoundingClientRect()
+                    return (
+                      event.clientX >= rect.left &&
+                      event.clientX <= rect.right &&
+                      event.clientY >= rect.top &&
+                      event.clientY <= rect.bottom
+                    )
+                  }),
+                )
+              }}
               style={{ left: x(p.months), top: y(p.downloads) }}
             />
           ))}
-          {projects
-            .filter((p) => labels[p.name])
-            .map((p) => (
-              <span
-                key={p.name}
-                className={`point-label ${p.name}`}
-                style={{ left: x(p.months), top: y(p.downloads) }}
-              >
-                {labels[p.name]}
-              </span>
-            ))}
         </div>
         <figcaption>Months since last observed activity · 22 December 2026</figcaption>
       </figure>
-      <p className="caption">
-        Each point represents one project. The two larger orange points mark PANDAseq and Sambamba,
-        the most downloaded packages among the 27 projects with gaps of two calendar years or more.{' '}
-        <a href={href(5)}>View all 60 values</a>.
-      </p>
+      <div className="point-details" aria-live="polite">
+        {selection.length === 0
+          ? 'Select a point to see the project and its download count.'
+          : selection.map((p) => (
+              <div key={p.name}>
+                <a href={record(p)}>{p.name}</a> · {fmt(p.downloads)} downloads ·{' '}
+                {p.months.toFixed(2)} months
+              </div>
+            ))}{' '}
+        <a href={href(5)}>View all 60 values</a>
+        {selection.length > 0 && <button onClick={() => select([])}>Clear selection</button>}
+      </div>
       <Table
         label="Downloads by time since last observed activity"
         columns={['Measure', ...bands]}

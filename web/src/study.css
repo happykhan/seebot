@@ -118,34 +118,37 @@
   top: 100%;
   transform: translateX(-50%);
 }
-.point {
+.scatter .point {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+.point::before {
+  content: '';
+  display: block;
+  margin: auto;
   background: var(--chart);
   width: 11px;
   height: 11px;
   border-radius: 50%;
   border: 1px solid var(--paper);
-  transform: translate(-50%, -50%);
 }
-.point.pandaseq,
-.point.sambamba {
-  width: 15px;
-  height: 15px;
-  background: var(--accent);
+.point[aria-pressed='true']::before,
+.point:focus-visible::before {
+  outline: 2px solid var(--text);
 }
-.point-label {
-  transform: translate(10px, -50%);
-  color: var(--text);
-  background: var(--paper);
-  padding: 0 2px;
-  font-weight: 580;
+.point-details {
+  font-size: 14px;
+  padding: 12px;
+  background: var(--inset);
 }
-.point-label.bfc {
-  transform: translate(calc(-100% - 8px), -50%);
-}
-.point-label.pandaseq,
-.point-label.sambamba {
-  color: var(--accent);
-  font-weight: 700;
+.point-details button {
+  margin-left: 12px;
 }
 .study figcaption {
   text-align: center;
@@ -309,19 +312,8 @@
     margin-right: 12px;
     font-size: 11px;
   }
-  .minor,
-  .point-label.bfc,
-  .point-label.kraken {
+  .minor {
     display: none;
-  }
-  .point-label.pandaseq {
-    transform: translate(-50%, -140%);
-  }
-  .point-label.sambamba {
-    transform: translate(6px, 16%);
-  }
-  .point-label.bamtools {
-    transform: translate(-15%, -128%);
   }
 }
 @media (max-width: 900px) {
