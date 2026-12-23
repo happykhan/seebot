@@ -89,8 +89,8 @@ export const contractCatalogue: Record<string, { label: string, explanation: str
   },
   'CLI-VERSION-001': {
     label: 'Version reporting',
-    explanation: 'Runs the documented version option and checks for the audited software version.',
-    expectation: 'Exit successfully and identify the installed version.',
+    explanation: 'Searches the output for the audited artifact version as a substring. Exact agreement is unverified.',
+    expectation: 'Exit successfully and include the artifact version string.',
   },
   'CLI-NOARGS-001': {
     label: 'No arguments',

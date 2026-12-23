@@ -1,10 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
-import App from './App'
 import './styles.css'
+import App from './App'
 
-const savedTheme = localStorage.getItem('gx-theme')
+let savedTheme
+try { savedTheme = localStorage.getItem('gx-theme') } catch { /* Storage may be blocked. */ }
 document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light')
 
 createRoot(document.getElementById('root')!).render(

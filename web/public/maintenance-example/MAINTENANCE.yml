@@ -1,0 +1,16 @@
+# Illustrative proposal for a fictional project, not an existing standard.
+status: maintenance-only
+last_confirmed: "2026-12-01"
+review_due: "2027-12-01"
+responsible_team: "Example project maintainers"
+support:
+  supported_versions: "2.x"
+  accepting: [bug-reports, compatibility-fixes, security-reports]
+  new_features: false
+  public_contact: "GitHub Issues"
+  security_contact: "See SECURITY.md for private reporting"
+succession:
+  accepting_contributions: true
+  seeking_co_maintainer: true
+  contact: "Open a GitHub Discussion titled 'Co-maintainer interest'"
+  first_task: "Review the release checklist and help prepare the next patch release"

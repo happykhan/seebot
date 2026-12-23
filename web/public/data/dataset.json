@@ -141,7 +141,8 @@
         "statuses": {
           "FAIL": 7,
           "NOT_APPLICABLE": 16,
-          "PASS": 47
+          "NOT_RUN": 8,
+          "PASS": 39
         }
       },
       {
@@ -150,7 +151,8 @@
         "statuses": {
           "FAIL": 19,
           "NOT_APPLICABLE": 15,
-          "PASS": 36
+          "NOT_RUN": 9,
+          "PASS": 27
         }
       },
       {
@@ -159,7 +161,8 @@
         "statuses": {
           "FAIL": 15,
           "NOT_APPLICABLE": 17,
-          "PASS": 38
+          "NOT_RUN": 23,
+          "PASS": 15
         }
       },
       {
@@ -168,7 +171,8 @@
         "statuses": {
           "FAIL": 26,
           "NOT_APPLICABLE": 15,
-          "PASS": 29
+          "NOT_RUN": 9,
+          "PASS": 20
         }
       },
       {
@@ -177,7 +181,8 @@
         "statuses": {
           "FAIL": 35,
           "NOT_APPLICABLE": 15,
-          "PASS": 20
+          "NOT_RUN": 9,
+          "PASS": 11
         }
       },
       {
@@ -66942,7 +66947,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -67072,7 +67077,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -67099,7 +67104,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -67163,7 +67168,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -67309,7 +67314,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -119072,7 +119077,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -147839,7 +147844,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -147969,7 +147974,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -147996,7 +148001,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -148060,7 +148065,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -148206,7 +148211,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -219859,7 +219864,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -232200,7 +232205,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -232343,7 +232348,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -232370,7 +232375,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -232434,7 +232439,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -232580,7 +232585,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -272042,7 +272047,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -287547,7 +287552,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -296448,7 +296453,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -296595,7 +296600,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -296700,7 +296705,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -296846,7 +296851,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -322748,7 +322753,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -325398,7 +325403,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -333944,7 +333949,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -340518,7 +340523,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -344827,7 +344832,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -386699,7 +386704,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -390017,7 +390022,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -390149,7 +390154,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -390176,7 +390181,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -390240,7 +390245,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -390386,7 +390391,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -413157,7 +413162,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -430359,7 +430364,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -430494,7 +430499,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -430521,7 +430526,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -430578,7 +430583,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -430686,7 +430691,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -586136,7 +586141,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -586266,7 +586271,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -586293,7 +586298,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -586357,7 +586362,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -586503,7 +586508,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -601143,7 +601148,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -659017,7 +659022,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -659159,7 +659164,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -659186,7 +659191,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -659250,7 +659255,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -659396,7 +659401,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [
@@ -694577,7 +694582,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -706537,7 +706542,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -711813,7 +711818,7 @@
       "contracts": [
         {
           "check_id": "CLI-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Zero-byte input",
           "domain": "robustness",
           "probes": [
@@ -711943,7 +711948,7 @@
         },
         {
           "check_id": "CLI-MALFORMED-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Malformed expected format",
           "domain": "robustness",
           "probes": [
@@ -711970,7 +711975,7 @@
         },
         {
           "check_id": "CLI-MISSING-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Missing input",
           "domain": "robustness",
           "probes": [
@@ -712033,7 +712038,7 @@
         },
         {
           "check_id": "CLI-SEMANTICALLY-EMPTY-INPUT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Valid input with no records",
           "domain": "robustness",
           "probes": [
@@ -712179,7 +712184,7 @@
         },
         {
           "check_id": "CLI-WRONG-FORMAT-001",
-          "status": "PASS",
+          "status": "NOT_RUN",
           "label": "Wrong biological format",
           "domain": "robustness",
           "probes": [

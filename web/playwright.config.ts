@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+const root = `http://127.0.0.1:4287${process.env.GITHUB_ACTIONS ? '/seebot/' : '/'}`
 
 export default defineConfig({
   testDir: './tests/layout',
@@ -9,7 +10,7 @@ export default defineConfig({
   workers: 1,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: root,
     browserName: 'chromium',
     colorScheme: 'light',
     locale: 'en-GB',
@@ -26,9 +27,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
+    command: 'npm run preview -- --host 127.0.0.1 --port 4287 --strictPort',
+    url: root,
+    reuseExistingServer: false,
     timeout: 30_000,
   },
 })

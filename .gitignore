@@ -18,6 +18,7 @@ web/playwright-report/
 web/*.tsbuildinfo
 web/vite.config.js
 web/vite.config.d.ts
+web/public/data/views/
 evidence/
 artifacts/
 data/raw/*

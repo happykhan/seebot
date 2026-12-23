@@ -164,10 +164,14 @@ def _contract_summary(rows: list[dict[str, Any]], repository_root: Path) -> list
             status = "UNTESTABLE"
         elif "FAIL" in statuses:
             status = "FAIL"
+        elif "NOT_RUN" in statuses:
+            status = "NOT_RUN"
         elif all(value == "NOT_APPLICABLE" for value in statuses):
             status = "NOT_APPLICABLE"
-        else:
+        elif "PASS" in statuses and set(statuses) <= {"PASS", "NOT_APPLICABLE"}:
             status = "PASS"
+        else:
+            raise ValueError(f"Unexpected contract statuses for {check_id}: {statuses}")
         output.append(
             {
                 "check_id": check_id,
@@ -288,7 +292,13 @@ def _labels(
         if row.get("result_kind") == "CONTRACT" and row.get("snapshot_date") == CURRENT_DATE
     ]
     applicable = [row for row in contract_rows if row.get("status") != "NOT_APPLICABLE"]
-    usage = bool(applicable) and all(row.get("status") == "PASS" for row in applicable)
+    required = {key for key in REQUIRED_CURRENT_CHECKS if key.startswith("CLI-")}
+    recorded = {str(row["check_id"]) for row in contract_rows}
+    usage = (
+        required <= recorded
+        and bool(applicable)
+        and all(row.get("status") == "PASS" for row in applicable)
+    )
     current_ids = {str(row["check_id"]) for row in rows if row.get("snapshot_date") == CURRENT_DATE}
     history_dates = {
         str(row["snapshot_date"])
