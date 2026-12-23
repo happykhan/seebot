@@ -18,6 +18,13 @@ import {
 } from './Census'
 import './current.css'
 
+declare const __DIRECTORY_EVIDENCE__: {
+  aliases: Record<string, string[]>
+  shared: Record<string, string>
+  matched: string[]
+}
+const evidence = __DIRECTORY_EVIDENCE__
+
 type Tool = (typeof records)[number]
 type Probe = Tool['probes'][number]
 type Metric = { id: string; title: string; measure: (tool: Tool) => boolean | null }
@@ -894,22 +901,34 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
       return false
     if ((lang && langOf(e) !== lang) || (band && (!fixed || e.band !== band))) return false
     if (
+      (coverage === 'matched' && !evidence.matched.includes(e.id)) ||
+      (coverage === 'lint' &&
+        !census.lint.some((x) => x.package === e.id && x.status === 'OBSERVED')) ||
       (coverage === 'mapped' && (!e.mapped || !fixed)) ||
       (coverage === 'unmapped' && e.band !== 'Unmapped') ||
       (coverage === 'readme' && !e.markers) ||
       (coverage === 'partial' && (e.markers || e.cohort === 'pilot'))
     )
       return false
-    if (metric && (!t || (filter && state(metric.measure(t)) !== filter))) return false
+    if (
+      metric &&
+      (!t ||
+        (diagnostics.includes(metric) && t.language !== 'python') ||
+        (filter && state(metric.measure(t)) !== filter))
+    )
+      return false
     if (
       marker &&
       (!e.mapped || !fixed || (filter && state(e.markers?.includes(marker) ?? null) !== filter))
     )
       return false
-    return [e.id, e.command, t?.name ?? ''].some((x) =>
+    return [e.id, e.command, t?.name ?? '', ...extraEntries(e.id)].some((x) =>
       x.toLowerCase().includes(q.trim().toLowerCase()),
     )
   })
+  function extraEntries(name: string) {
+    return Object.hasOwn(evidence.aliases, name) ? evidence.aliases[name] : []
+  }
   const count = matches.filter((e) => pilot.get(e.id)?.tool).length
   const size = cohort === 'command' ? 70 : 50
   const pages = Math.max(1, Math.ceil(matches.length / size))
@@ -1005,8 +1024,10 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           <option value="">All coverage</option>
           <option value="mapped">Mapped candidates</option>
           <option value="unmapped">Unmapped candidates</option>
-          <option value="readme">README assessed</option>
-          <option value="partial">README unassessed</option>
+          <option value="readme">README assessed across screens</option>
+          <option value="partial">Candidate README unassessed</option>
+          <option value="matched">Matched input controls</option>
+          <option value="lint">Python source assessed</option>
         </select>
         <select
           aria-label="Commit interval"
@@ -1039,11 +1060,26 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
         refers to the leading repository language at collection. Versions below are{' '}
         {cohort === 'command' ? 'tested builds' : 'labelled by source'}.
       </p>
+      {q.trim() && (
+        <p>
+          Search includes package-owned bin entries, which can include helpers. The command column
+          shows the primary or candidate command.
+        </p>
+      )}
       {metric && <h2>{metric.title}</h2>}
+      {metric && diagnostics.includes(metric) && (
+        <p>Applies to 21 builds from Python-leading repositories.</p>
+      )}
       {marker && (
         <>
           <h2>README · {terms[marker]}</h2>
-          <p>This filter covers mapped candidates. Shared repositories appear once per package.</p>
+          <p>
+            This filter covers mapped candidates in{' '}
+            {new Set(matches.map((e) => evidence.shared[e.id] ?? e.id)).size.toLocaleString(
+              'en-US',
+            )}{' '}
+            distinct repositories. Shared repositories appear once per package.
+          </p>
         </>
       )}
       {band && <p>Commit intervals cover the fixed candidate set.</p>}
@@ -1098,7 +1134,21 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
             href={`#/software/${t.project}${suffix}`}
           >
             <strong>{t.name}</strong>
-            <code>{t.command}</code>
+            <code>
+              {t.command}
+              {q.trim() &&
+                extraEntries(e.id)
+                  .filter(
+                    (x) => x !== t.command && x.toLowerCase().includes(q.trim().toLowerCase()),
+                  )
+                  .slice(0, 1)
+                  .map((x) => (
+                    <small key={x}>
+                      <br />
+                      Bin entry: {x}
+                    </small>
+                  ))}
+            </code>
             <span>{t.language}</span>
             <span>{metric ? <Indicator tool={t} metric={metric} /> : 'Tested ' + t.version}</span>
             {!metric && <QuickChecks tool={t} />}
@@ -1129,6 +1179,10 @@ export function Methods() {
           {' · '}
           <a href={`${import.meta.env.BASE_URL}releases/${census.release}/SHA256SUMS`}>
             SHA-256 checksum
+          </a>
+          {' · '}
+          <a href={`${import.meta.env.BASE_URL}releases/${census.release}/schema.json`}>
+            Report schema
           </a>
         </p>
         <p>

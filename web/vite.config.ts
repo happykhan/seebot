@@ -3,6 +3,22 @@ import react from '@vitejs/plugin-react'
 import { readFileSync, readdirSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 
+function directoryEvidence() {
+  const { release } = JSON.parse(readFileSync('src/censusSummary.json', 'utf8'))
+  const data = JSON.parse(gunzipSync(readFileSync(`study-data/${release}.json.gz`)).toString())
+  const aliases: Record<string, string[]> = {}
+  const shared: Record<string, string> = {}
+  const matched: string[] = []
+  for (const name of Object.keys(data)) {
+    const r = data[name]
+    if (r.inventory) aliases[name] = r.inventory.entries
+    if (r.shared.length > 1) shared[name] = r.shared[0]
+    if (r.controls?.length === 4 && r.controls.every((c: { matched: boolean }) => c.matched))
+      matched.push(name)
+  }
+  return { aliases, shared, matched }
+}
+
 function reports() {
   const assets = new Map<string, string>()
   for (const file of readdirSync('study-data').filter((f) => f.endsWith('.json.gz'))) {
@@ -18,6 +34,7 @@ function reports() {
 }
 
 export default defineConfig({
+  define: { __DIRECTORY_EVIDENCE__: JSON.stringify(directoryEvidence()) },
   plugins: [
     react(),
     {

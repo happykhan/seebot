@@ -57,6 +57,20 @@ const rules: Record<string, string> = {
   N802: 'Function name',
 }
 const fmt = (n: number | string) => Number(n).toLocaleString('en-US')
+function sourceLine(url: string, line: number | string) {
+  if (url.startsWith('https://bitbucket.org/'))
+    return url.replace('/raw/', '/src/') + '#lines-' + line
+  return (
+    url
+      .replace(
+        /^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\//,
+        'https://github.com/$1/blob/',
+      )
+      .replace('/-/raw/', '/-/blob/') +
+    '#L' +
+    line
+  )
+}
 
 type Evidence = {
   package: string
@@ -210,6 +224,7 @@ export function ExtraChecks() {
   return (
     <div className="census-details">
       <h2>Exit status varied with the input supplied</h2>
+      <a href="#/software?coverage=matched">Inspect the matched commands</a>
       <p>
         We supplied four inert inputs to the same commands with a single file argument. Each row
         counts commands with interpretable results in all four scenarios. A nonzero exit alone does
@@ -223,6 +238,7 @@ export function ExtraChecks() {
           .map((x) => [scenarios[x.case], x.assessed, x.nonzero, x.stderrText, x.traceback])}
       />
       <h2>Python source findings under common settings</h2>
+      <a href="#/software?coverage=lint">Inspect the source assessments</a>
       <p>
         Ruff 0.15.21 screened {summary.lint.reduce((n, x) => n + x.files, 0)} selected files. Counts
         depend on source scope and configuration. Each row covers one rule. We excluded tests,
@@ -324,7 +340,7 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
               {s.commandLine && doc?.url && (
                 <>
                   {' '}
-                  <a href={`${doc.url}#L${s.commandLine}`}>README line {s.commandLine}</a>.
+                  <a href={sourceLine(doc.url, s.commandLine)}>README line {s.commandLine}</a>.
                 </>
               )}
               {s.scopeSource && (
@@ -389,12 +405,13 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
               <a href={r.engagement.event_url}>
                 {r.engagement.last_event} · {r.engagement.event_date.slice(0, 10)}
               </a>
-              .{r.engagement.truncated === 'True' && ' Retrieval limits applied.'}
+              .
             </p>
           )}
           {r.engagement && (
             <p>
               Two-year review: {r.engagement.signal}.
+              {r.engagement.truncated === 'True' && ' Retrieval limits applied.'}
               {r.engagement.branch_link && (
                 <>
                   {' '}
@@ -429,7 +446,8 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
                   <div key={k}>
                     <dt>{terms[k]}</dt>
                     <dd>
-                      <Signal value={!!n} /> {n > 0 && <a href={`${doc.url}#L${n}`}>Line {n}</a>}
+                      <Signal value={!!n} />{' '}
+                      {n > 0 && <a href={sourceLine(doc.url, n)}>Line {n}</a>}
                     </dd>
                   </div>
                 ))}

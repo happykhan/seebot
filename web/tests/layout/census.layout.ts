@@ -5,6 +5,56 @@ const entries: typeof import('../../src/censusIndex.json') = JSON.parse(
 )
 const summary = JSON.parse(readFileSync('src/censusSummary.json', 'utf8'))
 
+test('Diagnostic selectors exclude inapplicable builds even after navigation', async ({ page }) => {
+  const rows = page.locator('.tool-row')
+  await page.goto('./#/software?metric=warning&result=Unassessed')
+  await expect(page.locator('.current-directory')).toContainText('0 records')
+  for (const [key, n] of [
+    ['warning', 0],
+    ['exception', 2],
+    ['bare', 1],
+  ] as const) {
+    await page.getByLabel('Observation', { exact: true }).selectOption(key)
+    await page.getByLabel('Result', { exact: true }).selectOption('')
+    await expect(rows).toHaveCount(21)
+    await page.getByLabel('Language', { exact: true }).selectOption('python')
+    await page.getByLabel('Result', { exact: true }).selectOption('Unassessed')
+    await page.getByLabel('Language', { exact: true }).selectOption('')
+    await expect(rows).toHaveCount(n)
+    await page.goBack()
+    await expect(rows).toHaveCount(n)
+  }
+})
+
+test('Executable aliases and measured subsets lead to the right reports', async ({ page }) => {
+  await page.goto('./#/software')
+  for (const [alias, id] of [
+    ['bamCompare', 'deeptools'],
+    ['htseq-qa', 'htseq'],
+    ['cmalign', 'infernal'],
+  ]) {
+    await page.getByRole('searchbox').fill(alias)
+    await expect(page.locator('.tool-row')).toHaveCount(1)
+    await expect(page.locator('.tool-row')).toHaveAttribute(
+      'href',
+      new RegExp('software/' + id + '\\?'),
+    )
+  }
+  await page.goto('./#/software?coverage=matched')
+  await expect(page.locator('.tool-row')).toHaveCount(31)
+  await page.goto('./#/software?coverage=lint')
+  await expect(page.locator('.tool-row')).toHaveCount(21)
+  await page.goto('./#/software?marker=installation&result=Yes')
+  await expect(page.locator('.current-directory')).toContainText('1,847 distinct repositories')
+  for (const name of ['bactopia', 'tabix']) {
+    await page.goto('./#/software/' + name)
+    await expect(page.locator('a[href*="/blob/"][href*="#L"]').first()).toHaveAttribute(
+      'href',
+      /github\.com\/.*\/blob\/[a-f0-9]{40}\/.*#L\d+/,
+    )
+  }
+})
+
 test('Catalogue navigation preserves the subset and pagination', async ({ page }) => {
   await page.goto('./#/software?cohort=candidates')
   await expect(page.locator('.current-directory')).toContainText('2,298 records')
