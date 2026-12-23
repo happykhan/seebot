@@ -1,0 +1,21 @@
+# Rebuilding a dated Seebot release
+
+The paper is a fixed candidate analysis plus selected studies. `PROTOCOL.md` describes the screen and the later, separately labelled sensitivity search. `DICTIONARY.md` describes the tables. The older assessment catalogue is not a source of measurements for this release.
+
+## Public verification
+
+Download `evidence.zip` and `SHA256SUMS` from the dated directory linked on the Methods page. Check with `shasum -a 256 -c SHA256SUMS`, extract into an empty directory, and run `python3 reproduce.py` there. Use Python 3.11 or later with assertions enabled. The verification script uses the standard library. `python3 figures.py` re-renders plots in `regenerated/` with NumPy and Matplotlib (tested with Matplotlib 3.10.8). The editable paper and private material are excluded.
+
+## Controlled collection and rebuild
+
+For maintainers with the frozen census archive, set `CENSUS` to its root and `RUN` to the dated private run directory. Use a clean worktree and compare the captured input manifest before every restart. Python 3.14, Requests, PyYAML, Matplotlib, the authenticated GitHub CLI, Ruff 0.15.21 and Node 24 were used. Run from the repository root. Never substitute a moving branch for a recorded revision.
+
+1. `python3 study/verify_extension.py "$CENSUS" "$RUN" builds pilot validation population` checks immutable records, stream digests, repeat observations, the selected 100 and repository identities. The contents of `evidence` are private. The offline checks use the staged, redacted December inputs in `web/src`.
+2. `python3 study/reconcile.py "$CENSUS" "$RUN"` reconstructs monthly counts, the fixed frame, issue follow-up and publication summaries. `python3 study/documents.py "$CENSUS" "$RUN"` derives document screens. `python3 study/audit.py "$RUN"` tabulates independent eligibility decisions without adjudicating them.
+3. `python3 study/control_results.py "$RUN"` verifies the inert control observations. `python3 study/measures.py "$RUN"` generates the verified command export, coverage matrix and capability tables. `python3 study/figures.py "$RUN"` renders publication graphics. Retain the frozen `supplement-screen.csv`, supplementary links and source caches from the supplementary collection.
+4. `python3 study/publish_data.py "$CENSUS" "$RUN"` prepares the supplementary table, index and compressed report source. `python3 study/claims.py "$CENSUS" "$RUN"` produces the numerical ledger. `python3 study/bundle.py "$CENSUS" "$RUN"` validates the allowlisted evidence archive and stages it in `web/site/releases/`. Do this in an isolated worktree before freezing a release. Never rebuild over an already published snapshot. A new observation requires a new release identifier.
+5. Collection is separate. `collect_metadata.py` uses the stages `pilot`, `validation`, `population` with cached public trees and restricted downloads. Use `--hold-host gitlab.svi.edu.au` for the December archive. `supplement.py` uses the frozen activity helpers and a separate response cache. `lint_snapshot.py` reads selected Python files without importing them. `inventory.py` reads installation metadata and launcher text. The negative control scripts require the approved isolated cluster environment and a frozen plan. Never run third-party software in the web deployment workflow. No automatic collection or publication is scheduled.
+
+## Refresh and rollback
+
+Review quarterly, or after a documented correction. Preserve the old compressed report sources, dated ZIPs, public checksums and `paper.json`. Build a new version under a fresh identifier. Run `python3 study/refresh.py RELEASE_ID` to verify the staged archive and unchanged paper digest. Use `--switch` only after review to atomically update the local `latest.json` pointer. The pointer identifies the current data download. Stage the matching generated index, report sources and site as one Git commit. Run `GITHUB_ACTIONS=true make check` and inspect the production build. Deployment uses the existing Pages workflow and requires a separate authorised push. On failure revert the release commit using `git revert` and verify the restored deployment. To restore only the local data pointer use the same switch command with the last known good ID. The paper pointer is never rewritten by the refresh command.

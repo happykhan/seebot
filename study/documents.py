@@ -123,6 +123,34 @@ def metadata(record, cache, status):
     return facts, readme
 
 
+def witness(cmd, text):
+    """A command at the start of a usage line; exclude installers, prose and markup."""
+    if not cmd or cmd.lower() in {
+        "luigi",
+        "snakemake",
+        "nextflow",
+        "python",
+        "python3",
+        "java",
+        "perl",
+        "rscript",
+    }:
+        return None
+    pattern = re.compile(
+        r"^[ \t]*(?:(?:[>$%]|usage:|Usage:)[ \t]+)?`?(?:\./|bin/)?"
+        + re.escape(cmd)
+        + r"[ \t]+(?:--?[A-Za-z0-9]|\[(?![![])[\w<-]|<[A-Z_a-z][\w.-]*>(?!\s*</)|[\w./-]+\.\w+\b)",
+        re.M,
+    )
+    for m in pattern.finditer(text):
+        tail = text[m.start() :].split("\n", 1)[0]
+        if not re.search(
+            r"!\[|\]\(|<[/!]?(?:img|div|br|a|svg|span|p|h\d|b|strong|code)\b", tail, re.I
+        ):
+            return 1 + text.count("\n", 0, m.start())
+    return None
+
+
 def classify(r, a, text, build=None):
     cmd = r["executable"].strip()
     owned = bool(build and build["commandOwned"] and build["name"] == r["package"])
@@ -131,15 +159,12 @@ def classify(r, a, text, build=None):
     elif cmd in {"otool", "which", "grep", "cat", "sh", "bash", "ls", "make", "echo"}:
         cmd = ""
     direct = r["cli_method"] == "entry point"
-    line = None
-    if cmd and text:
-        pattern = r"(?<![\w.-])" + re.escape(cmd) + r"(?=[ \t]+(?:-\w|--\w|<|\[|\S+\.\w+))"
-        match = re.search(pattern, text)
-        if match:
-            line = 1 + text.count("\n", 0, match.start())
+    line = witness(cmd, text)
     # A bare presence check cannot show invocation; hold ambiguous evidence for review.
     prior = a["review_basis"]
-    corroborated = bool(line and r["cli_method"] != "file check only" and r["cli_evidence"])
+    corroborated = bool(
+        line and r["cli_method"] in ("matched invocation", "reviewed alias") and r["cli_evidence"]
+    )
     helper = re.search(
         r"(?:^|[_.-])(?:config|install|setup|test|helper|download)(?:[_.-]|$)", cmd, re.I
     )
@@ -156,7 +181,10 @@ def classify(r, a, text, build=None):
     elif direct:
         result = "eligible", "Genomic summary and declared command entry"
     else:
-        result = "eligible", "Genomic summary, recipe evidence and command syntax in README"
+        result = (
+            "eligible",
+            "Genomic summary, recipe evidence and candidate command pattern in README",
+        )
     return dict(
         eligibility=result[0],
         reason=result[1],

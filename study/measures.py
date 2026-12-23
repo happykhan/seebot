@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from collect_metadata import rows
+from collect_metadata import key, rows
 from reconcile import SITE, index, table
 
 CHECKS = {
@@ -46,6 +46,31 @@ def count(data):
 
 def command_data(run):
     tools = json.loads((SITE / "december.json").read_bytes())
+    histories = json.loads((SITE / "trends.json").read_bytes())["projects"]
+    linkage = []
+    for tool in tools:
+        h = histories[tool["project"]]
+        record = dict(id=h["repoId"], sha=h["revision"])
+        path = run / "evidence/metadata" / (key(record) + ".json")
+        tree = json.loads(path.read_bytes())
+        assert tree["id"] == record["id"] and tree["object"]["oid"] == record["sha"]
+        assert tree["url"].lower() == h["repository"].lower()
+        language = tree["primaryLanguage"]["name"]
+        tool["language"] = "cpp" if language == "C++" else language.lower()
+        linkage.append(
+            dict(
+                package=tool["project"],
+                repository=tree["url"],
+                repoId=tree["id"],
+                revision=h["revision"],
+                leadingLanguage=language,
+                group=tool["language"],
+            )
+        )
+    table(run / "analysis/build-repositories.csv", linkage)
+    (SITE / "verifiedCommands.json").write_text(
+        json.dumps(tools, indent=2, ensure_ascii=False) + "\n"
+    )
     rows_out = []
     markers = list(tools[0]["markers"])
     for tool in tools:
@@ -99,7 +124,7 @@ def coverage(run):
     status = index(out / "package-months.csv")
     pilot = json.loads((SITE / "study.json").read_bytes())["projects"]
     stewards = {x["name"]: x for x in pilot}
-    commands = {x["project"]: x for x in json.loads((SITE / "december.json").read_bytes())}
+    commands = {x["project"]: x for x in json.loads((SITE / "verifiedCommands.json").read_bytes())}
     checks = json.loads((out / "lint.json").read_bytes())
     assessed = {r["package"]: r["status"] for r in checks}
     cases = rows(out / "controls.csv")
@@ -130,8 +155,8 @@ def coverage(run):
             lint=assessed.get(name, "NOT_APPLICABLE" if a else "NOT_RUN"),
         )
         probes = {r["probe"]: r["status"] for r in a["probes"]} if a else {}
-        for key in ("help", "version", "invalid", "noargs"):
-            line[key] = probes.get(key, "NOT_RUN")
+        for scenario in ("help", "version", "invalid", "noargs"):
+            line[scenario] = probes.get(scenario, "NOT_RUN")
         for scenario in ("missing_input", "empty_input", "malformed_input", "wrong_format"):
             line[scenario] = next(
                 (x["status"] for x in cases if x["package"] == name and x["scenario"] == scenario),

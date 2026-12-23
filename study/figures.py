@@ -1,5 +1,6 @@
 """Recreate publication graphics from the study tables. No external chart sources."""
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -8,7 +9,12 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import StrMethodFormatter
-from reconcile import SITE, rows
+
+
+def rows(path):
+    with path.open() as stream:
+        return list(csv.DictReader(stream))
+
 
 mpl.rcParams.update(
     {
@@ -26,9 +32,10 @@ mpl.rcParams.update(
     }
 )
 INK, TEAL, GOLD, PALE = "#254563", "#087b76", "#c27c21", "#cfdae0"
-run = Path(sys.argv[1])
-out = run / "analysis"
-dest = run / "paper/figures"
+run = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
+out = run / "analysis" if (run / "analysis").exists() else run
+SITE = Path(__file__).resolve().parents[1] / "web/src" if out != run else run
+dest = run / "paper/figures" if out != run else run / "regenerated"
 dest.mkdir(exist_ok=True)
 projects = json.loads((SITE / "study.json").read_bytes())["projects"]
 
@@ -114,6 +121,7 @@ ax.scatter(
 )
 ax.set(
     yscale="log",
+    xlim=(-8, max(p["months"] for p in projects) + 8),
     xlabel="Months since last observed activity",
     ylabel="Recorded downloads (log scale)",
 )
@@ -151,7 +159,7 @@ stacked(
     ],
     [[int(r[k]) for r in handover] for k in ("present", "absent", "unclear", "unavailable")],
     [TEAL, PALE, GOLD, INK],
-    ["Present", "Absent after search", "Unclear", "Unavailable"],
+    ["Match", "No match after search", "Unclear", "Unavailable"],
     "Repositories",
     6,
 )
