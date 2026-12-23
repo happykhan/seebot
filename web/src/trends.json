@@ -1,0 +1,8089 @@
+{
+  "months": [
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "days": [
+    7,
+    30,
+    90,
+    180,
+    365
+  ],
+  "projects": {
+    "abyss": {
+      "downloads": [
+        73966,
+        74906,
+        19082,
+        1442,
+        1767,
+        1517,
+        1533,
+        1114,
+        1154,
+        1063,
+        1026,
+        2469
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/BirolLab/abyss",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNzY5NzUz",
+      "revision": "82ab61922c3c2fdd32372de2c470f8217c109284",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:24:19.232042+00:00",
+      "repliesRetrieved": "2026-12-23T12:24:20.900641+00:00"
+    },
+    "anarci": {
+      "downloads": [
+        26971,
+        19027,
+        17806,
+        19893,
+        32657,
+        44930,
+        36783,
+        26713,
+        26530,
+        20528,
+        15363,
+        17766
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/oxpig/ANARCI",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNTgzMDcwMDA=",
+      "revision": "79f6c575056dedef86cb8f405ebb039197923eec",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:24.187897+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:25.493153+00:00"
+    },
+    "any2fasta": {
+      "downloads": [
+        1595,
+        1881,
+        2033,
+        2155,
+        2774,
+        5150,
+        8070,
+        6874,
+        8605,
+        13002,
+        12091,
+        9836
+      ],
+      "commits": [
+        0,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/tseemann/any2fasta",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNTIxOTY4MDg=",
+      "revision": "70ba375452568dc005102aadd95064ec8b8dbdc1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:24.301497+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:25.237360+00:00"
+    },
+    "augustus": {
+      "downloads": [
+        60238,
+        54236,
+        17721,
+        8492,
+        5868,
+        6927,
+        6093,
+        8779,
+        7158,
+        7221,
+        15108,
+        11121
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/Gaius-Augustus/Augustus",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzQ3NDg4Nzk=",
+      "revision": "66fd773c1c0de114d0e6f1eca5f4cc4828d8909b",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:24.726539+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:26.030777+00:00"
+    },
+    "bactopia": {
+      "downloads": [
+        14846,
+        15113,
+        8920,
+        5955,
+        5290,
+        4352,
+        3617,
+        2602,
+        3752,
+        5280,
+        5920,
+        7386
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        6,
+        1,
+        0,
+        0,
+        25,
+        42,
+        0,
+        5,
+        15,
+        0,
+        1
+      ],
+      "issues": [
+        [
+          18,
+          5,
+          0,
+          2
+        ],
+        [
+          14,
+          8,
+          1,
+          2
+        ],
+        [
+          12,
+          10,
+          1,
+          2
+        ],
+        [
+          12,
+          8,
+          3,
+          2
+        ],
+        [
+          5,
+          8,
+          10,
+          2
+        ]
+      ],
+      "repository": "https://github.com/bactopia/bactopia",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNzIwNzQwNzQ=",
+      "revision": "29fb7419d7bf1b11e9d44590c0833b02b978ec5e",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:26.051386+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:28.806384+00:00"
+    },
+    "bamsnap": {
+      "downloads": [
+        78,
+        26,
+        18,
+        38,
+        26,
+        27,
+        28,
+        27,
+        23,
+        22,
+        18,
+        32
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/parklab/bamsnap",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzYwNjk3MjM=",
+      "revision": "c134440a46c5ad680f664069103ea86129b399ad",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:26.389937+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:27.407973+00:00"
+    },
+    "bamtools": {
+      "downloads": [
+        30703,
+        23171,
+        24272,
+        25190,
+        22023,
+        19101,
+        17048,
+        16528,
+        18903,
+        22580,
+        34370,
+        31858
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          10,
+          0,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          1,
+          1
+        ],
+        [
+          9,
+          0,
+          1,
+          1
+        ],
+        [
+          9,
+          0,
+          1,
+          1
+        ]
+      ],
+      "repository": "https://github.com/pezmaster31/bamtools",
+      "repoId": "MDEwOlJlcG9zaXRvcnk2Nzk1NTY=",
+      "revision": "7e5c183cdf37a6ab216402b26c07296807416472",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:26.901469+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:28.020764+00:00"
+    },
+    "bcftools": {
+      "downloads": [
+        130148,
+        115446,
+        132468,
+        132394,
+        137907,
+        116039,
+        98540,
+        102670,
+        141194,
+        212565,
+        179828,
+        206441
+      ],
+      "commits": [
+        1,
+        3,
+        1,
+        2,
+        60,
+        3,
+        12,
+        15,
+        12,
+        5,
+        16,
+        30
+      ],
+      "replies": [
+        1,
+        0,
+        1,
+        0,
+        21,
+        18,
+        5,
+        13,
+        5,
+        6,
+        3,
+        19
+      ],
+      "issues": null,
+      "repository": "https://github.com/samtools/bcftools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTM2ODU5NQ==",
+      "revision": "f4795bde7672b958f30228061de0ce23a916b1f6",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:29.262324+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:34.970924+00:00"
+    },
+    "bedops": {
+      "downloads": [
+        3653,
+        3221,
+        3487,
+        3503,
+        3482,
+        3344,
+        4060,
+        3158,
+        3759,
+        4707,
+        4520,
+        5396
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          4,
+          1,
+          12,
+          0
+        ],
+        [
+          3,
+          1,
+          13,
+          0
+        ],
+        [
+          3,
+          1,
+          13,
+          0
+        ],
+        [
+          3,
+          1,
+          13,
+          0
+        ],
+        [
+          3,
+          0,
+          14,
+          0
+        ]
+      ],
+      "repository": "https://github.com/bedops/bedops",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMjkzMjg1Ng==",
+      "revision": "009c10c0d11a2c7bc8f33e087d591574d04ae94c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:28.887450+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:30.166860+00:00"
+    },
+    "bedtools": {
+      "downloads": [
+        130384,
+        120581,
+        123070,
+        123524,
+        141091,
+        129616,
+        114414,
+        98510,
+        124435,
+        143636,
+        171268,
+        184807
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        3
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          23,
+          0,
+          0,
+          2
+        ],
+        [
+          23,
+          0,
+          0,
+          2
+        ],
+        [
+          23,
+          0,
+          0,
+          2
+        ],
+        [
+          22,
+          0,
+          0,
+          3
+        ],
+        [
+          20,
+          0,
+          1,
+          4
+        ]
+      ],
+      "repository": "https://github.com/arq5x/bedtools2",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNTA1OTMzNA==",
+      "revision": "3c982f5292588533454ef81f68035861bd4c747f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:29.973448+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:31.133735+00:00"
+    },
+    "bfc": {
+      "downloads": [
+        213,
+        208,
+        352,
+        469,
+        338,
+        334,
+        313,
+        278,
+        227,
+        356,
+        353,
+        757
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/lh3/bfc",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyODY0NjE4Ng==",
+      "revision": "69ab176e7aac4af482d7d8587e45bfe239d02c96",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:30.998290+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:31.763283+00:00"
+    },
+    "bgt": {
+      "downloads": [
+        94,
+        89,
+        98,
+        80,
+        100,
+        71,
+        94,
+        65,
+        55,
+        81,
+        56,
+        158
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/lh3/bgt",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNDkzNTgwNg==",
+      "revision": "93ce0c92281d313d991fb8ef567062406676aa32",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:31.923940+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:32.634378+00:00"
+    },
+    "binsanity": {
+      "downloads": [
+        533,
+        548,
+        611,
+        549,
+        154,
+        135,
+        147,
+        115,
+        117,
+        159,
+        113,
+        720
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/edgraham/BinSanity",
+      "repoId": "MDEwOlJlcG9zaXRvcnk2NTc2NTM3Nw==",
+      "revision": "1dc6dd5e9e7a2c7e011e335a7df1b48067e6afdf",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:32.682618+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:33.941757+00:00"
+    },
+    "bowtie": {
+      "downloads": [
+        50312,
+        49765,
+        17139,
+        6370,
+        7552,
+        11847,
+        6433,
+        5642,
+        6032,
+        7149,
+        10885,
+        12258
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/BenLangmead/bowtie",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3MjYzMDAz",
+      "revision": "86c6d7797228ec808ace59f368979c3019471ec7",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:33.499612+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:34.616869+00:00"
+    },
+    "bowtie2": {
+      "downloads": [
+        179794,
+        178336,
+        182321,
+        162948,
+        172642,
+        163445,
+        119633,
+        92917,
+        126439,
+        170160,
+        214736,
+        214780
+      ],
+      "commits": [
+        3,
+        7,
+        9,
+        2,
+        9,
+        0,
+        0,
+        1,
+        0,
+        4,
+        7,
+        33
+      ],
+      "replies": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/BenLangmead/bowtie2",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3MjYzMDEw",
+      "revision": "f9d216d6246d0a99a053c31beaef948ecc4304c4",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:35.023938+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:36.227594+00:00"
+    },
+    "bsmap": {
+      "downloads": [
+        82,
+        78,
+        92,
+        62,
+        100,
+        152,
+        86,
+        66,
+        70,
+        73,
+        85,
+        125
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/xi11west/bsmap",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0MDczODA4ODM=",
+      "revision": "9e2e9c9436dbc263f12846a4994aa777b813ae6e",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:35.464310+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:35.916119+00:00"
+    },
+    "chiron": {
+      "downloads": [
+        78,
+        70,
+        71,
+        66,
+        20,
+        27,
+        24,
+        25,
+        20,
+        30,
+        21,
+        90
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "repository": "https://github.com/haotianteng/Chiron",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5MDU2NDgwNw==",
+      "revision": "56a5362b1cdb2b7ec6c2bae0a062300fb208b306",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:35.848781+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:37.216724+00:00"
+    },
+    "cnvkit": {
+      "downloads": [
+        1466,
+        1395,
+        1686,
+        1664,
+        2625,
+        1949,
+        2122,
+        1753,
+        2065,
+        2570,
+        2003,
+        3149
+      ],
+      "commits": [
+        0,
+        0,
+        30,
+        81,
+        16,
+        13,
+        140,
+        34,
+        49,
+        102,
+        0,
+        13
+      ],
+      "replies": [
+        0,
+        0,
+        11,
+        40,
+        4,
+        0,
+        21,
+        8,
+        82,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          21,
+          2,
+          0,
+          2
+        ],
+        [
+          17,
+          4,
+          1,
+          3
+        ],
+        [
+          13,
+          8,
+          1,
+          3
+        ],
+        [
+          6,
+          10,
+          6,
+          3
+        ],
+        [
+          3,
+          3,
+          16,
+          3
+        ]
+      ],
+      "repository": "https://github.com/etal/cnvkit",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMTU4NTA1Mw==",
+      "revision": "46053ddc182f558b972c0b7c6f6dc419e9f13848",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:40.449131+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:50.405054+00:00"
+    },
+    "cnvnator": {
+      "downloads": [
+        178,
+        153,
+        178,
+        256,
+        615,
+        571,
+        550,
+        267,
+        192,
+        244,
+        274,
+        316
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          8,
+          3,
+          0
+        ],
+        [
+          1,
+          8,
+          4,
+          0
+        ],
+        [
+          1,
+          8,
+          4,
+          0
+        ],
+        [
+          1,
+          8,
+          4,
+          0
+        ],
+        [
+          1,
+          8,
+          4,
+          0
+        ]
+      ],
+      "repository": "https://github.com/abyzovlab/CNVnator",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMTQwNzk1Mg==",
+      "revision": "df36b5ccfafd31306ab3144c8f12cb1b90e0a0b2",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:37.038711+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:38.740277+00:00"
+    },
+    "cooler": {
+      "downloads": [
+        18363,
+        18380,
+        6142,
+        1783,
+        2167,
+        2475,
+        1998,
+        1969,
+        6960,
+        8717,
+        6002,
+        5758
+      ],
+      "commits": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        47
+      ],
+      "replies": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12
+      ],
+      "issues": null,
+      "repository": "https://github.com/open2c/cooler",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0OTU1MzIyMg==",
+      "revision": "6a041d9c7a24e6589c156fe5b3054d433c4b3103",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:38.320093+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:39.562285+00:00"
+    },
+    "crisprme": {
+      "downloads": [
+        21814,
+        22046,
+        5488,
+        82,
+        535,
+        706,
+        569,
+        520,
+        639,
+        1123,
+        580,
+        1063
+      ],
+      "commits": [
+        9,
+        10,
+        17,
+        0,
+        0,
+        22,
+        18,
+        10,
+        12,
+        114,
+        20,
+        2
+      ],
+      "replies": [
+        3,
+        0,
+        2,
+        3,
+        2,
+        0,
+        0,
+        3,
+        4,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/pinellolab/CRISPRme",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNTI5NTk0ODM=",
+      "revision": "170aeaf1e2e0e8c2379aa14e49d73c4246150ed1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:41.120264+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:42.747002+00:00"
+    },
+    "cutadapt": {
+      "downloads": [
+        22795,
+        17974,
+        19121,
+        21610,
+        27662,
+        36153,
+        23678,
+        23146,
+        33527,
+        26352,
+        30787,
+        33865
+      ],
+      "commits": [
+        2,
+        0,
+        1,
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        31,
+        0
+      ],
+      "replies": [
+        5,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/marcelm/cutadapt",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0NTc3NjE0",
+      "revision": "bc58f5e482ef931acaddd4bc046ae29dd60ca3a8",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:40.482020+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:41.827642+00:00"
+    },
+    "cutesv": {
+      "downloads": [
+        755,
+        741,
+        681,
+        707,
+        262,
+        467,
+        342,
+        529,
+        313,
+        589,
+        1165,
+        1099
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        8,
+        4,
+        2,
+        1
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          7,
+          13,
+          3,
+          2
+        ],
+        [
+          2,
+          17,
+          4,
+          2
+        ],
+        [
+          2,
+          17,
+          4,
+          2
+        ],
+        [
+          2,
+          15,
+          6,
+          2
+        ],
+        [
+          2,
+          15,
+          6,
+          2
+        ]
+      ],
+      "repository": "https://github.com/tjiangHIT/cuteSV",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNDgyODUxOTA=",
+      "revision": "2cbc4a1a4bd47b9161cf5da307dbbe00e4c3ea10",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:42.809136+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:44.154721+00:00"
+    },
+    "cyvcf2": {
+      "downloads": [
+        53014,
+        53290,
+        53683,
+        45990,
+        55199,
+        45124,
+        38996,
+        29905,
+        44785,
+        54209,
+        58208,
+        59639
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "replies": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/brentp/cyvcf2",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0MDYwNTI3NQ==",
+      "revision": "576362004e8f78ebc2083206cfc73c53a7076e9c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:43.714235+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:45.336740+00:00"
+    },
+    "deeptools": {
+      "downloads": [
+        112704,
+        113392,
+        31274,
+        6557,
+        4778,
+        5249,
+        5750,
+        4949,
+        6599,
+        7210,
+        7552,
+        9685
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21,
+        1
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        27,
+        1
+      ],
+      "issues": null,
+      "repository": "https://github.com/deeptools/deepTools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTI1Mzc3OQ==",
+      "revision": "a126abe0d66d725d1557ad4b2d6d7ae47175997c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:45.160422+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:47.565758+00:00"
+    },
+    "dendropy": {
+      "downloads": [
+        18247,
+        16655,
+        18652,
+        22083,
+        21699,
+        20155,
+        18541,
+        21108,
+        26448,
+        34011,
+        40760,
+        43971
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        12,
+        4,
+        30
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        2
+      ],
+      "issues": null,
+      "repository": "https://github.com/jeetsukumaran/DendroPy",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzMjkwMzM=",
+      "revision": "f0ba7d91fc082728157437841e00dd994b8f723f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:46.440767+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:47.968263+00:00"
+    },
+    "diamond": {
+      "downloads": [
+        174079,
+        156503,
+        86463,
+        59485,
+        75994,
+        72387,
+        71364,
+        60923,
+        70282,
+        81098,
+        101702,
+        135341
+      ],
+      "commits": [
+        10,
+        10,
+        32,
+        29,
+        6,
+        2,
+        14,
+        14,
+        16,
+        6,
+        20,
+        7
+      ],
+      "replies": [
+        26,
+        18,
+        46,
+        22,
+        14,
+        11,
+        30,
+        12,
+        15,
+        4,
+        5,
+        3
+      ],
+      "issues": null,
+      "repository": "https://github.com/bbuchfink/diamond",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzMTk4NzA4Mw==",
+      "revision": "43bf0279622edcbb700820cb0780a61711d4c99f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:49.179936+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:52.949109+00:00"
+    },
+    "dinamo": {
+      "downloads": [
+        121,
+        285,
+        178,
+        129,
+        373,
+        283,
+        362,
+        369,
+        396,
+        432,
+        512,
+        367
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/bonsai-team/DiNAMO",
+      "repoId": "MDEwOlJlcG9zaXRvcnk4ODc0NjQwMw==",
+      "revision": "95c392f98220e33c2d084f4babe72e5bef393a77",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:48.822018+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:49.291594+00:00"
+    },
+    "dsk": {
+      "downloads": [
+        436,
+        405,
+        331,
+        279,
+        588,
+        748,
+        687,
+        395,
+        409,
+        314,
+        467,
+        689
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/GATB/dsk",
+      "repoId": "MDEwOlJlcG9zaXRvcnk1NDcxMjY0Mg==",
+      "revision": "373709434ef98ab3e9f9d4fcdf36df100732d7bf",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:50.148067+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:50.770097+00:00"
+    },
+    "dxpy": {
+      "downloads": [
+        85775,
+        87636,
+        22763,
+        2433,
+        1708,
+        2202,
+        2110,
+        2219,
+        2113,
+        2718,
+        2506,
+        4834
+      ],
+      "commits": [
+        8,
+        9,
+        4,
+        12,
+        15,
+        5,
+        2,
+        6,
+        9,
+        6,
+        12,
+        8
+      ],
+      "replies": null,
+      "issues": null,
+      "repository": "https://github.com/dnanexus/dx-toolkit",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0ODAyMjY5",
+      "revision": "f9c16713976d5f5e4c161e37798abf1ae8dc52b5",
+      "issuesEnabled": false,
+      "commitsRetrieved": "2026-12-23T12:21:51.752756+00:00"
+    },
+    "eefinder": {
+      "downloads": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        44,
+        22
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        2,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/WallauBioinfo/EEfinder",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNTk1Mjc4OTk=",
+      "revision": "99c72c1df4ad15f34c14add59a019237b0e0c7af",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:51.816658+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:52.504382+00:00"
+    },
+    "elector": {
+      "downloads": [
+        95,
+        21,
+        88,
+        5,
+        217,
+        235,
+        210,
+        209,
+        199,
+        253,
+        181,
+        348
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/kamimrcht/ELECTOR",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTMwNjYwODg=",
+      "revision": "5292fcf8ee5028676115d6d54c2868045890e9ce",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:52.572028+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:53.216859+00:00"
+    },
+    "emvc-2": {
+      "downloads": [
+        45,
+        20,
+        34,
+        25,
+        35,
+        52,
+        62,
+        42,
+        42,
+        38,
+        28,
+        57
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/guilledufort/EMVC-2",
+      "repoId": "R_kgDOJqjURg",
+      "revision": "332437674252776567bb37c80ec6be1b40838a04",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:53.332880+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:53.765572+00:00"
+    },
+    "enano": {
+      "downloads": [
+        33,
+        9,
+        41,
+        12,
+        62,
+        59,
+        60,
+        52,
+        48,
+        64,
+        46,
+        68
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/guilledufort/EnanoFASTQ",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMzcyOTk4MDg=",
+      "revision": "d6119dbccd19485c8222ec6d72516114401d1a08",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:53.815279+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:54.207130+00:00"
+    },
+    "f5c": {
+      "downloads": [
+        31038,
+        31493,
+        7730,
+        154,
+        547,
+        613,
+        658,
+        301,
+        277,
+        358,
+        226,
+        402
+      ],
+      "commits": [
+        0,
+        0,
+        6,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "replies": [
+        3,
+        1,
+        3,
+        3,
+        11,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/hasindu2008/f5c",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNDE2OTc0MzY=",
+      "revision": "08441cd9dbc7e48f4a5a977da3a739625f612f12",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:54.154963+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:56.177971+00:00"
+    },
+    "famsa": {
+      "downloads": [
+        7528,
+        9190,
+        9916,
+        9649,
+        11145,
+        9696,
+        9687,
+        9741,
+        13360,
+        20215,
+        17091,
+        21631
+      ],
+      "commits": [
+        0,
+        0,
+        1,
+        0,
+        3,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "replies": [
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/refresh-bio/FAMSA",
+      "repoId": "MDEwOlJlcG9zaXRvcnk1NDQ5NTk2MA==",
+      "revision": "5101541c951892ab5dac63c26a91ae89c2d67119",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:54.625724+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:55.969144+00:00"
+    },
+    "fastp": {
+      "downloads": [
+        29759,
+        15956,
+        18039,
+        19808,
+        26106,
+        29503,
+        27874,
+        26346,
+        32459,
+        36308,
+        48368,
+        60135
+      ],
+      "commits": [
+        1,
+        1,
+        18,
+        1,
+        38,
+        12,
+        1,
+        13,
+        5,
+        2,
+        6,
+        1
+      ],
+      "replies": [
+        0,
+        0,
+        6,
+        2,
+        0,
+        7,
+        20,
+        18,
+        6,
+        0,
+        3,
+        2
+      ],
+      "issues": [
+        [
+          18,
+          5,
+          2,
+          0
+        ],
+        [
+          17,
+          4,
+          4,
+          0
+        ],
+        [
+          17,
+          4,
+          4,
+          0
+        ],
+        [
+          17,
+          4,
+          4,
+          0
+        ],
+        [
+          17,
+          4,
+          4,
+          0
+        ]
+      ],
+      "repository": "https://github.com/OpenGene/fastp",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMDg5NDU5MTI=",
+      "revision": "c0687d8d9b112cdbcade9f2fc944210f759b1b25",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:16.158770+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:19.228260+00:00"
+    },
+    "fasttree": {
+      "downloads": [
+        56418,
+        56040,
+        58304,
+        54622,
+        58991,
+        50616,
+        44951,
+        41261,
+        51250,
+        65870,
+        76467,
+        79522
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/morgannprice/fasttree",
+      "repoId": "R_kgDONbUBEw",
+      "revision": "a780aa4f6a18791ea76c04afaf37aafe43e51d59",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:55.016071+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:55.472938+00:00"
+    },
+    "foldseek": {
+      "downloads": [
+        26136,
+        25005,
+        30279,
+        28176,
+        42852,
+        41794,
+        44116,
+        40024,
+        44442,
+        38763,
+        33175,
+        42426
+      ],
+      "commits": [
+        17,
+        11,
+        3,
+        24,
+        19,
+        1,
+        9,
+        6,
+        1,
+        31,
+        4,
+        0
+      ],
+      "replies": [
+        11,
+        4,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        3
+      ],
+      "issues": null,
+      "repository": "https://github.com/steineggerlab/foldseek",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNjY3NjkzMTc=",
+      "revision": "da3e12287c662f91caa07313f83f6731b7ced430",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:57.169997+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:59.383022+00:00"
+    },
+    "freebayes": {
+      "downloads": [
+        44353,
+        44676,
+        44951,
+        39972,
+        40629,
+        33434,
+        28569,
+        20629,
+        30615,
+        39307,
+        46291,
+        48615
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        2,
+        26,
+        4,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/freebayes/freebayes",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5ODUyNjA=",
+      "revision": "fdf7eee643767688c11015c17126732aca1a69f6",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:56.880179+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:58.395582+00:00"
+    },
+    "gatk4": {
+      "downloads": [
+        28648,
+        26443,
+        13964,
+        13351,
+        9975,
+        11012,
+        9105,
+        8753,
+        12962,
+        13650,
+        15600,
+        38592
+      ],
+      "commits": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/broadinstitute/gatk",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNzQ1MjgwNw==",
+      "revision": "322bbd1303c9f205e184740cd0416619d2c77e2b",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:57.269145+00:00",
+      "repliesRetrieved": "2026-12-23T12:21:59.598320+00:00"
+    },
+    "genomedata": {
+      "downloads": [
+        828,
+        562,
+        719,
+        534,
+        646,
+        1131,
+        1553,
+        653,
+        650,
+        607,
+        440,
+        1239
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "repository": "https://github.com/hoffmangroup/genomedata",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNTYyOTQ5NTU=",
+      "revision": "85159cb4b97d2066bd8f73b5ca30599808a5c518",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:21:59.425513+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:00.728757+00:00"
+    },
+    "genometools-genometools": {
+      "downloads": [
+        38920,
+        38295,
+        38226,
+        31880,
+        35067,
+        28766,
+        23456,
+        16794,
+        23765,
+        32590,
+        38507,
+        39301
+      ],
+      "commits": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/genometools/genometools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTE3Nzk4MA==",
+      "revision": "8cff3363b7f0f395b93dd12cd67dbf7e6804109e",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:00.220472+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:01.621161+00:00"
+    },
+    "graphbin": {
+      "downloads": [
+        57,
+        32,
+        23,
+        45,
+        30,
+        38,
+        33,
+        34,
+        27,
+        44,
+        28,
+        67
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          4,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          1
+        ]
+      ],
+      "repository": "https://github.com/metagentools/GraphBin",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNzEyMTQzMDI=",
+      "revision": "d9b037acd61aaef2913da67d8435e66d17d4af85",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:00.472218+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:01.323541+00:00"
+    },
+    "graphtyper": {
+      "downloads": [
+        105,
+        81,
+        79,
+        130,
+        83,
+        113,
+        191,
+        181,
+        111,
+        105,
+        97,
+        165
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          21,
+          1,
+          2,
+          1
+        ],
+        [
+          13,
+          9,
+          2,
+          1
+        ],
+        [
+          7,
+          15,
+          2,
+          1
+        ],
+        [
+          7,
+          15,
+          2,
+          1
+        ],
+        [
+          7,
+          15,
+          2,
+          1
+        ]
+      ],
+      "repository": "https://github.com/DecodeGenetics/graphtyper",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5Mzg3NTk0Mg==",
+      "revision": "49643915ed69a20d408d5758afdb62dbd88c4d33",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:01.616088+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:02.873947+00:00"
+    },
+    "harpy": {
+      "downloads": [
+        271590,
+        276238,
+        67928,
+        1845,
+        1139,
+        1726,
+        1861,
+        993,
+        2463,
+        1593,
+        920,
+        3821
+      ],
+      "commits": [
+        45,
+        33,
+        47,
+        18,
+        1,
+        25,
+        38,
+        48,
+        42,
+        23,
+        2,
+        2
+      ],
+      "replies": [
+        6,
+        2,
+        6,
+        5,
+        1,
+        5,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/BLinkseq/harpy",
+      "repoId": "R_kgDOIdiN7w",
+      "revision": "f8f0956bc27314a5c269a1fe1a285128147d4a37",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:24:21.503636+00:00",
+      "repliesRetrieved": "2026-12-23T12:24:23.061396+00:00"
+    },
+    "hhsuite": {
+      "downloads": [
+        15570,
+        12623,
+        13508,
+        13966,
+        22420,
+        23937,
+        23516,
+        18296,
+        15807,
+        15504,
+        10908,
+        12712
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        8
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issues": null,
+      "repository": "https://github.com/soedinglab/hh-suite",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNTAzMjMwMw==",
+      "revision": "1f8d8c4bb98eba2ede0c161e56d59f124429f3fe",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:02.631386+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:03.773738+00:00"
+    },
+    "hifiasm": {
+      "downloads": [
+        2437,
+        2323,
+        2436,
+        2107,
+        1928,
+        1762,
+        2102,
+        1634,
+        1837,
+        2113,
+        1979,
+        3232
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        8,
+        1,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/chhylp123/hifiasm",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxODU4NjAxNzI=",
+      "revision": "ec9a8b222d149d25b7355e83765698640d59b189",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:02.535293+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:05.367923+00:00"
+    },
+    "hmmibd": {
+      "downloads": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        62,
+        22,
+        27
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/glipsnort/hmmIBD",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3NTc1NDc1NQ==",
+      "revision": "c553843db8a7c070c50bdd96623e1f8280a8009d",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:03.752216+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:04.254071+00:00"
+    },
+    "htseq": {
+      "downloads": [
+        70747,
+        70426,
+        68384,
+        57567,
+        60472,
+        52652,
+        41884,
+        29922,
+        46304,
+        63461,
+        70381,
+        72679
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/htseq/htseq",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3MzQzNjcxMA==",
+      "revision": "76723210af19d37160baa60020c7f1a16c73bc19",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:04.629002+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:06.246389+00:00"
+    },
+    "igv-reports": {
+      "downloads": [
+        17262,
+        17463,
+        5210,
+        1235,
+        553,
+        602,
+        544,
+        687,
+        886,
+        1256,
+        2208,
+        2398
+      ],
+      "commits": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        15,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/igvteam/igv-reports",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMDg0NDIwNTE=",
+      "revision": "0f4329f8f76c7090d8f622fbf4ec5b197cf770d9",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:05.166097+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:06.602321+00:00"
+    },
+    "infernal": {
+      "downloads": [
+        9317,
+        7024,
+        7172,
+        10901,
+        21579,
+        24292,
+        26210,
+        19886,
+        20334,
+        21819,
+        23483,
+        56742
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "issues": null,
+      "repository": "https://github.com/EddyRivasLab/infernal",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0MTYxNTE5OQ==",
+      "revision": "f80cd7618636e44e3963f65625cea78c38a8d823",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:06.348926+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:07.531243+00:00"
+    },
+    "iqtree": {
+      "downloads": [
+        19252,
+        16283,
+        17017,
+        16336,
+        19004,
+        20551,
+        20645,
+        20375,
+        23045,
+        24449,
+        26065,
+        32661
+      ],
+      "commits": [
+        3,
+        10,
+        5,
+        2,
+        26,
+        17,
+        88,
+        22,
+        21,
+        8,
+        42,
+        1
+      ],
+      "replies": [
+        3,
+        2,
+        1,
+        7,
+        9,
+        13,
+        10,
+        3,
+        11,
+        7,
+        7,
+        2
+      ],
+      "issues": [
+        [
+          14,
+          6,
+          3,
+          2
+        ],
+        [
+          12,
+          7,
+          3,
+          3
+        ],
+        [
+          12,
+          6,
+          4,
+          3
+        ],
+        [
+          12,
+          6,
+          4,
+          3
+        ],
+        [
+          11,
+          5,
+          6,
+          3
+        ]
+      ],
+      "repository": "https://github.com/iqtree/iqtree3",
+      "repoId": "R_kgDOOCOFtA",
+      "revision": "6100a5f08984fc48224a1209f9702cc19f46303f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:08.809856+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:11.245501+00:00"
+    },
+    "isescan": {
+      "downloads": [
+        391,
+        381,
+        386,
+        314,
+        265,
+        285,
+        461,
+        334,
+        483,
+        536,
+        604,
+        965
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "issues": [
+        [
+          5,
+          5,
+          6,
+          1
+        ],
+        [
+          4,
+          2,
+          10,
+          1
+        ],
+        [
+          3,
+          1,
+          12,
+          1
+        ],
+        [
+          3,
+          1,
+          12,
+          1
+        ],
+        [
+          1,
+          3,
+          12,
+          1
+        ]
+      ],
+      "repository": "https://github.com/xiezhq/ISEScan",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3MTI5MzE5Ng==",
+      "revision": "146581fa0074a7e9d35c53c543e113bc8899ba51",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:07.843671+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:09.264296+00:00"
+    },
+    "itsxpress": {
+      "downloads": [
+        22052,
+        22388,
+        5804,
+        514,
+        309,
+        290,
+        259,
+        210,
+        266,
+        332,
+        249,
+        867
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        23,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/USDA-ARS-GBRU/itsxpress",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzM5OTY5Mjg=",
+      "revision": "c70a3ea744483e1968922dbfe68cb5682d1be535",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:08.686311+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:09.831320+00:00"
+    },
+    "kaiju": {
+      "downloads": [
+        5657,
+        5467,
+        2747,
+        1549,
+        1467,
+        1617,
+        1102,
+        1789,
+        1773,
+        1288,
+        1579,
+        1993
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        3
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "issues": [
+        [
+          14,
+          7,
+          4,
+          0
+        ],
+        [
+          12,
+          7,
+          6,
+          0
+        ],
+        [
+          11,
+          8,
+          6,
+          0
+        ],
+        [
+          11,
+          8,
+          6,
+          0
+        ],
+        [
+          11,
+          8,
+          6,
+          0
+        ]
+      ],
+      "repository": "https://github.com/bioinformatics-centre/kaiju",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0NjI4Mzc0NQ==",
+      "revision": "570830d737ce41d233c6a1269a9bd46b6353bea1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:10.319493+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:11.620339+00:00"
+    },
+    "kat": {
+      "downloads": [
+        417,
+        258,
+        334,
+        257,
+        296,
+        324,
+        279,
+        285,
+        284,
+        366,
+        396,
+        537
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          15,
+          0,
+          0,
+          2
+        ],
+        [
+          15,
+          0,
+          0,
+          2
+        ],
+        [
+          15,
+          0,
+          0,
+          2
+        ],
+        [
+          15,
+          0,
+          0,
+          2
+        ],
+        [
+          15,
+          0,
+          0,
+          2
+        ]
+      ],
+      "repository": "https://github.com/EarlhamInst/KAT",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzI5NDMwOQ==",
+      "revision": "ee8473fb438b7a17005d19c2e91067043208870a",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:10.824267+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:12.151548+00:00"
+    },
+    "kmerstream": {
+      "downloads": [
+        37,
+        15,
+        27,
+        23,
+        53,
+        52,
+        64,
+        49,
+        38,
+        50,
+        36,
+        60
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/pmelsted/KmerStream",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxODEzNDcwMg==",
+      "revision": "7c33d963b1d2f8569116cd33d3fa49546a985f80",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:12.179698+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:12.874289+00:00"
+    },
+    "kraken": {
+      "downloads": [
+        605,
+        466,
+        571,
+        459,
+        872,
+        824,
+        791,
+        502,
+        523,
+        654,
+        592,
+        841
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/DerrickWood/kraken",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNDE3MjAzMw==",
+      "revision": "e75654f70c3d5672899075141ebf554a23bd790c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:12.492985+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:16.434710+00:00"
+    },
+    "ldsc": {
+      "downloads": [
+        33,
+        19,
+        20,
+        17,
+        37,
+        39,
+        49,
+        53,
+        64,
+        74,
+        86,
+        137
+      ],
+      "commits": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          18,
+          0,
+          0,
+          7
+        ],
+        [
+          17,
+          0,
+          0,
+          8
+        ],
+        [
+          17,
+          0,
+          0,
+          8
+        ],
+        [
+          17,
+          0,
+          0,
+          8
+        ],
+        [
+          17,
+          0,
+          0,
+          8
+        ]
+      ],
+      "repository": "https://github.com/bulik/ldsc",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxOTkyMjM5OQ==",
+      "revision": "2fdeeb3b44379408794154993dbd6101b8946b7e",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:13.145611+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:14.757872+00:00"
+    },
+    "lighter": {
+      "downloads": [
+        609,
+        631,
+        621,
+        764,
+        642,
+        651,
+        666,
+        701,
+        869,
+        882,
+        1049,
+        946
+      ],
+      "commits": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "repository": "https://github.com/mourisl/Lighter",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNzIzMTgzNA==",
+      "revision": "517e187febf4945c62c0f36749ad6eb2347611ce",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:13.805550+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:14.823111+00:00"
+    },
+    "lofreq": {
+      "downloads": [
+        1477,
+        949,
+        1139,
+        1976,
+        1576,
+        1698,
+        2686,
+        1832,
+        3060,
+        1912,
+        2173,
+        2679
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          12,
+          8,
+          1,
+          1
+        ],
+        [
+          12,
+          7,
+          2,
+          1
+        ],
+        [
+          11,
+          7,
+          2,
+          2
+        ],
+        [
+          11,
+          7,
+          2,
+          2
+        ],
+        [
+          10,
+          7,
+          2,
+          3
+        ]
+      ],
+      "repository": "https://github.com/CSB5/lofreq",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNjAwMDMxMg==",
+      "revision": "46bd58d7f5b2c38c5b422820ece82b119830e4b7",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:15.792731+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:16.948959+00:00"
+    },
+    "longreadsum": {
+      "downloads": [
+        329,
+        248,
+        296,
+        201,
+        228,
+        298,
+        367,
+        229,
+        222,
+        181,
+        138,
+        898
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          12,
+          0,
+          0,
+          6
+        ],
+        [
+          8,
+          0,
+          0,
+          10
+        ],
+        [
+          4,
+          0,
+          0,
+          14
+        ],
+        [
+          4,
+          0,
+          0,
+          14
+        ],
+        [
+          4,
+          0,
+          0,
+          14
+        ]
+      ],
+      "repository": "https://github.com/WGLab/LongReadSum",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNjI5NTk5MzU=",
+      "revision": "fcce66e53ccad630234348ffb440a267c00a2ace",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:15.664680+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:16.612899+00:00"
+    },
+    "lordfast": {
+      "downloads": [
+        90,
+        76,
+        97,
+        73,
+        63,
+        71,
+        85,
+        64,
+        56,
+        66,
+        45,
+        129
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/vpc-ccg/lordfast",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5MDIwOTc1NA==",
+      "revision": "5ea340ae8e5dfe5ab127065c9f8b7cec73c8d7cf",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:17.205943+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:17.887895+00:00"
+    },
+    "mapseq": {
+      "downloads": [
+        130,
+        137,
+        160,
+        110,
+        97,
+        82,
+        109,
+        71,
+        68,
+        97,
+        84,
+        275
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/jfmrod/MAPseq",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5NzM0MjA2Ng==",
+      "revision": "28f75fd192cf50a6bbea5eb2ad1b28431ebed54e",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:17.516061+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:18.313180+00:00"
+    },
+    "masurca": {
+      "downloads": [
+        258,
+        256,
+        314,
+        174,
+        404,
+        758,
+        449,
+        337,
+        392,
+        438,
+        393,
+        529
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          24,
+          0,
+          0,
+          1
+        ],
+        [
+          24,
+          0,
+          0,
+          1
+        ],
+        [
+          24,
+          0,
+          0,
+          1
+        ],
+        [
+          23,
+          0,
+          0,
+          2
+        ],
+        [
+          23,
+          0,
+          0,
+          2
+        ]
+      ],
+      "repository": "https://github.com/alekseyzimin/masurca",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTczNjQyNjE=",
+      "revision": "43e485a2485fd2ec358ceb84a354f81fb9b0de45",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:17.696166+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:18.893784+00:00"
+    },
+    "metaphlan": {
+      "downloads": [
+        38820,
+        38962,
+        11519,
+        2619,
+        2643,
+        2440,
+        2306,
+        2960,
+        3710,
+        2849,
+        2858,
+        3657
+      ],
+      "commits": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        6,
+        4,
+        10,
+        2,
+        1,
+        1
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/biobakery/MetaPhlAn",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNDE4MjQwMjE=",
+      "revision": "612a852fa5edd5d95ff3600ab020e9decc073dc1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:18.835634+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:20.236474+00:00"
+    },
+    "minced": {
+      "downloads": [
+        8651,
+        8811,
+        4514,
+        3177,
+        3978,
+        4180,
+        4266,
+        3931,
+        4265,
+        4022,
+        4258,
+        5174
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/ctSkennerton/minced",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNDQ4NDk0Mg==",
+      "revision": "10f0a26eaedad0f5969e79def0721b20db2626cd",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:19.090005+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:20.201550+00:00"
+    },
+    "minimap2": {
+      "downloads": [
+        36526,
+        21039,
+        23903,
+        27838,
+        28907,
+        31498,
+        34379,
+        32603,
+        55017,
+        55755,
+        59340,
+        78063
+      ],
+      "commits": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        8,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        4,
+        5,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/lh3/minimap2",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5NzYxMjQ4MQ==",
+      "revision": "9bbf994c25831ff695311eef91ea9c4f73dff214",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:19.852842+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:20.999803+00:00"
+    },
+    "mitofinder": {
+      "downloads": [
+        76,
+        60,
+        73,
+        117,
+        170,
+        57,
+        75,
+        64,
+        59,
+        80,
+        111,
+        139
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          9,
+          10,
+          4,
+          2
+        ],
+        [
+          9,
+          8,
+          6,
+          2
+        ],
+        [
+          8,
+          9,
+          6,
+          2
+        ],
+        [
+          8,
+          9,
+          6,
+          2
+        ],
+        [
+          8,
+          9,
+          6,
+          2
+        ]
+      ],
+      "repository": "https://github.com/RemiAllio/MitoFinder",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxOTU0Mzc3NjE=",
+      "revision": "e8ab3adc53786a7c1a6f7638b7ed211dce719d78",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:21.000040+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:22.273977+00:00"
+    },
+    "mlst": {
+      "downloads": [
+        10924,
+        11121,
+        11162,
+        9681,
+        10378,
+        8698,
+        7325,
+        6699,
+        9196,
+        13050,
+        15016,
+        13449
+      ],
+      "commits": [
+        0,
+        35,
+        30,
+        0,
+        8,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        36,
+        0,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/tseemann/mlst",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxOTM5OTUzMA==",
+      "revision": "950abcc0bd855d148d59fda10bf560e269fe30d8",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:21.429651+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:24.180617+00:00"
+    },
+    "mmseqs2": {
+      "downloads": [
+        31759,
+        18355,
+        22161,
+        23561,
+        33275,
+        36103,
+        40215,
+        33908,
+        34788,
+        32903,
+        32496,
+        39101
+      ],
+      "commits": [
+        10,
+        3,
+        6,
+        7,
+        29,
+        5,
+        15,
+        27,
+        7,
+        20,
+        31,
+        31
+      ],
+      "replies": [
+        11,
+        4,
+        1,
+        1,
+        4,
+        2,
+        2,
+        194,
+        1,
+        3,
+        12,
+        25
+      ],
+      "issues": null,
+      "repository": "https://github.com/soedinglab/MMseqs2",
+      "repoId": "MDEwOlJlcG9zaXRvcnk2Mzc1NTU4Nw==",
+      "revision": "79655858e784fa74dbf2ceea97910208720dbdee",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:23.018520+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:34.784222+00:00"
+    },
+    "mreps": {
+      "downloads": [
+        223,
+        171,
+        262,
+        247,
+        336,
+        332,
+        348,
+        319,
+        227,
+        251,
+        223,
+        326
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/gregorykucherov/mreps",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNTA0MjM1Mg==",
+      "revision": "5e0ec29fe3ac25373c026d2f849208acea7eec76",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:23.143344+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:23.740604+00:00"
+    },
+    "muscle": {
+      "downloads": [
+        29785,
+        18536,
+        22518,
+        27825,
+        27384,
+        25396,
+        27719,
+        29015,
+        34609,
+        38749,
+        45349,
+        46498
+      ],
+      "commits": [
+        0,
+        1,
+        0,
+        5,
+        0,
+        2,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0
+      ],
+      "replies": [
+        2,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "issues": null,
+      "repository": "https://github.com/rcedgar/muscle",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNzg1MDgwODA=",
+      "revision": "29aa0671d0e46c862457749c7f2d87f29007b8eb",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:24.630222+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:26.223048+00:00"
+    },
+    "nanomod": {
+      "downloads": [
+        1,
+        null,
+        3,
+        1,
+        5,
+        7,
+        6,
+        7,
+        5,
+        10,
+        5,
+        9
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          3,
+          2,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          1,
+          2
+        ]
+      ],
+      "repository": "https://github.com/WGLab/NanoMod",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMjIxMDUzMDg=",
+      "revision": "d3b93edbcc707c983e7a18e0dd2d2b51c3019dc1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:25.233642+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:26.328943+00:00"
+    },
+    "ngmlr": {
+      "downloads": [
+        14003,
+        14091,
+        14015,
+        11686,
+        12594,
+        10143,
+        8281,
+        5856,
+        8684,
+        11948,
+        12814,
+        12913
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/philres/ngmlr",
+      "repoId": "MDEwOlJlcG9zaXRvcnk2NzEzMjMwNA==",
+      "revision": "a2a31fb6a63547be29c5868a7747e0c6f6e9e41f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:27.044923+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:28.488637+00:00"
+    },
+    "pairix": {
+      "downloads": [
+        2515,
+        2147,
+        2546,
+        2064,
+        2636,
+        3403,
+        2785,
+        2646,
+        7914,
+        10106,
+        7016,
+        6992
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          0
+        ]
+      ],
+      "repository": "https://github.com/4dn-dcic/pairix",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3MjIzNDA5MQ==",
+      "revision": "60d71341dab88e72d3c1e8b0cc02908133ced0a1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:27.188839+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:28.029019+00:00"
+    },
+    "pandaseq": {
+      "downloads": [
+        16336,
+        16543,
+        16458,
+        13812,
+        14781,
+        11981,
+        9673,
+        6822,
+        10193,
+        14310,
+        16736,
+        16680
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/neufeld/pandaseq",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzk4Mjgz",
+      "revision": "5eb701bcf62c13ccc58acea69bb21a9814849dac",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:28.902780+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:30.575530+00:00"
+    },
+    "pasta": {
+      "downloads": [
+        13140,
+        13076,
+        15341,
+        19573,
+        17919,
+        16876,
+        15308,
+        17456,
+        20407,
+        26218,
+        30065,
+        32658
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/smirarab/pasta",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzU2MzIxMA==",
+      "revision": "24c7adce978617f4050e2feb60a5eb99f4ae3e46",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:29.330884+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:30.477337+00:00"
+    },
+    "peptide-shaker": {
+      "downloads": [
+        168686,
+        171038,
+        41932,
+        1137,
+        1022,
+        899,
+        1037,
+        568,
+        710,
+        967,
+        776,
+        1776
+      ],
+      "commits": [
+        4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "replies": [
+        3,
+        2,
+        0,
+        7,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/CompOmics/peptide-shaker",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0MTE3ODM5MA==",
+      "revision": "dfb9f31ab20f4bd52010c3ea3c11e0e2939c0f9b",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:31.452300+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:32.888816+00:00"
+    },
+    "pgrc": {
+      "downloads": [
+        106,
+        61,
+        65,
+        49,
+        68,
+        86,
+        99,
+        57,
+        68,
+        41,
+        34,
+        107
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/kowallus/PgRC",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNDQwMDY4Njg=",
+      "revision": "c2d85e4025c2f1a46cc72c96da7c04ebec642345",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:31.356855+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:31.952530+00:00"
+    },
+    "phyloflash": {
+      "downloads": [
+        145,
+        113,
+        129,
+        100,
+        116,
+        159,
+        138,
+        126,
+        108,
+        164,
+        151,
+        284
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          20,
+          1,
+          0,
+          0
+        ],
+        [
+          19,
+          1,
+          0,
+          1
+        ],
+        [
+          18,
+          1,
+          0,
+          2
+        ],
+        [
+          18,
+          1,
+          0,
+          2
+        ],
+        [
+          18,
+          1,
+          0,
+          2
+        ]
+      ],
+      "repository": "https://github.com/HRGV/phyloFlash",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzMDkyMjcyMg==",
+      "revision": "95198bc0adf987a895f9af89825948863af8bb1c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:32.900547+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:34.619059+00:00"
+    },
+    "picard": {
+      "downloads": [
+        227037,
+        222405,
+        62830,
+        26943,
+        15443,
+        15722,
+        13009,
+        15086,
+        23807,
+        24800,
+        27896,
+        26648
+      ],
+      "commits": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/broadinstitute/picard",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxODIyNTkxMw==",
+      "revision": "40c3e2b56197bc581008f0bebb66ce81a55671e3",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:33.875700+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:35.213346+00:00"
+    },
+    "pirate": {
+      "downloads": [
+        141,
+        149,
+        213,
+        209,
+        92,
+        116,
+        121,
+        105,
+        90,
+        146,
+        115,
+        251
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          6,
+          3,
+          1,
+          0
+        ],
+        [
+          4,
+          3,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          4,
+          0
+        ],
+        [
+          1,
+          4,
+          5,
+          0
+        ],
+        [
+          0,
+          3,
+          7,
+          0
+        ]
+      ],
+      "repository": "https://github.com/SionBayliss/PIRATE",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5NTEyMDQ3NA==",
+      "revision": "148f649c608bd171041a426a238277a93ba568f0",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:35.573393+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:36.865261+00:00"
+    },
+    "pirs": {
+      "downloads": [
+        26,
+        3,
+        15,
+        1,
+        38,
+        44,
+        42,
+        46,
+        39,
+        53,
+        39,
+        73
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/galaxy001/pirs",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMDM3MzkxMg==",
+      "revision": "bee9b594f4d0e10580aae77ec411cecec4a77219",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:35.634307+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:36.320241+00:00"
+    },
+    "portcullis": {
+      "downloads": [
+        28314,
+        28747,
+        7119,
+        288,
+        267,
+        1040,
+        1478,
+        632,
+        376,
+        409,
+        386,
+        665
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/EI-CoreBioinformatics/portcullis",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxODc5NzQwNw==",
+      "revision": "3adf757e3f90ef4a931025906fa82d7aabd53fba",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:24:19.221269+00:00",
+      "repliesRetrieved": "2026-12-23T12:24:20.677706+00:00"
+    },
+    "prank": {
+      "downloads": [
+        11008,
+        11246,
+        13003,
+        16926,
+        15201,
+        14931,
+        13876,
+        15583,
+        18895,
+        25379,
+        29608,
+        31481
+      ],
+      "commits": [
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/ariloytynoja/prank-msa",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNjM1NzU4MQ==",
+      "revision": "10c09e42cf298057cebbc539cf1536f2f86b6daf",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:36.523915+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:37.405024+00:00"
+    },
+    "primer3": {
+      "downloads": [
+        53929,
+        54700,
+        13677,
+        578,
+        659,
+        936,
+        1158,
+        1096,
+        1588,
+        1495,
+        1907,
+        3136
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/primer3-org/primer3",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMDY3OTYyMzY=",
+      "revision": "1fe3c80f273de61dc3f107e68bef2e652bacc75f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:37.173347+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:38.572105+00:00"
+    },
+    "prodigal": {
+      "downloads": [
+        14206,
+        12214,
+        14821,
+        16651,
+        15948,
+        17110,
+        16631,
+        18481,
+        22240,
+        21584,
+        37323,
+        28445
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/hyattpd/Prodigal",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTM1MjYzNg==",
+      "revision": "c1e2d361479cc1b18175ea79ebd8ff10411c46cb",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:37.717028+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:38.903688+00:00"
+    },
+    "prophyle": {
+      "downloads": [
+        59238,
+        59984,
+        14805,
+        444,
+        693,
+        811,
+        1005,
+        545,
+        682,
+        732,
+        587,
+        1091
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/prophyle/prophyle",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0OTA3NjUwMg==",
+      "revision": "7d88d4b41fcc6a6b0f7e1b9b662614dd5c2aa92f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:24:22.627688+00:00",
+      "repliesRetrieved": "2026-12-23T12:24:23.826976+00:00"
+    },
+    "pyfaidx": {
+      "downloads": [
+        36094,
+        24359,
+        26641,
+        24593,
+        28162,
+        27384,
+        23588,
+        22988,
+        32721,
+        38418,
+        42929,
+        43148
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        25
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "issues": null,
+      "repository": "https://github.com/mdshw5/pyfaidx",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMjc5MjE3Mw==",
+      "revision": "428b734316d16d00ade60506132feee7c1c7a3b0",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:38.714570+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:40.330201+00:00"
+    },
+    "pyrodigal": {
+      "downloads": [
+        6129,
+        4707,
+        7193,
+        6328,
+        13165,
+        15544,
+        19846,
+        14674,
+        16752,
+        18012,
+        19601,
+        58991
+      ],
+      "commits": [
+        2,
+        0,
+        14,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        2,
+        13,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "issues": null,
+      "repository": "https://github.com/althonos/pyrodigal",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNTkxMDk5NjE=",
+      "revision": "a722ee3bc591bbff68544c9c052974d616be278a",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:39.738116+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:41.094804+00:00"
+    },
+    "raxml": {
+      "downloads": [
+        58202,
+        57968,
+        60873,
+        54705,
+        57750,
+        49274,
+        42639,
+        38291,
+        48393,
+        64242,
+        75072,
+        77288
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/stamatak/standard-RAxML",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxOTY1MzA5",
+      "revision": "36ec36110631c34692abcd4f24ca7b3e2fea742a",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:39.722672+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:41.041762+00:00"
+    },
+    "rfmix": {
+      "downloads": [
+        168,
+        96,
+        149,
+        94,
+        373,
+        391,
+        395,
+        207,
+        125,
+        108,
+        131,
+        261
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          1,
+          1
+        ],
+        [
+          9,
+          0,
+          1,
+          1
+        ]
+      ],
+      "repository": "https://github.com/slowkoni/rfmix",
+      "repoId": "MDEwOlJlcG9zaXRvcnk1MzQ0NjY3OQ==",
+      "revision": "09599c19c69f81571c7a7aab4cd2d847a9e0633a",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:41.108915+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:42.312697+00:00"
+    },
+    "rgi": {
+      "downloads": [
+        17260,
+        17115,
+        5034,
+        1009,
+        924,
+        910,
+        978,
+        1142,
+        2002,
+        1944,
+        3480,
+        1852
+      ],
+      "commits": [
+        4,
+        14,
+        1,
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        1,
+        9,
+        14
+      ],
+      "replies": [
+        2,
+        5,
+        5,
+        0,
+        6,
+        1,
+        3,
+        0,
+        1,
+        1,
+        6,
+        14
+      ],
+      "issues": null,
+      "repository": "https://github.com/arpcard/rgi",
+      "repoId": "MDEwOlJlcG9zaXRvcnk4MTE1MTc3Mg==",
+      "revision": "c3b64464e5469b450a9ab3f3cbc2fbb86441fae2",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:42.172325+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:43.618326+00:00"
+    },
+    "rsem": {
+      "downloads": [
+        18990,
+        18787,
+        6688,
+        2553,
+        3143,
+        4448,
+        2920,
+        2579,
+        2939,
+        2805,
+        3354,
+        3737
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        2,
+        9,
+        4,
+        0,
+        0,
+        7,
+        5,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/deweylab/RSEM",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMzQ1MTYz",
+      "revision": "800234e0d25d16bf7042804604c4371f12b96d9e",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:42.108833+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:43.201787+00:00"
+    },
+    "salmon": {
+      "downloads": [
+        17739,
+        16195,
+        9588,
+        7549,
+        9522,
+        18002,
+        11051,
+        9163,
+        19721,
+        17211,
+        23843,
+        24738
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        88,
+        0,
+        0,
+        218,
+        87,
+        297,
+        14,
+        98
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        25,
+        5,
+        31,
+        0,
+        2
+      ],
+      "issues": null,
+      "repository": "https://github.com/COMBINE-lab/salmon",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzMjU0OTk0Mg==",
+      "revision": "fffc6dcf5a3d810b3f7e21bc90d170f91fa39ce9",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:48.944290+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:51.545329+00:00"
+    },
+    "sambamba": {
+      "downloads": [
+        17253,
+        17063,
+        6263,
+        2742,
+        2764,
+        2875,
+        4046,
+        3320,
+        3861,
+        6526,
+        6260,
+        9368
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          18,
+          0,
+          2,
+          0
+        ],
+        [
+          18,
+          0,
+          2,
+          0
+        ],
+        [
+          17,
+          0,
+          3,
+          0
+        ],
+        [
+          15,
+          0,
+          5,
+          0
+        ],
+        [
+          15,
+          0,
+          5,
+          0
+        ]
+      ],
+      "repository": "https://github.com/biod/sambamba",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0MTY3NDgy",
+      "revision": "dba65af68708859203338caa04ac62265fcebeab",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:44.033700+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:45.271136+00:00"
+    },
+    "samsift": {
+      "downloads": [
+        32397,
+        32884,
+        8103,
+        219,
+        223,
+        201,
+        242,
+        180,
+        149,
+        199,
+        167,
+        429
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/karel-brinda/samsift",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMDE5MDMxMDM=",
+      "revision": "95a0055bc6749db26a1bfcfdec845d0866f9b2d1",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:44.428151+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:45.072945+00:00"
+    },
+    "samstat": {
+      "downloads": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        34
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        212
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0
+        ]
+      ],
+      "repository": "https://github.com/TimoLassmann/samstat",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMTM4MjQ4OTc=",
+      "revision": "241333fa33d76cde4d283ece7d692cc33ba25e4f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:47.371484+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:48.006684+00:00"
+    },
+    "samtools": {
+      "downloads": [
+        301847,
+        275641,
+        224861,
+        274470,
+        245292,
+        260789,
+        210092,
+        233160,
+        291830,
+        269393,
+        323321,
+        388237
+      ],
+      "commits": [
+        3,
+        5,
+        3,
+        14,
+        20,
+        14,
+        4,
+        5,
+        26,
+        17,
+        10,
+        23
+      ],
+      "replies": [
+        3,
+        0,
+        2,
+        11,
+        6,
+        6,
+        7,
+        4,
+        1,
+        5,
+        11,
+        2
+      ],
+      "issues": null,
+      "repository": "https://github.com/samtools/samtools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNjY2ODQx",
+      "revision": "327f0957d44bedf8ae41e219743ed4006dea06d9",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:47.158398+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:49.963883+00:00"
+    },
+    "scanpy-scripts": {
+      "downloads": [
+        21702,
+        22038,
+        5476,
+        335,
+        276,
+        373,
+        331,
+        242,
+        301,
+        409,
+        286,
+        661
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/ebi-gene-expression-group/scanpy-scripts",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNTA0NTY5MzY=",
+      "revision": "ddc08def1719d5bac2f406239c98184be574930f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:48.827393+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:49.839163+00:00"
+    },
+    "searchgui": {
+      "downloads": [
+        64841,
+        65721,
+        16121,
+        272,
+        561,
+        680,
+        580,
+        623,
+        581,
+        795,
+        606,
+        1420
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/CompOmics/searchgui",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0MTE3ODM3Mw==",
+      "revision": "3b4021a2b8f83439da830d2140860c90b72bc382",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:50.610286+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:52.032569+00:00"
+    },
+    "sepp": {
+      "downloads": [
+        33829,
+        31380,
+        14514,
+        12345,
+        12448,
+        12963,
+        11365,
+        11710,
+        10574,
+        9446,
+        17333,
+        15685
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/smirarab/sepp",
+      "repoId": "MDEwOlJlcG9zaXRvcnk0OTE1NjY0",
+      "revision": "754933c1e118a675dd8c0424219029b86f850c08",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:50.832008+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:52.184455+00:00"
+    },
+    "seqtk": {
+      "downloads": [
+        12370,
+        10313,
+        10707,
+        11098,
+        16776,
+        17476,
+        15506,
+        55493,
+        34932,
+        22066,
+        29659,
+        25251
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/lh3/seqtk",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzODEzNTkz",
+      "revision": "94e707082d39b0a038f234df676e32d9802c0dc7",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:52.390570+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:53.582079+00:00"
+    },
+    "sibeliaz": {
+      "downloads": [
+        284,
+        245,
+        276,
+        229,
+        126,
+        143,
+        153,
+        116,
+        110,
+        144,
+        110,
+        425
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0
+        ]
+      ],
+      "repository": "https://github.com/medvedevgroup/SibeliaZ",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3ODU2NTEyMQ==",
+      "revision": "88576c624a39fe96c8e3ea952ce3d1960ce538d2",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:52.916928+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:54.368165+00:00"
+    },
+    "simug": {
+      "downloads": [
+        36,
+        17,
+        15,
+        40,
+        20,
+        32,
+        26,
+        34,
+        21,
+        105,
+        57,
+        57
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          0,
+          4,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          0
+        ]
+      ],
+      "repository": "https://github.com/yjx1217/simuG",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNjAzNTYzNjM=",
+      "revision": "0289e584995b6cc0e6e959f98b8e277f4106e168",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:53.000038+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:53.820514+00:00"
+    },
+    "slow5tools": {
+      "downloads": [
+        50031,
+        50740,
+        12460,
+        331,
+        698,
+        897,
+        921,
+        415,
+        404,
+        439,
+        450,
+        802
+      ],
+      "commits": [
+        0,
+        3,
+        22,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/hasindu2008/slow5tools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzNzE1ODg3NTc=",
+      "revision": "8341d93b175cace57f8a6bae6049af6b87630e0c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:54.488766+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:56.096660+00:00"
+    },
+    "snakemake-minimal": {
+      "downloads": [
+        53020,
+        35914,
+        41283,
+        45931,
+        51493,
+        50681,
+        48745,
+        90312,
+        67517,
+        62774,
+        73786,
+        84834
+      ],
+      "commits": [
+        17,
+        11,
+        17,
+        4,
+        60,
+        5,
+        40,
+        18,
+        10,
+        13,
+        7,
+        8
+      ],
+      "replies": [
+        3,
+        13,
+        4,
+        2,
+        11,
+        13,
+        0,
+        3,
+        1,
+        2,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/snakemake/snakemake",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMTI4NDAyMDA=",
+      "revision": "4bea323113c0037a06e6d1a4d887e023c51c1bc3",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:57.825877+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:16.517584+00:00"
+    },
+    "spades": {
+      "downloads": [
+        43081,
+        41201,
+        16564,
+        8453,
+        9447,
+        9800,
+        11613,
+        9732,
+        13699,
+        14120,
+        26833,
+        21824
+      ],
+      "commits": [
+        15,
+        0,
+        11,
+        3,
+        10,
+        0,
+        36,
+        10,
+        0,
+        0,
+        5,
+        5
+      ],
+      "replies": [
+        3,
+        3,
+        0,
+        3,
+        5,
+        0,
+        2,
+        1,
+        7,
+        4,
+        2,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/ablab/spades",
+      "repoId": "MDEwOlJlcG9zaXRvcnk2MDE4NzE4Ng==",
+      "revision": "76a8a75d7d50ac8b6b462483b95f630a0d417a7f",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:55.400008+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:58.031977+00:00"
+    },
+    "sra-tools": {
+      "downloads": [
+        13288,
+        10847,
+        10930,
+        14946,
+        27138,
+        49209,
+        27998,
+        60360,
+        43388,
+        24529,
+        33657,
+        32579
+      ],
+      "commits": [
+        57,
+        27,
+        48,
+        23,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        1,
+        0,
+        3,
+        4,
+        1,
+        5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/ncbi/sra-tools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMzIwMzU5OA==",
+      "revision": "434ae787c86e32e7faa5e80417a342c365fa03b0",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:58.277532+00:00",
+      "repliesRetrieved": "2026-12-23T12:22:59.706241+00:00"
+    },
+    "star": {
+      "downloads": [
+        139176,
+        123617,
+        42063,
+        17536,
+        19781,
+        30202,
+        18112,
+        52735,
+        39583,
+        23852,
+        31244,
+        35938
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/alexdobin/STAR",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNzc3ODg2OQ==",
+      "revision": "b1edc1208d91a53bf40ebae8669f71d50b994851",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:22:58.835843+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:03.148867+00:00"
+    },
+    "star-fusion": {
+      "downloads": [
+        34236,
+        34660,
+        43705,
+        38993,
+        41714,
+        33609,
+        27167,
+        19366,
+        29185,
+        41289,
+        49286,
+        48029
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/STAR-Fusion/STAR-Fusion",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzMzg2NDgyMA==",
+      "revision": "b200123caed65bc861ec8d1028b88853ff554ce3",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:00.708014+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:02.088972+00:00"
+    },
+    "strainge": {
+      "downloads": [
+        387,
+        321,
+        407,
+        298,
+        299,
+        373,
+        473,
+        294,
+        314,
+        311,
+        265,
+        591
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          14,
+          0,
+          0,
+          3
+        ],
+        [
+          13,
+          0,
+          0,
+          4
+        ],
+        [
+          12,
+          0,
+          0,
+          5
+        ],
+        [
+          12,
+          0,
+          0,
+          5
+        ],
+        [
+          12,
+          0,
+          0,
+          5
+        ]
+      ],
+      "repository": "https://github.com/broadinstitute/StrainGE",
+      "repoId": "MDEwOlJlcG9zaXRvcnk3MTM1NjkyMA==",
+      "revision": "86de923dba7f70b25cf1f887a4873fa4eae63eeb",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:03.011919+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:03.982090+00:00"
+    },
+    "stringtie": {
+      "downloads": [
+        51227,
+        51341,
+        51140,
+        44228,
+        45918,
+        40833,
+        31876,
+        22666,
+        32462,
+        43930,
+        51687,
+        51632
+      ],
+      "commits": [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        5,
+        0,
+        0
+      ],
+      "replies": [
+        6,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/gpertea/stringtie",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyNTE3MDYxOA==",
+      "revision": "7732116c9c817db2ae90add21b77f80ee2fb7c0a",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:04.123241+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:05.395030+00:00"
+    },
+    "tedna": {
+      "downloads": [
+        58,
+        14,
+        31,
+        11,
+        206,
+        216,
+        227,
+        63,
+        31,
+        32,
+        23,
+        49
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "repository": "https://github.com/mzytnicki/tedna",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNjE2NjM2MTM=",
+      "revision": "d49feb317f92ae87308679528f2092cb9cda9ede",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:04.795684+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:05.312202+00:00"
+    },
+    "thesias": {
+      "downloads": [
+        48,
+        34,
+        48,
+        36,
+        36,
+        46,
+        44,
+        42,
+        38,
+        52,
+        35,
+        97
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/daissi/thesias",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMzI2NTAwNDA=",
+      "revision": "10201fddde57ea1449da7c58e94ef6c87a609848",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:06.137808+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:06.561284+00:00"
+    },
+    "trinity": {
+      "downloads": [
+        21443,
+        21004,
+        10806,
+        6320,
+        6734,
+        7356,
+        5263,
+        4088,
+        5420,
+        7288,
+        9685,
+        8983
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "issues": null,
+      "repository": "https://github.com/trinityrnaseq/trinityrnaseq",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMjczNjk1Mg==",
+      "revision": "98b3b95b15d5ed7efa8e3c1ce764674c12c81fb0",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:06.334781+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:17.762504+00:00"
+    },
+    "trnascan-se": {
+      "downloads": [
+        24082,
+        23357,
+        8582,
+        4202,
+        4472,
+        5747,
+        4811,
+        4735,
+        6070,
+        5281,
+        6685,
+        44876
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/UCSC-LoweLab/tRNAscan-SE",
+      "repoId": "MDEwOlJlcG9zaXRvcnk1MzMzNjgzNA==",
+      "revision": "c18a50bc30efd06b9311c6825b4bec4c72be757d",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:07.429268+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:08.749184+00:00"
+    },
+    "ultra": {
+      "downloads": [
+        125,
+        73,
+        105,
+        69,
+        327,
+        351,
+        372,
+        123,
+        52,
+        40,
+        44,
+        118
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          2,
+          8,
+          8,
+          0
+        ],
+        [
+          0,
+          6,
+          12,
+          0
+        ],
+        [
+          0,
+          5,
+          13,
+          0
+        ],
+        [
+          0,
+          4,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          17,
+          0
+        ]
+      ],
+      "repository": "https://github.com/TravisWheelerLab/ULTRA",
+      "repoId": "MDEwOlJlcG9zaXRvcnk5MTYxMjI5Nw==",
+      "revision": "9ae81dde8e823961d90c240e83f83b3c51316189",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:09.593381+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:10.720708+00:00"
+    },
+    "unicycler": {
+      "downloads": [
+        71815,
+        72637,
+        18999,
+        1630,
+        1954,
+        2276,
+        2409,
+        2217,
+        3011,
+        2340,
+        2394,
+        3206
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/rrwick/Unicycler",
+      "repoId": "MDEwOlJlcG9zaXRvcnk1MzgzMzkzMA==",
+      "revision": "1429301eb24df9162f3c9386e8522f942594ae42",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:11.549206+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:12.699537+00:00"
+    },
+    "vcfdist": {
+      "downloads": [
+        346,
+        330,
+        366,
+        290,
+        209,
+        135,
+        185,
+        91,
+        111,
+        94,
+        145,
+        430
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          4,
+          5,
+          15,
+          1
+        ],
+        [
+          1,
+          4,
+          19,
+          1
+        ],
+        [
+          0,
+          3,
+          21,
+          1
+        ],
+        [
+          0,
+          2,
+          22,
+          1
+        ],
+        [
+          0,
+          1,
+          23,
+          1
+        ]
+      ],
+      "repository": "https://github.com/TimD1/vcfdist",
+      "repoId": "R_kgDOHDCS3Q",
+      "revision": "655025b531d74fad14f5a44c89a3f6a6d200ed5d",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:13.528068+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:16.482543+00:00"
+    },
+    "vcftools": {
+      "downloads": [
+        31040,
+        28012,
+        44095,
+        40692,
+        43899,
+        30776,
+        28123,
+        44078,
+        39325,
+        85927,
+        41545,
+        48756
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/vcftools/vcftools",
+      "repoId": "MDEwOlJlcG9zaXRvcnkzODA1MjA1OA==",
+      "revision": "1f87a83402ffd17ea2723a456b7edf5d80b4a22c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:17.448704+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:18.609786+00:00"
+    },
+    "viewbs": {
+      "downloads": [
+        115,
+        100,
+        116,
+        90,
+        48,
+        51,
+        55,
+        55,
+        51,
+        65,
+        52,
+        151
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "repository": "https://github.com/xie186/ViewBS",
+      "repoId": "MDEwOlJlcG9zaXRvcnk2Mjc3NDM2OQ==",
+      "revision": "087bc7af0afd9d0a9d675e2fb34db9e8b600b067",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:17.396360+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:18.844806+00:00"
+    },
+    "vsearch": {
+      "downloads": [
+        8477,
+        6715,
+        9005,
+        9466,
+        9902,
+        10438,
+        10888,
+        7948,
+        21424,
+        18650,
+        18314,
+        21726
+      ],
+      "commits": [
+        1,
+        3,
+        32,
+        69,
+        80,
+        154,
+        5,
+        262,
+        651,
+        427,
+        514,
+        41
+      ],
+      "replies": [
+        3,
+        6,
+        7,
+        6,
+        11,
+        3,
+        2,
+        1,
+        0,
+        4,
+        28,
+        0
+      ],
+      "issues": [
+        [
+          1,
+          9,
+          15,
+          0
+        ],
+        [
+          0,
+          8,
+          17,
+          0
+        ],
+        [
+          0,
+          6,
+          19,
+          0
+        ],
+        [
+          0,
+          4,
+          21,
+          0
+        ],
+        [
+          0,
+          2,
+          23,
+          0
+        ]
+      ],
+      "repository": "https://github.com/torognes/vsearch",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxOTg0ODM1Mw==",
+      "revision": "c5b5f1e94b9c1c385fd614bb6e63cb3cdde24cef",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:37.106567+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:40.233555+00:00"
+    },
+    "winnowmap": {
+      "downloads": [
+        505,
+        466,
+        367,
+        301,
+        372,
+        318,
+        362,
+        358,
+        725,
+        514,
+        735,
+        557
+      ],
+      "commits": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": [
+        [
+          12,
+          1,
+          0,
+          3
+        ],
+        [
+          12,
+          1,
+          0,
+          3
+        ],
+        [
+          11,
+          2,
+          0,
+          3
+        ],
+        [
+          11,
+          2,
+          0,
+          3
+        ],
+        [
+          10,
+          3,
+          0,
+          3
+        ]
+      ],
+      "repository": "https://github.com/marbl/Winnowmap",
+      "repoId": "MDEwOlJlcG9zaXRvcnkyMzk2NTg3MjI=",
+      "revision": "72403b350fafd3aec98d1a6c67123d0d0d1dff7c",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:19.428751+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:20.613437+00:00"
+    },
+    "yacrd": {
+      "downloads": [
+        35348,
+        35794,
+        8942,
+        390,
+        331,
+        283,
+        371,
+        200,
+        272,
+        281,
+        251,
+        820
+      ],
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/natir/yacrd",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxMjcyMTAzODQ=",
+      "revision": "36f69046e13d807d13ab9ccecec2b52dc770b485",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:19.663801+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:20.915363+00:00"
+    },
+    "zdb": {
+      "downloads": [
+        22021,
+        22344,
+        5817,
+        522,
+        162,
+        182,
+        160,
+        135,
+        144,
+        177,
+        128,
+        778
+      ],
+      "commits": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        11,
+        0,
+        0,
+        24,
+        3,
+        2
+      ],
+      "replies": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "issues": null,
+      "repository": "https://github.com/metagenlab/zDB",
+      "repoId": "MDEwOlJlcG9zaXRvcnkxNTg2MTU1OTg=",
+      "revision": "3db3cbcc1c2570523bc2c5e6b4c9701b3ed5ecda",
+      "issuesEnabled": true,
+      "commitsRetrieved": "2026-12-23T12:23:21.513894+00:00",
+      "repliesRetrieved": "2026-12-23T12:23:22.624072+00:00"
+    }
+  }
+}

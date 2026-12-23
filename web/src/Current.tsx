@@ -3,6 +3,7 @@ import records from './december.json'
 import study from './study.json'
 import { eventLabel, Table } from './Study'
 import metadata from './reportMetadata.json'
+import { Trends, trendEvidence } from './Trends'
 import { Copy, useParams } from './common'
 import './current.css'
 
@@ -430,14 +431,17 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
   const studyUrl = `#/study?tool=${id}`
   const invalid = tool?.probes.find((p) => p.probe === 'invalid' && p.status === 'OBSERVED')
   const lang = tool && languages[tool.language]
+  const trends = trendEvidence(id)
   const evidence = {
     package: id,
     channelSnapshot: '2026-12-22',
     metadata: info,
     command: tool,
     stewardship: s,
+    trends,
   }
   const sections = [
+    ['Activity and downloads', <Trends id={id} years={s?.years} publication={s?.publication} />],
     [
       'Maintenance and stewardship',
       s ? (
@@ -456,7 +460,10 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           <a href={studyUrl}>Stewardship record</a> · Activity, issues and handover evidence
         </>
       ) : (
-        <p>Outside the 60-repository stewardship sample. Maintenance status is unknown.</p>
+        <p>
+          Outside the 60-repository stewardship sample. Monthly activity alone cannot establish
+          maintenance status.
+        </p>
       ),
     ],
     [
@@ -608,6 +615,22 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           Description and channel version:{' '}
           <a href={`https://anaconda.org/bioconda/${id}`}>Bioconda package</a>, snapshot of 22
           December 2026. <a href="#/methods">Assessment methods</a>
+        </p>
+        <p>
+          Monthly series:{' '}
+          {trends.revision && (
+            <>
+              <a href={`${trends.repository}/commit/${trends.revision}`}>default branch revision</a>{' '}
+              and public GitHub issues.{' '}
+            </>
+          )}
+          Commits use the committer date and require a linked, non-bot author. Replies exclude bots
+          and unidentified participants. Months before the first complete repository month are
+          unavailable. Downloads come from{' '}
+          <a href="https://anaconda-package-data.s3.amazonaws.com/?prefix=conda/monthly/">
+            Anaconda’s monthly package records
+          </a>
+          .
         </p>
         {s && (
           <p>

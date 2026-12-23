@@ -1,5 +1,28 @@
 # Current website release
 
+### Activity on individual software pages
+
+The December 23 collection uses the same twelve complete UTC months as the
+download series (November 2025 through October 2026). The 128 package pages
+link to 128 distinct public GitHub repository IDs. Four repository redirects
+were reconciled by matching the REST and GraphQL IDs. This descriptive series
+is independent of the frozen December 22 stewardship census.
+
+`web/src/trends.json` records monthly counts, pinned default branch revisions
+and retrieval times. Commits are dated by committer timestamp and require a
+linked non-bot author. Issue replies count qualifying owner, member and
+collaborator comments on other people's issues, including older issues updated
+in the window. Comments on pull requests are excluded. Each URL counts once;
+multiple comments on a single issue are possible. A disabled issue tracker or
+incomplete retrieval yields an unavailable series. Absent monthly package rows
+are null. Download totals sum observed months and include indirect installations.
+
+The annual view uses the original five publication-aligned years where
+available. Issue follow-up uses the separate 650-issue sample and its five
+existing milestones. Counts of issues with a reply and issues with a first
+closure overlap; the JSON contains the four disjoint outcomes in the order
+neither, reply only, both, closure only. Closure is not evidence of resolution.
+
 The site presents the December 2026 stewardship study and command checks only.
 `web/src/december.json` contains the verified observations plus project and package
 identifiers. The active interface is `web/src/Current.tsx`. `web/site` is Vite’s

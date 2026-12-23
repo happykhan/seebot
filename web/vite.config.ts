@@ -9,7 +9,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: 'report-metadata', test: /reportMetadata\.json$/ }],
+          groups: [{ name: 'report-metadata', test: /(reportMetadata|trends|study)\.json$/ }],
         },
       },
     },

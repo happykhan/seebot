@@ -101,7 +101,7 @@ test('Individual reports combine only eligible evidence', async ({ page: p }) =>
   await expect(p.locator('.report')).toContainText('Stewardship study only')
   await expect(p.locator('.report')).not.toContainText('Tested version')
   await p.goto('./#/software/cutadapt')
-  await expect(p.locator('.report section')).toHaveCount(9)
+  await expect(p.locator('.report section')).toHaveCount(10)
   await expect(p.locator('.report')).toContainText('Python diagnostics')
   await expect(p.locator('table[aria-label="Seemann recommendations"] tbody tr')).toHaveCount(10)
   await p.getByText(/Declared dependencies/).click()
@@ -111,11 +111,37 @@ test('Individual reports combine only eligible evidence', async ({ page: p }) =>
   expect((await dl).suggestedFilename()).toBe('seebot-cutadapt-2026-12.json')
   await p.goto('./#/software/samtools')
   await expect(p.locator('.report')).toContainText('Line 20')
+  await expect(p.locator('.history-plot')).toContainText('3,298,933 total')
+  await p.locator('.history-axis button').first().click()
+  await expect(p.locator('.history-plot figcaption')).toContainText('301,847')
   await p.getByText('Build and evidence identifiers').click()
   await check(p, 'samtools')
   await p.goto('./#/software/fastp')
   await expect(p.locator('.report')).toContainText('Latest observed event')
+  await expect(p.locator('.history-plot')).toHaveCount(2)
+  await expect(p.locator('.history-plot').last()).toContainText('8 of 25 by day 365')
   await check(p, 'fastp')
+  const trends = p.locator('.tool-trends')
+  await p.mouse.move(0, 0)
+  expect(
+    await trends
+      .locator('.history-scale span')
+      .evaluateAll((nodes) =>
+        nodes.every(
+          (node) =>
+            node.clientHeight <= Math.ceil(parseFloat(getComputedStyle(node).lineHeight)) &&
+            node.scrollWidth <= node.clientWidth,
+        ),
+      ),
+  ).toBe(true)
+  if (shots) await trends.screenshot({ path: `${shots}/plots-${p.viewportSize()?.width}.png` })
+  await p.getByRole('button', { name: 'After publication' }).click()
+  await expect(trends).toContainText('Five years from 2018-09')
+  await expect(trends.locator('.history-plot').first().locator('.history-axis button')).toHaveCount(
+    5,
+  )
+  await trends.locator('summary').first().click()
+  await expect(trends.locator('tbody tr').first()).toContainText('Year 1')
 })
 test('Search and evidence for incomplete checks', async ({ page: p }) => {
   await p.goto('./#/')

@@ -1,0 +1,129 @@
+.tool-trends {
+  container-type: inline-size;
+}
+.history-switch {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.history-switch button {
+  border: 0;
+  border-radius: 0;
+  padding: 8px 0;
+  color: var(--muted);
+}
+.history-switch button[aria-pressed='true'] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px currentColor;
+}
+.study .history-plot {
+  margin: 18px 0;
+  --gutter: 60px;
+}
+.history-series {
+  margin-top: 22px;
+  --ink: var(--chart);
+}
+.history-series.orange {
+  --ink: var(--coral);
+}
+.history-series.slate {
+  --ink: var(--muted);
+}
+.history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+  margin-bottom: 10px;
+}
+.history-heading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.history-bars,
+.history-axis {
+  display: flex;
+  position: relative;
+  margin-left: var(--gutter);
+}
+.history-bars {
+  height: 82px;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(var(--line), var(--line)) center/100% 1px no-repeat;
+}
+.history-bars .history-scale {
+  position: absolute;
+  width: calc(var(--gutter) - 6px);
+  white-space: nowrap;
+  right: calc(100% + 6px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  inset-block: -7px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+.history-bars > div:not(.history-scale) {
+  cursor: pointer;
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.history-bars i {
+  display: block;
+  width: 62%;
+  max-width: 58px;
+  min-height: 1px;
+  background: var(--ink);
+}
+.history-bars i.zero {
+  background: transparent;
+}
+.history-bars .highlight {
+  background: color-mix(in srgb, var(--chart) 18%, transparent);
+}
+.history-axis button {
+  flex: 1;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text);
+  border: 0;
+  border-radius: 0;
+}
+.history-axis b {
+  display: none;
+}
+.study .history-plot figcaption {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--inset);
+  color: var(--text);
+  font-size: 13px;
+}
+.software-report .history-plot details {
+  margin: 0;
+}
+@container (max-width:480px) {
+  .history-axis span {
+    display: none;
+  }
+  .history-axis b {
+    display: inline;
+  }
+  .history-bars {
+    height: 64px;
+  }
+  .history-heading span {
+    font-size: 12px;
+  }
+  .study .history-plot {
+    --gutter: 49px;
+  }
+  .history-bars .history-scale {
+    font-size: 10px;
+  }
+}
