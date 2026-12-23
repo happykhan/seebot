@@ -95,9 +95,16 @@ test('Stewardship figures and records', async ({ page: p }) => {
 })
 test('Individual reports combine only eligible evidence', async ({ page: p }) => {
   await p.goto('./#/software')
-  await expect(p.locator('.tool-row')).toHaveCount(128)
+  await expect(p.locator('.current-directory')).toContainText('70 with command checks')
+  await expect(p.locator('.tool-row')).toHaveCount(50)
   await p.getByRole('searchbox').fill('bactopia')
-  await p.locator('.tool-row').click()
+  await expect(
+    p.locator('.tool-row strong').filter({ hasText: /^bactopia-variants$/ }),
+  ).toHaveCount(1)
+  await p
+    .locator('.tool-row strong')
+    .filter({ hasText: /^bactopia$/ })
+    .click()
   await expect(p.locator('.report')).toContainText('Stewardship study only')
   await expect(p.locator('.report')).not.toContainText('Tested version')
   await p.goto('./#/software/cutadapt')
@@ -147,6 +154,7 @@ test('Check indicators distinguish a failed expectation from a text screen and m
   page: p,
 }) => {
   await p.goto('./#/software')
+  await p.getByLabel('Cohort', { exact: true }).selectOption('command')
   const rows = p.locator('.tool-row .quick-checks')
   await expect(rows).toHaveCount(70)
   await expect(rows.locator('.met')).toHaveCount(60 + 53 + 61)

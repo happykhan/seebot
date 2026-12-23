@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import records from './december.json'
+import records from './verifiedCommands.json'
 import study from './study.json'
 import metadata from './reportMetadata.json'
 import trends from './trends.json'

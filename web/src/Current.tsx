@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react'
-import records from './december.json'
+import records from './verifiedCommands.json'
+import launchers from './launchers.json'
+import census from './censusSummary.json'
 import study from './study.json'
 import { eventLabel, Table } from './Study'
 import metadata from './reportMetadata.json'
 import { Trends, trendEvidence } from './Trends'
 import { Copy, useParams } from './common'
+import {
+  CensusIntro,
+  CensusTables,
+  ExtraChecks,
+  EvidencePanel,
+  reportURL,
+  terms,
+  Signal,
+} from './Census'
 import './current.css'
 
 type Tool = (typeof records)[number]
@@ -120,7 +131,7 @@ export function Overview() {
       <header className="row intro">
         <div>
           <h1>Genomic software practices</h1>
-          <p>December 2026 · Two studies of command-line software distributed through Bioconda</p>
+          <p>December 2026 · Bioconda package screening and two selected software studies</p>
         </div>
         <form
           className="search"
@@ -139,6 +150,7 @@ export function Overview() {
           <button>Search</button>
         </form>
       </header>
+      <CensusIntro />
       <div className="panel current-spread">
         <section>
           <h2>Maintenance after publication</h2>
@@ -265,16 +277,17 @@ export function Usability() {
             <span>Figure 8. </span>Python runtime diagnostics
           </h2>
           <p>
-            Two tools printed a Python traceback when invoked without arguments. No traceback was
-            detected in the 19 completed unknown-option checks.
+            Among the 19 installations with both observations, two printed a traceback without
+            arguments and none did so for the unknown option.
           </p>
           <Plot title="Python checks" rows={diagnostics} />
           <p className="caption">
-            The denominator includes only assessed Python commands. Timeouts are excluded. Warning
-            filters can suppress messages.
+            The chart uses all assessed responses per scenario in Python-leading repositories.
+            Timeouts are excluded. Warning filters can suppress messages.
           </p>
         </section>
         <section>
+          <ExtraChecks />
           <h2>Assessment coverage</h2>
           <p>
             Six probes were affected by write restrictions in two installations. Three exceeded the
@@ -317,6 +330,7 @@ export function Explore() {
       <Plot title="Help content" rows={help} tools={subset} points />
       <h2>Python diagnostics</h2>
       <Plot title="Python diagnostics" rows={diagnostics} tools={subset} />
+      <CensusTables />
     </article>
   )
 }
@@ -410,6 +424,13 @@ function Recommendations({ tool, info }: { tool: Tool; info: Metadata }) {
   const invalid = observed('invalid')
   const bare = observed('noargs')
   const stream = invalid?.sizes
+  const launcher = launchers[tool.project as keyof typeof launchers]
+  const scriptMarker = (line: number | null, kind: string) =>
+    line === null
+      ? 'Unassessed: no complete text launcher available'
+      : line
+        ? `${kind} marker at line ${line}. Behaviour unverified.`
+        : 'No marker in the launcher. Other implementations remain possible.'
   const unavailable = 'Unassessed'
   const switchResult = (key: string, args: string[] | undefined, expected: string) => {
     const probe = observed(key)
@@ -451,15 +472,19 @@ function Recommendations({ tool, info }: { tool: Tool; info: Metadata }) {
             invalid ? `Unknown option: exit ${invalid.exit}` : unavailable,
           ],
           ['6. Parameter validation', 'Parameter values untested'],
-          ['7. Portable resource paths', unavailable],
-          ['8. Command namespace', unavailable],
-          ['9. Dependency checks at startup', unavailable],
+          ['7. Portable resource paths', scriptMarker(launcher.pathMarker, 'Resource path')],
+          [
+            '8. Command namespace',
+            `${launcher.binCount} installed bin entries. ${launcher.owners.length} package owner(s) for the primary path in this environment. Global uniqueness unassessed.`,
+          ],
+          [
+            '9. Dependency checks at startup',
+            scriptMarker(launcher.dependencyMarker, 'Dependency lookup'),
+          ],
           [
             '10. Java launcher',
             tool.language === 'java'
-              ? observed('help')
-                ? `Invoked ${tool.command} for help; launcher origin unverified`
-                : unavailable
+              ? scriptMarker(launcher.javaMarker, 'Java invocation')
               : 'Not applicable to the primary language',
           ],
         ]}
@@ -477,14 +502,6 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
   const invalid = tool?.probes.find((p) => p.probe === 'invalid' && p.status === 'OBSERVED')
   const lang = tool && languages[tool.language]
   const trends = trendEvidence(id)
-  const evidence = {
-    package: id,
-    channelSnapshot: '2026-12-22',
-    metadata: info,
-    command: tool,
-    stewardship: s,
-    trends,
-  }
   const sections = [
     ['Activity and downloads', <Trends id={id} years={s?.years} publication={s?.publication} />],
     [
@@ -604,8 +621,8 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
               : 'The unknown-option check was inconclusive.'}
           </p>
           <p>
-            Missing files, zero-byte files, malformed data and wrong formats were not tested in
-            December.
+            See Evidence and provenance for the separate missing path, empty file, punctuation and
+            JSON controls. The controls do not test scientific file validity.
           </p>
         </>
       ),
@@ -656,7 +673,11 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
     ],
     [
       'Linting and coding conventions',
-      <p>No December source or lint report available. Coding conventions remain unassessed.</p>,
+      <p>
+        {census.lint.some((r) => r.package === id)
+          ? 'Six Ruff checks cover selected Python source files. The counts and revision appear under Evidence and provenance.'
+          : 'Outside the selected Python source screen. Coding conventions remain unassessed.'}
+      </p>,
     ],
     [
       'Evidence and provenance',
@@ -720,13 +741,8 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
             ))}
           </details>
         )}
-        <a
-          download={`seebot-${id}-2026-12.json`}
-          href={
-            'data:application/json;charset=utf-8,' +
-            encodeURIComponent(JSON.stringify(evidence, null, 2))
-          }
-        >
+        <EvidencePanel id={id} />
+        <a download={`seebot-${id}-2026-12.json`} href={reportURL(id)}>
           Download this report (JSON)
         </a>
       </>,
@@ -759,7 +775,8 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
         <p>
           {tool ? (
             <>
-              Tested version <strong>{tool.version}</strong> · <code>{tool.command}</code> · {lang}
+              Tested version <strong>{tool.version}</strong> · <code>{tool.command}</code> · Leading
+              repository language: {lang}
             </>
           ) : (
             <>Channel version {info.version} · Stewardship study only</>
@@ -813,13 +830,43 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
 }
 
 export function Software({ id }: { id?: string }) {
-  const { params, change } = useParams()
+  const [entries, ready] = useState<typeof import('./censusIndex.json')>()
+  const [failed, fail] = useState(false)
+  useEffect(() => {
+    let live = true
+    import('./censusIndex.json')
+      .then((x) => {
+        if (live) ready(x.default)
+      })
+      .catch(() => {
+        if (live) fail(true)
+      })
+    return () => {
+      live = false
+    }
+  }, [])
+  if (failed)
+    return (
+      <p role="alert">
+        Directory unavailable. <button onClick={() => location.reload()}>Reload the release</button>
+      </p>
+    )
+  if (!entries) return <p role="status">Loading software directory…</p>
+  return <Directory entries={entries} id={id} />
+}
+
+function Directory({ entries, id }: { entries: typeof import('./censusIndex.json'); id?: string }) {
+  const { params, change: update } = useParams()
+  const change = (values: Record<string, string>, replace = false) =>
+    update({ page: '', ...values }, replace)
   const metric = all.find((m) => m.id === params.get('metric'))
   const q = params.get('query') ?? ''
   const lang = params.get('language') ?? ''
   const filter = params.get('result') ?? ''
   const current = directory.find((r) => r.id === id)
   const suffix = params.size ? '?' + params.toString() : ''
+  if (id && !current && entries.some((r) => r.id === id))
+    return <EvidencePanel key={id} id={id} full suffix={suffix} />
   if (id && !current)
     return (
       <p>
@@ -827,15 +874,69 @@ export function Software({ id }: { id?: string }) {
       </p>
     )
   if (current) return <Report key={id} entry={current} suffix={suffix} />
-  const stewardshipOnly =
-    metric || lang ? [] : directory.filter((e) => !e.tool && e.id.includes(q.trim().toLowerCase()))
-  const tools = records.filter(
-    (t) =>
-      (!lang || t.language === lang) &&
-      [t.name, t.project, t.command].some((s) =>
-        s.toLowerCase().includes(q.trim().toLowerCase()),
-      ) &&
-      (!metric || !filter || state(metric.measure(t)) === filter),
+  const cohort = params.get('cohort') ?? ''
+  const marker = params.get('marker') ?? ''
+  const band = params.get('band') ?? ''
+  const coverage = params.get('coverage') ?? ''
+  const pilot = new Map(directory.map((e) => [e.id, e]))
+  const langOf = (e: (typeof entries)[number]) =>
+    pilot.get(e.id)?.tool?.language ??
+    (e.language === 'C++' ? 'cpp' : e.language.toLowerCase() || 'unknown')
+  const matches = entries.filter((e) => {
+    const p = pilot.get(e.id)
+    const t = p?.tool
+    const fixed = ['original', 'additional'].includes(e.cohort)
+    if (
+      cohort === 'command'
+        ? !t
+        : cohort === 'study'
+          ? !p?.steward
+          : cohort === 'candidates'
+            ? !fixed
+            : cohort && cohort !== e.cohort && cohort !== e.eligible
+    )
+      return false
+    if ((lang && langOf(e) !== lang) || (band && (!fixed || e.band !== band))) return false
+    if (
+      (coverage === 'mapped' && (!e.mapped || !fixed)) ||
+      (coverage === 'unmapped' && e.band !== 'Unmapped') ||
+      (coverage === 'readme' && !e.markers) ||
+      (coverage === 'partial' && (e.markers || e.cohort === 'pilot'))
+    )
+      return false
+    if (metric && (!t || (filter && state(metric.measure(t)) !== filter))) return false
+    if (
+      marker &&
+      (!e.mapped || !fixed || (filter && state(e.markers?.includes(marker) ?? null) !== filter))
+    )
+      return false
+    return [e.id, e.command, t?.name ?? ''].some((x) =>
+      x.toLowerCase().includes(q.trim().toLowerCase()),
+    )
+  })
+  const count = matches.filter((e) => pilot.get(e.id)?.tool).length
+  const size = cohort === 'command' ? 70 : 50
+  const pages = Math.max(1, Math.ceil(matches.length / size))
+  const page = Math.min(pages, Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1))
+  const visible = matches.slice((page - 1) * size, page * size)
+  const paginate = pages > 1 && (
+    <div className="row census-pages">
+      <button disabled={page === 1} onClick={() => change({ page: String(page - 1) })}>
+        Previous
+      </button>
+      <span>
+        Page {page} of {pages}
+      </span>
+      <button
+        disabled={page === pages}
+        onClick={() => {
+          change({ page: String(page + 1) })
+          window.scrollTo(0, 0)
+        }}
+      >
+        Next
+      </button>
+    </div>
   )
   return (
     <section className="panel current-directory">
@@ -852,28 +953,78 @@ export function Software({ id }: { id?: string }) {
           onChange={(e) => change({ query: e.target.value }, true)}
         />
         <select
+          aria-label="Cohort"
+          value={cohort}
+          onChange={(e) => change({ cohort: e.target.value })}
+        >
+          <option value="">All records</option>
+          <option value="candidates">All candidates</option>
+          <option value="original">Original screen</option>
+          <option value="additional">Additional candidates</option>
+          {census.supplementary > 0 && <option value="supplement">Supplementary screen</option>}
+          <option value="eligible">Provisionally eligible</option>
+          <option value="unresolved">Eligibility unresolved</option>
+          <option value="command">Command study</option>
+          <option value="study">Stewardship study</option>
+          <option value="pilot">Pilot outside screen</option>
+        </select>
+        <select
           aria-label="Language"
           value={lang}
           onChange={(e) => change({ language: e.target.value })}
         >
           <option value="">All languages</option>
-          {[...new Set(records.map((t) => t.language))].sort().map((l) => (
+          {[...new Set(entries.map(langOf))].sort().map((l) => (
             <option key={l}>{l}</option>
           ))}
         </select>
         <select
           aria-label="Observation"
-          value={metric?.id ?? ''}
-          onChange={(e) => change({ metric: e.target.value, result: '' })}
+          value={marker ? 'doc:' + marker : (metric?.id ?? '')}
+          onChange={(e) =>
+            change({
+              metric: e.target.value.startsWith('doc:') ? '' : e.target.value,
+              marker: e.target.value.startsWith('doc:') ? e.target.value.slice(4) : '',
+              result: '',
+            })
+          }
         >
           <option value="">All observations</option>
+          {Object.entries(terms).map(([k, v]) => (
+            <option key={k} value={'doc:' + k}>
+              README: {v}
+            </option>
+          ))}
           {all.map((m) => (
             <option key={m.id} value={m.id}>
               {m.title}
             </option>
           ))}
         </select>
-        {metric && (
+        <select
+          aria-label="Coverage"
+          value={coverage}
+          onChange={(e) => change({ coverage: e.target.value })}
+        >
+          <option value="">All coverage</option>
+          <option value="mapped">Mapped candidates</option>
+          <option value="unmapped">Unmapped candidates</option>
+          <option value="readme">README assessed</option>
+          <option value="partial">README unassessed</option>
+        </select>
+        <select
+          aria-label="Commit interval"
+          value={band}
+          onChange={(e) => change({ band: e.target.value })}
+        >
+          <option value="">All commit intervals</option>
+          {[...new Set(entries.map((e) => e.band))]
+            .filter((x) => x !== 'Outside')
+            .map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+        </select>
+        {(metric || marker) && (
           <select
             aria-label="Result"
             value={filter}
@@ -888,50 +1039,78 @@ export function Software({ id }: { id?: string }) {
         <a href="#/software">Clear filters</a>
       </div>
       <p>
-        {tools.length + stewardshipOnly.length} tools · {tools.length} with command checks
-        {stewardshipOnly.length > 0 &&
-          ` · ${stewardshipOnly.length} with stewardship evidence only`}
+        {matches.length.toLocaleString('en-US')} records · {count} with command checks. Language
+        refers to the leading repository language at collection. Versions below are{' '}
+        {cohort === 'command' ? 'tested builds' : 'labelled by source'}.
       </p>
       {metric && <h2>{metric.title}</h2>}
-      {tools.length > 0 && metric?.id !== 'noargs' && <Key />}
-      {!metric && tools.length > 0 && (
+      {marker && (
+        <>
+          <h2>README · {terms[marker]}</h2>
+          <p>This filter covers mapped candidates. Shared repositories appear once per package.</p>
+        </>
+      )}
+      {band && <p>Commit intervals cover the fixed candidate set.</p>}
+      {matches.length > 0 && metric?.id !== 'noargs' && <Key />}
+      {paginate}
+      {!metric && !marker && matches.length > 0 && (
         <div aria-hidden="true" className="directory-head">
           <span>Software</span>
           <span>Command</span>
           <span>Language</span>
           <span>Version</span>
-          <span className="quick-checks">
-            {quickChecks.map((c) => (
-              <span key={c.label}>{c.label}</span>
-            ))}
-          </span>
+          {count === matches.length ? (
+            <span className="quick-checks">
+              {quickChecks.map((c) => (
+                <span key={c.label}>{c.label}</span>
+              ))}
+            </span>
+          ) : (
+            <span>Eligibility or measured command checks</span>
+          )}
         </div>
       )}
-      {tools.map((t) => (
-        <a
-          className={`tool-row${metric ? '' : ' with-checks'}`}
-          key={t.project}
-          href={`#/software/${t.project}${suffix}`}
-        >
-          <strong>{t.name}</strong>
-          <code>{t.command}</code>
-          <span>{t.language}</span>
-          <span>{metric ? <Indicator tool={t} metric={metric} /> : t.version}</span>
-          {!metric && <QuickChecks tool={t} />}
-        </a>
-      ))}
-      {stewardshipOnly.length > 0 && (
-        <>
-          <h2>Stewardship only</h2>
-          {stewardshipOnly.map((e) => (
-            <a className="tool-row" key={e.id} href={`#/software/${e.id}${suffix}`}>
+      {visible.map((e) => {
+        const t = pilot.get(e.id)?.tool
+        const href = `#/software/${e.id}${suffix}`
+        if (marker || !t)
+          return (
+            <a className="tool-row catalog-row" key={e.id} href={href}>
               <strong>{e.id}</strong>
-              <span>Channel version {catalog[e.id].version}</span>
+              <code>{e.command || 'Unconfirmed'}</code>
+              <span>{langOf(e)}</span>
+              {marker ? (
+                <Signal value={e.markers?.includes(marker) ?? null} />
+              ) : (
+                <span>Channel {e.version}</span>
+              )}
+              <span>
+                {e.eligible === 'eligible'
+                  ? 'Provisionally eligible'
+                  : e.eligible === 'unresolved'
+                    ? 'Eligibility unresolved'
+                    : e.cohort === 'supplement'
+                      ? 'Supplementary screen'
+                      : 'Pilot only'}
+              </span>
             </a>
-          ))}
-        </>
-      )}
-      {!tools.length && !stewardshipOnly.length && <a href="#/software">Show all tools</a>}
+          )
+        return (
+          <a
+            className={`tool-row${metric ? '' : ' with-checks'}`}
+            key={t.project}
+            href={`#/software/${t.project}${suffix}`}
+          >
+            <strong>{t.name}</strong>
+            <code>{t.command}</code>
+            <span>{t.language}</span>
+            <span>{metric ? <Indicator tool={t} metric={metric} /> : 'Tested ' + t.version}</span>
+            {!metric && <QuickChecks tool={t} />}
+          </a>
+        )
+      })}
+      {paginate}
+      {!matches.length && <a href="#/software">Show all tools</a>}
     </section>
   )
 }
@@ -940,6 +1119,92 @@ export function Methods() {
   return (
     <article className="methods-page">
       <h1>Methods and coverage</h1>
+      <div className="method-section">
+        <h2>Dated evidence release</h2>
+        <p>
+          Release <code>{census.release}</code>. The channel snapshot and maintenance cutoff are 22
+          December 2026 at 17:25:24 UTC. Repository documents and installed interfaces were assessed
+          on 23 December.
+        </p>
+        <p>
+          <a href={`${import.meta.env.BASE_URL}releases/${census.release}/evidence.zip`} download>
+            Download the frozen evidence (ZIP)
+          </a>
+          {' · '}
+          <a href={`${import.meta.env.BASE_URL}releases/${census.release}/SHA256SUMS`}>
+            SHA-256 checksum
+          </a>
+        </p>
+        <p>
+          Extract the archive and run <code>python3 reproduce.py</code> to verify hashes and
+          reconstruct results. Read DICTIONARY.md for fields, sources, missingness and reuse terms.
+        </p>
+      </div>
+      <div className="method-section">
+        <h2>Catalogue screening</h2>
+        <figure className="screen-flow">
+          <figcaption>How 13,184 Bioconda names entered the study</figcaption>
+          <ol>
+            <li>1,918 initial candidates + 646 priority reviews + 10,620 other names</li>
+            <li>646 reviews → 380 additions, 97 adjacent applications, 169 unresolved</li>
+            <li>
+              <a href="#/software?cohort=candidates">2,298 fixed candidates</a> → 2,122 mapped to
+              2,078 repositories, 176 unmapped
+            </li>
+            <li>
+              Stricter evidence check → {census.eligibility.eligible.toLocaleString('en-US')}{' '}
+              provisional matches, {census.eligibility.unresolved.toLocaleString('en-US')}{' '}
+              unresolved
+            </li>
+          </ol>
+        </figure>
+        <p>
+          The original screen identified 1,918 names. Of 646 priority reviews, 380 were added, 97
+          concerned adjacent applications and 169 remained unresolved. We retained the 2,298
+          candidates for the fixed analyses. A stricter provisional subset requires a genomic
+          summary and evidence from a package entry point, a sampled installation or command syntax
+          corroborating a recipe in a pinned README. This selects for visible documentation.
+        </p>
+        <p>
+          The catalogue includes suites and multiple names per repository. We count each stable
+          repository identifier once in documentation summaries. Selecting a marker returns every
+          package linked to those repositories. Missing months are excluded from download sums. No
+          claim of exhaustive eligibility or human validation is made.
+        </p>
+        <h3>Independent masked screening</h3>
+        <p>
+          Two automated reviewers assessed the same 60 names in each stratum, masked to prior
+          outcomes. Of 360 records, 75 need human adjudication, including 19 where both assessments
+          were unresolved. The review identified likely omissions outside the candidate frame.
+        </p>
+        <Table
+          label="Eligibility review"
+          columns={['Stratum', 'Names', 'Both eligible', 'Both ineligible', 'Needs review']}
+          rows={census.audit.map((r) => [
+            r.stratum,
+            r.names,
+            r.bothEligible,
+            r.bothIneligible,
+            r.adjudicate,
+          ])}
+        />
+        {census.supplementary > 0 && (
+          <p>
+            The supplementary screen found{' '}
+            <a href="#/software?cohort=supplement">{census.supplementary} further matches</a> using
+            genomic terms in summaries or README introductions, a recipe command or entry point, and
+            command syntax in pinned documentation. These leads require review and stay outside the
+            fixed study denominators.
+          </p>
+        )}
+        <p>
+          After excluding known archives, 741 repositories had at least two years since the last
+          observed default-branch commit. Archive status was unknown for 29. At least 114 had
+          another recorded signal in that interval. We counted another branch head, release or merge
+          first, then an associated comment or review, then an associated new thread. The search
+          missed 29 repositories and may miss events outside retrieval limits.
+        </p>
+      </div>
       <div className="method-section">
         <h2>Study populations</h2>
         <p>
@@ -959,12 +1224,23 @@ export function Methods() {
         </p>
         <p>
           We used the documented help and available version invocations, a common unknown option and
-          eligible invocations without arguments. Six probes in PeptideShaker and SearchGUI
-          encountered read-only installation paths. Three probes in RGI and scanpy-scripts timed
-          out.
+          eligible invocations without arguments. Six probes encountered read-only installation
+          paths and three timed out. These nine results are unassessed.
         </p>
       </div>
       <div className="method-section">
+        <h2>Changes and corrections</h2>
+        <p>
+          23 December 2026: the directory now includes the fixed candidate set and a separate
+          supplementary search. We tightened the command pattern to exclude installation
+          instructions and markup. Language now means the leading language of the linked repository
+          at collection. Archive status is unknown for 51 candidate repositories.
+        </p>
+        <p>
+          For corrections, cite the release ID, report URL and evidence field in the{' '}
+          <a href="https://github.com/happykhan/seebot/issues">Seebot issue tracker</a>. Keep
+          private paths and raw terminal output out of public reports.
+        </p>
         <h2>Interpretation</h2>
         <p>
           Each fraction counts tools meeting the stated criterion among those assessed. Missing

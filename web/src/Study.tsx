@@ -406,8 +406,8 @@ function Statements() {
       <h3>Guidance for AI-assisted contributions</h3>
       <p>
         The screen found no explicit guidance for contributors using AI to prepare pull requests in
-        60 root READMEs or in selected contributor documents from 57 repositories. Only the README
-        was available for three projects. Permission remains unknown.
+        the root README screens for 60 projects. Of 57 archive searches, 21 included additional
+        documents. Three projects had README-only follow-up. Permission remains unknown.
       </p>
       <details>
         <summary>Contribution policy criteria</summary>

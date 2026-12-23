@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { SeebotIcon } from './ui'
 import { Guidance } from './Reference'
 import { Overview, Explore, Software, Methods, Usability } from './Current'
-import download from './december.json?url'
+import download from './verifiedCommands.json?url'
 import { Study } from './Study'
 
 const routes = ['Overview', 'Study', 'Usability', 'Explore', 'Software', 'Methods', 'Guidance']

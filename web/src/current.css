@@ -7,6 +7,77 @@
 .current-home .intro {
   margin: 36px 0 30px;
 }
+.census-intro {
+  padding: clamp(20px, 4vw, 42px);
+  margin-bottom: 24px;
+}
+.census-intro p,
+.census-details p {
+  max-width: 75ch;
+}
+.census-details,
+.census-details dd,
+.current-directory .tool-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.census-details h2 {
+  margin-top: 32px;
+}
+.census-pages {
+  margin: 20px 0;
+  font-size: 14px;
+}
+.census-pages button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.current-directory .controls {
+  flex-wrap: wrap;
+}
+.current-directory .controls select {
+  max-width: 100%;
+}
+.month-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  height: 155px;
+  border-bottom: 1px solid var(--neutral);
+}
+.month-bars button {
+  padding: 0 2px;
+  border: none;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  background: transparent;
+  min-width: 0;
+  height: 100%;
+  color: var(--muted);
+}
+.month-bars button span {
+  display: block;
+  width: 100%;
+  background: var(--chart);
+}
+.month-bars button[aria-pressed='true'] span {
+  background: var(--accent);
+}
+.month-bars button:hover,
+.month-bars button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+@media (min-width: 901px) {
+  .current-directory .catalog-row {
+    grid-template-columns: 1.1fr 1fr 0.65fr 0.65fr 3fr;
+    align-items: center;
+  }
+  .current-directory .catalog-row > span:last-child {
+    text-align: left;
+    padding-left: 0;
+  }
+}
 .current-home h1 {
   font-size: clamp(30px, 3.4vw, 46px);
 }
@@ -354,6 +425,14 @@
   text-align: left;
 }
 @media (min-width: 981px) {
+  .current-directory:has(.catalog-row) .tool-row .check-name {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    white-space: normal;
+    overflow: visible;
+  }
   .tool-row .check-name {
     position: absolute;
     width: 1px;
@@ -473,4 +552,14 @@
   .guidance-page {
     padding: 20px;
   }
+}
+.screen-flow {
+  margin: 1.5rem 0;
+}
+.screen-flow figcaption {
+  font-weight: 600;
+}
+.screen-flow li {
+  padding: 0.4rem 0.6rem;
+  border-left: 2px solid var(--line);
 }
