@@ -1,0 +1,153 @@
+import { test, expect, type Page } from '@playwright/test'
+import { existsSync, mkdirSync } from 'node:fs'
+
+const shots = process.env.SEEBOT_SHOTS
+async function check(p: Page, name: string) {
+  await p.evaluate(async () => {
+    await document.fonts.ready
+    window.scrollTo(0, 0)
+  })
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+  ).toBeLessThanOrEqual(1)
+  await expect(p.locator('body')).not.toContainText(/July|2026-07-01|provisional pilot/i)
+  if (shots) {
+    mkdirSync(shots, { recursive: true })
+    await p.screenshot({ path: `${shots}/${name}-${p.viewportSize()?.width}.png`, fullPage: true })
+  }
+}
+test('December release and download', async ({ page: p }) => {
+  for (const retired of ['data/dataset.json', 'data/views', 'figures-6-12.pdf'])
+    expect(existsSync('dist/' + retired)).toBe(false)
+  await p.goto('./#/')
+  await expect(p.locator('.activity-columns strong')).toHaveText([
+    '2,177',
+    '1,690',
+    '1,088',
+    '667',
+    '509',
+  ])
+  await check(p, 'overview')
+  const download = p.waitForEvent('download')
+  await p.getByText('Download December command checks').click()
+  expect((await download).suggestedFilename()).toBe('seebot-december-2026.json')
+  await p.getByLabel('Use dark mode').click()
+  await check(p, 'overview-dark')
+})
+test('Help figures, drilldown, and project record', async ({ page: p }) => {
+  await p.goto('./#/')
+  await p.getByText(/Usability and Python study/).click()
+  await expect(p.locator('.current-plot a')).toHaveCount(18)
+  await expect(p.getByText('6 / 68', { exact: true })).toHaveCount(1)
+  await check(p, 'usability')
+  await p.getByRole('link', { name: /Example heading 6/ }).click()
+  await p.getByLabel('Result', { exact: true }).selectOption('Yes')
+  await expect(p.locator('.tool-row')).toHaveCount(6)
+  await p.getByRole('link', { name: /FreeBayes/ }).click()
+  await expect(p.getByRole('heading', { name: 'FreeBayes' })).toBeVisible()
+  await check(p, 'record')
+  await p.getByText('Back to search').click()
+  await expect(p.locator('.tool-row')).toHaveCount(6)
+  await p.getByLabel('Result', { exact: true }).selectOption('Unassessed')
+  await expect(p.locator('.tool-row')).toHaveCount(2)
+})
+test('Stewardship figures and records', async ({ page: p }) => {
+  await p.goto('./#/')
+  await p.getByText(/Maintenance and handover study/).click()
+  await expect(p.locator('.study section')).toHaveCount(6)
+  await expect(p.locator('.scatter .point')).toHaveCount(60)
+  await expect(p.locator('.resources .stack-row')).toHaveCount(14)
+  await expect(p.locator('.replies .stack-row').last()).toContainText('62.2%')
+  await expect(p.locator('.year-five')).toContainText('18 (49%)')
+  await check(p, 'study')
+  await p.goto('./#/software/fastp')
+  await p.getByText('Stewardship record').click()
+  await expect(p.getByRole('heading', { name: 'fastp stewardship' })).toBeVisible()
+  await p.getByText('Back to project records').click()
+  await expect(p.locator('#study-6')).toBeInViewport()
+  await p.getByLabel('Use dark mode').click()
+  await check(p, 'study-dark')
+})
+test('Search and evidence for incomplete checks', async ({ page: p }) => {
+  await p.goto('./#/')
+  await p.getByRole('searchbox').fill('SearchGUI')
+  await p.getByRole('button', { name: 'Search' }).click()
+  await expect(p.locator('.tool-row')).toHaveCount(1)
+  await p.locator('.tool-row').click()
+  await expect(p.getByText('Read-only installation')).toHaveCount(3)
+  await p.goto('./#/software/unknown')
+  await expect(p.getByText('Unknown tool.', { exact: false })).toBeVisible()
+})
+test('Python comparisons keep exclusions distinct', async ({ page: p }) => {
+  await p.goto('./#/explore')
+  await p.getByRole('button', { name: 'Python' }).click()
+  await p.reload()
+  await expect(p.getByText(/21 tools/)).toBeVisible()
+  await check(p, 'explore')
+  await p.getByRole('link', { name: /No traceback without arguments/ }).click()
+  await p.getByLabel('Result', { exact: true }).selectOption('No')
+  await expect(p.locator('.tool-row')).toHaveCount(2)
+  await expect(p.locator('.current-directory')).toContainText('SEPP')
+})
+test('Checklist keeps relevant progress, links and reset confirmation', async ({ page: p }) => {
+  await p.goto('./#/guidance')
+  const first = p.getByRole('checkbox').first()
+  await first.check()
+  await p.reload()
+  await expect(first).toBeChecked()
+  await check(p, 'guidance')
+  await p.getByText('Reset checklist').click()
+  await expect(first).toBeChecked()
+  p.once('dialog', (d) => d.accept())
+  await p.getByText('Reset checklist').click()
+  await expect(first).not.toBeChecked()
+  const download = p.waitForEvent('download')
+  await p.getByText('Download MAINTENANCE.yml').click()
+  expect((await download).suggestedFilename()).toBe('MAINTENANCE.yml')
+  await p.getByRole('link', { name: 'View evidence' }).last().click()
+  await expect(p.locator('#commands-3')).toBeInViewport()
+})
+test('Storage denied and unknown routes', async ({ page: p }) => {
+  await p.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw Error('blocked')
+      },
+    }),
+  )
+  await p.goto('./#/about')
+  await expect(p.getByText(/Storage unavailable/)).toBeVisible()
+  await p.goto('./#/unknown')
+  await expect(p.getByText('Open overview')).toBeVisible()
+})
+test('All pages reflow and remain current', async ({ page: p, isMobile }) => {
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  for (const w of isMobile ? [320] : [768, 1101]) {
+    await p.setViewportSize({ width: w, height: 850 })
+    for (const route of [
+      'overview',
+      'study',
+      'usability',
+      'explore',
+      'software',
+      'software/samtools',
+      'guidance',
+      'methods',
+    ]) {
+      await p.goto('./#/' + route)
+      await p.locator('main h1').waitFor()
+      await check(p, route.replace('/', '-'))
+    }
+  }
+})
+test('Keyboard navigation and zoom', async ({ page: p }) => {
+  await p.goto('./#/')
+  await p.locator('.current-home').waitFor()
+  await p.keyboard.press('Tab')
+  expect(await p.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe(
+    'solid',
+  )
+  await p.setViewportSize({ width: 1440, height: 1000 })
+  await p.evaluate(() => (document.documentElement.style.zoom = '200%'))
+  await check(p, 'zoom')
+})

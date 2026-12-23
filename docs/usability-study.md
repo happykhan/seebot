@@ -1,4 +1,16 @@
-# July 2026 usability pilot
+# Current website release
+
+The site presents the December 2026 stewardship study and command checks only.
+`web/src/december.json` contains the verified observations plus project and package
+identifiers. The active interface is `web/src/Current.tsx`. `web/site` is Vite’s
+only public asset directory. Do not add historical datasets, article PDFs, or
+generated views to this directory. The December report has its own figure numbering.
+
+The older pilot was retired from the overview, study navigation, directory,
+explorer, methods and downloads. Historical inputs and regression fixtures remain
+outside the live build. The following instructions document the earlier release.
+
+## Archived July 2026 usability pilot
 
 `#/usability` and `#/usability?tool=cutadapt` use `web/src/usability.json`.
 Figures 6–12 use the frozen July pilot. The supplementary packaging comparisons and

@@ -83,11 +83,8 @@ export function Table({
                     style={
                       n
                         ? {
-                            background:
-                              n >= 15
-                                ? `color-mix(in srgb, #00574e ${5 * n}%, #82c6bd)`
-                                : `color-mix(in srgb, #00776b ${12 + 4 * n}%, var(--paper))`,
-                            color: n >= 15 ? 'white' : undefined,
+                            background: `color-mix(in srgb, var(--chart) ${Math.min(52, 8 + 2 * n)}%, var(--paper))`,
+                            color: 'var(--text)',
                           }
                         : undefined
                     }
@@ -401,17 +398,17 @@ function Statements() {
       </p>
       <h3>Guidance for AI-assisted contributions</h3>
       <p>
-        The screen found no explicit guidance for contributors using AI to prepare pull requests
-        in 60 root READMEs or in selected contributor documents from 57 repositories. Only the
-        README was available for three projects. Permission remains unknown.
+        The screen found no explicit guidance for contributors using AI to prepare pull requests in
+        60 root READMEs or in selected contributor documents from 57 repositories. Only the README
+        was available for three projects. Permission remains unknown.
       </p>
       <details>
         <summary>Contribution policy criteria</summary>
         <p>
           We looked for permission, restrictions, disclosure requirements and human review or
-          testing instructions. Two repositories contained separate coding agent files.
-          These files alone do not establish a policy for contributors. External websites and
-          organisation-wide policies were outside the search.
+          testing instructions. Two repositories contained separate coding agent files. These files
+          alone do not establish a policy for contributors. External websites and organisation-wide
+          policies were outside the search.
         </p>
       </details>
       <div className="declaration">
@@ -515,9 +512,11 @@ function RecordView({ p }: { p: Project }) {
         channels were outside this screen.
       </p>
       <p>
-        AI-assisted contribution guidance: {p.aiPolicy} ({p.aiScope === 'README only'
+        AI-assisted contribution guidance: {p.aiPolicy} (
+        {p.aiScope === 'README only'
           ? 'README only; other files unavailable'
-          : 'README and selected contribution documents'}).
+          : 'README and selected contribution documents'}
+        ).
         {p.agentFiles && ` Separate coding agent files: ${p.agentFiles}.`}
       </p>
       <p>
@@ -609,7 +608,7 @@ export function Study() {
         <p>
           We selected 15 genomic command-line projects from each of four groups by time since last
           commit, balancing download volume within each group. These findings describe this sample
-          only. The <a href="#/">July software assessments</a> cover a separate cohort.
+          only. The <a href="#/usability">command-line checks</a> cover a separate cohort.
         </p>
         {[Publication, Downloads, Replies, Handover, Statements, Records].map((Content, i) => (
           <section key={topics[i]}>

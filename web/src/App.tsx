@@ -1,14 +1,11 @@
-import { lazy, Suspense, useEffect, useState, useLayoutEffect } from 'react'
+import { useEffect, useState, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { SeebotIcon } from './ui'
-import { Guidance, Methods } from './Reference'
-import { Resource } from './common'
-import { Overview, Explore } from './Explore'
-import { Software } from './Software'
-import { dataRoot } from './dataset'
+import { Guidance } from './Reference'
+import { Overview, Explore, Software, Methods, Usability } from './Current'
+import download from './december.json?url'
 import { Study } from './Study'
 
-const Usability = lazy(() => import('./Usability'))
 const routes = ['Overview', 'Study', 'Usability', 'Explore', 'Software', 'Methods', 'Guidance']
 function Reading({ guidance, children }: { guidance: boolean; children: React.ReactNode }) {
   const location = useLocation()
@@ -36,7 +33,8 @@ export default function App() {
   const { pathname } = useLocation()
   const [part = '', id, ...extra] = pathname.split('/').filter(Boolean)
   const page =
-    ({ projects: 'software', about: 'guidance' } as Record<string, string>)[part] ?? (part || 'overview')
+    ({ projects: 'software', about: 'guidance' } as Record<string, string>)[part] ??
+    (part || 'overview')
   const [dark, toggle] = useState(document.documentElement.dataset.theme === 'dark')
   useEffect(() => {
     const theme = dark ? 'dark' : 'light'
@@ -103,35 +101,27 @@ export default function App() {
         ) : page === 'study' ? (
           <Study />
         ) : page === 'usability' ? (
-          <Suspense fallback={<p role="status">Loading July observations…</p>}>
-            <Usability />
-          </Suspense>
+          <Usability />
         ) : page === 'guidance' ? (
           <Reading guidance>
             <Guidance />
           </Reading>
+        ) : page === 'overview' ? (
+          <Overview />
+        ) : page === 'software' ? (
+          <Software id={id} />
+        ) : page === 'methods' ? (
+          <Reading guidance={false}>
+            <Methods />
+          </Reading>
         ) : (
-          <Resource>
-            {(d) =>
-              page === 'overview' ? (
-                <Overview d={d} />
-              ) : page === 'software' ? (
-                <Software d={d} id={id} />
-              ) : page === 'methods' ? (
-                <Reading guidance={false}>
-                  <Methods dataset={d} />
-                </Reading>
-              ) : (
-                <Explore d={d} />
-              )
-            }
-          </Resource>
+          <Explore />
         )}
       </main>
       <footer>
-        <a href="#/methods">Methods and corrections</a>
-        <a href={`${dataRoot}dataset.json`} download>
-          Download July assessment dataset
+        <a href="#/methods">Methods and coverage</a>
+        <a href={download} download="seebot-december-2026.json">
+          Download December command checks
         </a>
         <a href="https://github.com/happykhan/seebot">Source code</a>
       </footer>

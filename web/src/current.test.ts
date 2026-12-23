@@ -1,0 +1,41 @@
+import { expect, test } from 'vitest'
+import records from './december.json'
+import study from './study.json'
+
+test('December site publishes only current observations and identifiers', () => {
+  expect(new Set(records.map((r) => r.project)).size).toBe(70)
+  expect(records).toHaveLength(70)
+  expect(records.filter((r) => r.language === 'python')).toHaveLength(21)
+  expect(
+    records.filter((r) =>
+      study.projects.some((s) => s.repository.toLowerCase() === r.repository.toLowerCase()),
+    ),
+  ).toHaveLength(2)
+  expect(JSON.stringify(records)).not.toMatch(/july|2026-07-01|\/well\/|\/Users\//i)
+  for (const r of records) {
+    for (const p of r.probes) {
+      expect(p.started_at).toMatch(/^2026-12-23T/)
+      for (const hash of [p.stdout_sha256, p.stderr_sha256, r.artifact, r.lock, r.binary])
+        expect(hash).toMatch(/^[0-9a-f]{64}$/)
+      if (p.status !== 'OBSERVED') {
+        expect(p.traceback).toBeNull()
+        expect(p.deprecation).toBeNull()
+        expect(p.help_keyword).toBeNull()
+      }
+    }
+  }
+})
+test('Eligibility and direction agree with the December narrative', () => {
+  const probes = records.flatMap<(typeof records)[number]['probes'][number]>((r) => r.probes)
+  expect(probes).toHaveLength(264)
+  const observed = probes.filter((p) => p.status === 'OBSERVED')
+  expect(observed).toHaveLength(255)
+  expect(probes.filter((p) => p.status === 'UNTESTABLE')).toHaveLength(3)
+  expect(probes.filter((p) => p.status === 'ERROR')).toHaveLength(6)
+  expect(observed.filter((p) => p.probe === 'help' && p.exit === 0)).toHaveLength(60)
+  expect(observed.filter((p) => p.probe === 'invalid' && p.exit === 0)).toHaveLength(5)
+  expect(records.filter((r) => r.markers.example_heading !== null)).toHaveLength(68)
+  expect(records.filter((r) => r.markers.example_heading)).toHaveLength(6)
+  expect(records.filter((r) => r.markers.usage_heading)).toHaveLength(57)
+  expect(observed.filter((p) => p.probe === 'noargs' && p.traceback)).toHaveLength(2)
+})

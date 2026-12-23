@@ -119,7 +119,7 @@
   transform: translateX(-50%);
 }
 .point {
-  background: #07877c;
+  background: var(--chart);
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -192,32 +192,30 @@
   white-space: nowrap;
   overflow: hidden;
 }
+.stack span {
+  color: #101820;
+}
 .part0,
 .replies .part2 {
-  background: #007367;
-  color: white;
+  background: var(--chart);
 }
 .part1 {
-  background: #d9e4e9;
-  color: #162f44;
+  background: var(--neutral);
 }
 .part2 {
-  background: #edbb72;
-  color: #162f44;
+  background: var(--gold);
 }
 .part3 {
-  background: #5d6e7e;
-  color: white;
+  background: var(--coral);
 }
 .replies .part0 {
-  background: #934326;
+  background: var(--neutral);
 }
 .replies .part1 {
-  background: #f2c391;
+  background: var(--gold);
 }
 .replies .part3 {
-  background: #aedbd6;
-  color: #162f44;
+  background: var(--coral);
 }
 .replies .part2 {
   box-shadow: inset 2px 0 var(--paper);

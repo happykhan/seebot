@@ -1,3 +1,4 @@
+// Archived browser scenarios for the retired July site, outside the active suite.
 import { test, expect, type Page, type Locator } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 const shots = process.env.SEEBOT_SHOTS

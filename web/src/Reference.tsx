@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { formatNumber } from './charts'
-import { practiceAreas, type PracticeArea } from './projects'
 import { describeSeverity } from './presentation'
 import { dataRoot, type Index } from './dataset'
 import type { ProbeObservation, NativeRule } from './types'
@@ -41,7 +40,9 @@ export function failureExplanation(probe: ProbeObservation, checkId: string): st
     return 'The command failed, but its message did not identify the supplied input, option or value problem.'
   if (diagnostic == null || diagnostic === 'NONE' || diagnostic === 'EMPTY')
     return 'The command failed without a useful diagnostic.'
-  return probe.notes ?? 'The observed behaviour did not meet one or more expectations for this check.'
+  return (
+    probe.notes ?? 'The observed behaviour did not meet one or more expectations for this check.'
+  )
 }
 
 export function RuleRows({ analyzer, rules }: { analyzer: string; rules: NativeRule[] }) {
@@ -127,108 +128,130 @@ export function Methods({ dataset }: { dataset: Index }) {
     <section className="methods-page">
       <h1>Assessment methods</h1>
       <p className="methods-lead">
-        Seebot examines repository metadata and source code, tests command-line behaviour
-        and checks runtime dependencies for known advisories.
+        Seebot examines repository metadata and source code, tests command-line behaviour and checks
+        runtime dependencies for known advisories.
       </p>
       <p>
         <a href={`${dataRoot}dataset.json`} download>
           Download full dataset (JSON)
         </a>{' '}
-        · <a href="https://github.com/happykhan/seebot/blob/29e15ec/docs/protocol.md">Study protocol</a>
+        ·{' '}
+        <a href="https://github.com/happykhan/seebot/blob/29e15ec/docs/protocol.md">
+          Study protocol
+        </a>
       </p>
       <div className="method-section">
         <h2>Software selection and review dates</h2>
         <p>
           The survey considered {dataset.methodology.candidate_survey_size} download-ranked Bioconda
           package names and identified {dataset.methodology.eligible_cli_projects_found} eligible
-          command-line projects. The {dataset.projects.length} reviewed tools come from a pilot selected
-          for language and interface diversity and three curated expansions. These findings describe the
-          tested versions and cases. Downloads do not measure users. The snapshot date is{' '}
-          {dataset.snapshot_date}. Source history uses annual July snapshots; missing observations do not
-          establish when a project began.
+          command-line projects. The {dataset.projects.length} reviewed tools come from a pilot
+          selected for language and interface diversity and three curated expansions. These findings
+          describe the tested versions and cases. Downloads do not measure users. The snapshot date
+          is {dataset.snapshot_date}. Source history uses annual July snapshots; missing
+          observations do not establish when a project began.
         </p>
       </div>
       <div className="method-section">
         <h2>Correction · 22 December 2026</h2>
         <p>
-          In the July 2026 release, 58 checks across 23 tools were incorrectly summarised as passing when
-          the probe was not run. Failure rates use failed checks divided by completed checks (passed plus
-          failed). Missing, untestable, unexecuted, inapplicable and audit-error outcomes are excluded. A
-          tool can have both failures and incomplete coverage.
+          In the July 2026 release, 58 checks across 23 tools were incorrectly summarised as passing
+          when the probe was not run. Failure rates use failed checks divided by completed checks
+          (passed plus failed). Missing, untestable, unexecuted, inapplicable and audit-error
+          outcomes are excluded. A tool can have both failures and incomplete coverage.
         </p>
       </div>
       <div className="method-section">
         <h2>Repository practices</h2>
         <p>
-          Repository observations describe the information and maintenance signals available to users and
-          contributors. Seebot records days since the latest non-bot commit and published release,
-          non-bot commits and active months during the preceding year, and whether the repository is
-          explicitly archived. It also records a README, installation instructions, a worked usage
-          example, licence and citation guidance, conventional unit-test files or framework
-          configuration, and continuous integration that performs verification. Seebot detects test
-          patterns and workflow definitions. It does not run upstream test suites or verify that the
-          configured workflows pass.
+          Repository observations describe the information and maintenance signals available to
+          users and contributors. Seebot records days since the latest non-bot commit and published
+          release, non-bot commits and active months during the preceding year, and whether the
+          repository is explicitly archived. It also records a README, installation instructions, a
+          worked usage example, licence and citation guidance, conventional unit-test files or
+          framework configuration, and continuous integration that performs verification. Seebot
+          detects test patterns and workflow definitions. It does not run upstream test suites or
+          verify that the configured workflows pass.
         </p>
       </div>
       <div className="method-section">
         <h2>Source-code analysis</h2>
         <p>
-          Source is analysed separately for each implementation language. The production-source selection
-          excludes test fixtures, documentation, examples, generated output and vendored code.
-          Measurements include physical lines, the longest file, the proportion of files above 500 lines,
-          function-length and cyclomatic-complexity 90th percentiles, documented functions, repeated
-          exact six-line blocks and language-specific static-analysis findings. Analyzer rules retain
-          their native identifiers because their meaning and severity depend on the analyzer and
-          language; the website provides a plain-language description alongside each identifier.
+          Source is analysed separately for each implementation language. The production-source
+          selection excludes test fixtures, documentation, examples, generated output and vendored
+          code. Measurements include physical lines, the longest file, the proportion of files above
+          500 lines, function-length and cyclomatic-complexity 90th percentiles, documented
+          functions, repeated exact six-line blocks and language-specific static-analysis findings.
+          Analyzer rules retain their native identifiers because their meaning and severity depend
+          on the analyzer and language; the website provides a plain-language description alongside
+          each identifier.
         </p>
       </div>
       <div className="method-section">
         <h2>Command-line tests</h2>
         <p>
-          Curated commands exercise the installed interface with small shared biological fixtures or a
-          software-specific fixture where necessary. The review asks for help and version information,
-          performs a representative miniature run, and observes the use of standard output and standard
-          error. Robustness probes supply no arguments, missing files, zero-byte files, malformed data, a
-          valid file of the wrong biological format, unknown options, invalid values and unwritable
-          output locations. A separate no-data probe supplies a valid format containing zero biological
-          records and checks that successful output remains structurally valid with zero records. For
-          each probe Seebot records the command, exit status, standard streams, timeout and any output
-          created.
+          Curated commands exercise the installed interface with small shared biological fixtures or
+          a software-specific fixture where necessary. The review asks for help and version
+          information, performs a representative miniature run, and observes the use of standard
+          output and standard error. Robustness probes supply no arguments, missing files, zero-byte
+          files, malformed data, a valid file of the wrong biological format, unknown options,
+          invalid values and unwritable output locations. A separate no-data probe supplies a valid
+          format containing zero biological records and checks that successful output remains
+          structurally valid with zero records. For each probe Seebot records the command, exit
+          status, standard streams, timeout and any output created.
         </p>
       </div>
       <div className="method-section">
         <h2>Dependency scanning</h2>
         <p>
           Dependency assessment combines repository and installation evidence. Seebot records Python
-          dependencies declared in <code>pyproject.toml</code>, separating runtime, optional, build and
-          development requirements.{' '}
+          dependencies declared in <code>pyproject.toml</code>, separating runtime, optional, build
+          and development requirements.{' '}
           <a href="https://google.github.io/osv-scanner/supported-languages-and-lockfiles/">
             OSV-Scanner’s ecosystem-specific parsers
           </a>{' '}
           inspect supported repository lockfiles and manifests. Seebot also inventories the exact
-          disposable Pixi environment used for executable checks and sends installed PyPI, Maven and npm
-          names and versions to OSV-Scanner. The full resolved Conda package inventory is retained even
-          when a package cannot be mapped to an OSV ecosystem. Perl projects with a <code>cpanfile</code>{' '}
-          or <code>cpanfile.snapshot</code> are checked with{' '}
-          <a href="https://metacpan.org/pod/cpan-audit">CPAN Audit</a>. Documentation, test and benchmark
-          dependencies remain separate from runtime results.
+          disposable Pixi environment used for executable checks and sends installed PyPI, Maven and
+          npm names and versions to OSV-Scanner. The full resolved Conda package inventory is
+          retained even when a package cannot be mapped to an OSV ecosystem. Perl projects with a{' '}
+          <code>cpanfile</code> or <code>cpanfile.snapshot</code> are checked with{' '}
+          <a href="https://metacpan.org/pod/cpan-audit">CPAN Audit</a>. Documentation, test and
+          benchmark dependencies remain separate from runtime results.
         </p>
       </div>
       <div className="method-section">
         <h2>Limitations</h2>
         <p>
-          The command-line tests check behaviour and output structure for small examples.
-          They do not establish scientific accuracy, performance on research datasets,
-          ease of use or long-term maintainability.
+          The command-line tests check behaviour and output structure for small examples. They do
+          not establish scientific accuracy, performance on research datasets, ease of use or
+          long-term maintainability.
         </p>
       </div>
     </section>
   )
 }
 
-const guidanceSections: { area: PracticeArea; introduction: string; items: string[] }[] = [
+const guidanceSections = [
+  {
+    area: 'handover',
+    title: 'Maintenance and handover',
+    introduction:
+      'Tell users what support they can expect and give a new maintainer enough information to prepare a release.',
+    evidence: '54 of 60 READMEs had no identified maintenance statement.',
+    href: '#/study?section=5',
+    items: [
+      'Date the maintenance statement, list supported releases and set a review date. Mark expired declarations as unconfirmed.',
+      'Identify where to report bugs, ask for support and disclose security issues privately.',
+      'Document a clean source build, the test command and the expected result.',
+      'Explain how to publish a release, transfer access and find a co-maintainer.',
+      'State whether AI-assisted contributions are accepted and what disclosure, testing and human review are required.',
+    ],
+  },
   {
     area: 'repository',
+    title: 'Getting started',
+    evidence: 'Review the handover resources found in 60 repositories.',
+    href: '#/study?section=4',
     introduction:
       'Help users understand, cite, install and contribute to the software before they run it.',
     items: [
@@ -243,21 +266,10 @@ const guidanceSections: { area: PracticeArea; introduction: string; items: strin
     ],
   },
   {
-    area: 'source',
-    introduction: 'Keep the implementation understandable enough to review, test and change safely.',
-    items: [
-      'Separate production source from tests, fixtures, generated files and vendored code.',
-      'Keep modules and files focused; review unusually long files for mixed responsibilities.',
-      'Keep functions focused; review the longest and most complex functions first.',
-      'Document public functions, data structures and non-obvious scientific assumptions.',
-      'Run language-appropriate formatting, linting and static security analysis in CI.',
-      'Explain or fix recurring analyzer findings rather than suppressing them globally.',
-      'Reduce repeated source blocks when a shared function would express the intent clearly.',
-      'Review source measurements over time to identify sustained growth in complexity.',
-    ],
-  },
-  {
     area: 'usage',
+    title: 'Command-line behaviour',
+    evidence: 'Six of 68 help outputs contained an example heading.',
+    href: '#/usability?section=1',
     introduction:
       'Make normal operation predictable and errors useful to people and automated workflows.',
     items: [
@@ -270,10 +282,18 @@ const guidanceSections: { area: PracticeArea; introduction: string; items: strin
       'Test valid FASTA, FASTQ, SAM, VCF or other inputs containing zero records and verify that the resulting output is also valid and empty.',
       'Test a valid biological file of the wrong format and explain the incompatibility.',
       'Test unknown options, invalid parameter values and unwritable output locations.',
+      'Identify required inputs, accepted formats, parameter types, defaults and allowed values in help.',
+      'Return zero for a successful help request. Explain what to do without arguments unless the command reads from standard input.',
+      'Name the invalid argument and give a concrete correction. Keep internal tracebacks out of routine error messages.',
+      'Provide a named launcher for Java tools and keep internal helper commands off the user’s PATH.',
+      'Avoid hard-coded installation paths and check external requirements before starting work.',
     ],
   },
   {
     area: 'dependencies',
+    title: 'Installation and dependencies',
+    evidence: 'Read how the command environments were isolated.',
+    href: '#/methods?section=2',
     introduction:
       'Make runtime requirements visible and keep known vulnerable versions out of releases.',
     items: [
@@ -285,16 +305,36 @@ const guidanceSections: { area: PracticeArea; introduction: string; items: strin
       'Update or replace affected dependencies and record any justified temporary exception.',
       'Remove dependencies that are no longer used by production code.',
       'Document external databases, reference data and network services required at runtime.',
+      'Disclose installation and first-use downloads, expected sizes and writable cache locations.',
+    ],
+  },
+  {
+    area: 'python',
+    title: 'Python packaging and diagnostics',
+    introduction:
+      'For Python projects, compare the installed command with the package declarations and the versions tested in CI.',
+    evidence: 'Two commands printed a Python traceback when run without arguments.',
+    href: '#/usability?section=3',
+    items: [
+      'Declare the package version, build backend, supported Python versions and runtime dependencies.',
+      'Verify the installed console entry point and compare its reported version with the distribution metadata.',
+      'Separate optional user features from test, documentation and development dependencies.',
+      'Run tests across supported Python versions and check that importing a module does not start the command.',
+      'Check help, invalid options and missing arguments for tracebacks and deprecation warnings.',
+      'Document the agreed line limit and run style, import and docstring checks in continuous integration.',
     ],
   },
 ]
+const validItems = new Set(guidanceSections.flatMap((s) => s.items.map((_, i) => `${s.area}-${i}`)))
 
 export function Guidance() {
   const [saved, setSaved] = useState(true)
   const [checked, setChecked] = useState<string[]>(() => {
     try {
       const list = JSON.parse(localStorage.getItem('seebot-guidance-checklist') ?? '[]')
-      return Array.isArray(list) ? list : []
+      return Array.isArray(list)
+        ? [...new Set<string>(list.filter((id) => validItems.has(id)))]
+        : []
     } catch {
       return []
     }
@@ -313,7 +353,11 @@ export function Guidance() {
     )
   return (
     <section className="methods-page guidance-page">
-      <h1>Software review checklist</h1>
+      <h1>Maintainer checklist</h1>
+      <p>
+        Use this checklist to review a release or prepare a handover. Items reflect the studies and
+        published guidance. Progress tracks your review, without grading the software.
+      </p>
       <p className="methods-lead">
         Tick each item as you verify it.{' '}
         {saved
@@ -345,13 +389,30 @@ export function Guidance() {
               <header>
                 <span>0{sectionIndex + 1}</span>
                 <div>
-                  <h2>{practiceAreas[section.area].label}</h2>
+                  <h2>{section.title}</h2>
                   <p>{section.introduction}</p>
                 </div>
                 <strong>
                   {complete}/{section.items.length}
                 </strong>
               </header>
+              <p>
+                {section.evidence} <a href={section.href}>View evidence</a>
+              </p>
+              {section.area === 'handover' && (
+                <p>
+                  <a
+                    download
+                    href={`${import.meta.env.BASE_URL}maintenance-example/MAINTENANCE.yml`}
+                  >
+                    Download MAINTENANCE.yml
+                  </a>{' '}
+                  ·{' '}
+                  <a download href={`${import.meta.env.BASE_URL}maintenance-example/README.md`}>
+                    Example README
+                  </a>
+                </p>
+              )}
               <div>
                 {section.items.map((item, itemIndex) => {
                   const id = `${section.area}-${itemIndex}`
@@ -373,10 +434,17 @@ export function Guidance() {
         })}
       </div>
       <div className="guidance-note">
-        <h2>Outside the checklist</h2>
+        <h2>Standards and scope</h2>
         <p>
-          Review scientific validity, performance, scalability, accessibility, privacy, data governance,
-          interoperability, user support and long-term maintenance separately.
+          <a href="https://doi.org/10.1186/2047-217X-2-15">Seemann’s ten recommendations</a> ·{' '}
+          <a href="https://clig.dev/">CLI Guidelines</a> ·{' '}
+          <a href="https://www.gnu.org/prep/standards/">GNU Coding Standards</a> ·{' '}
+          <a href="https://peps.python.org/pep-0008/">PEP 8</a> ·{' '}
+          <a href="https://peps.python.org/pep-0257/">PEP 257</a>
+        </p>
+        <p>
+          Review scientific validity, performance, scalability, accessibility, privacy, data
+          governance, and interoperability separately.
         </p>
       </div>
     </section>

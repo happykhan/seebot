@@ -15,6 +15,9 @@
   --accent: #b13c1c;
   --gx-accent: #c34826;
   --chart: #699ab6;
+  --coral: #ce7056;
+  --gold: #dda94d;
+  --neutral: #bac5ce;
   --negative: #ab3428;
   --positive: #16684f;
   --shadow: 0 5px 18px -9px #202b3626;
@@ -29,6 +32,9 @@
   --line: #475361;
   --accent: #ff9e80;
   --chart: #8eb7d1;
+  --coral: #ee9a84;
+  --gold: #edc579;
+  --neutral: #a7b4c1;
   --negative: #ffa29e;
   --positive: #76c6af;
   --shadow: none;
@@ -300,13 +306,13 @@ i.PASS {
   background: var(--chart);
 }
 i.FAIL {
-  background: #ce7056;
+  background: var(--coral);
 }
 i.NOT_RUN {
-  background: #dda94d;
+  background: var(--gold);
 }
 i.NOT_APPLICABLE {
-  background: #bac5ce;
+  background: var(--neutral);
 }
 i.MISSING {
   background: #9e7e68;
