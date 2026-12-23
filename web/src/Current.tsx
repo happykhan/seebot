@@ -481,12 +481,7 @@ function Recommendations({ tool, info }: { tool: Tool; info: Metadata }) {
             '9. Dependency checks at startup',
             scriptMarker(launcher.dependencyMarker, 'Dependency lookup'),
           ],
-          [
-            '10. Java launcher',
-            tool.language === 'java'
-              ? scriptMarker(launcher.javaMarker, 'Java invocation')
-              : 'Not applicable to the primary language',
-          ],
+          ['10. Java launcher', scriptMarker(launcher.javaMarker, 'Java invocation')],
         ]}
       />
     </>
@@ -561,7 +556,8 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           </>
         ) : (
           <p className="signal unknown">
-            No verified root README.md screen available for this revision.
+            The initial README.md screen was unavailable. See Evidence and provenance for the
+            expanded search across filenames and revisions.
           </p>
         )}
         {s && (
@@ -1162,8 +1158,9 @@ export function Methods() {
           The original screen identified 1,918 names. Of 646 priority reviews, 380 were added, 97
           concerned adjacent applications and 169 remained unresolved. We retained the 2,298
           candidates for the fixed analyses. A stricter provisional subset requires a genomic
-          summary and evidence from a package entry point, a sampled installation or command syntax
-          corroborating a recipe in a pinned README. This selects for visible documentation.
+          summary and evidence from a package entry point, a sampled installation or a candidate
+          command pattern in a pinned README alongside a recipe invocation. Version banners can
+          resemble arguments. The rule favours visible documentation.
         </p>
         <p>
           The catalogue includes suites and multiple names per repository. We count each stable
