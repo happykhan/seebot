@@ -1,6 +1,26 @@
 import { expect, test } from 'vitest'
 import records from './december.json'
 import study from './study.json'
+import metadata from './reportMetadata.json'
+
+test('Every December package has a report and matched identities agree', () => {
+  const ids = new Set([...records.map((r) => r.project), ...study.projects.map((p) => p.name)])
+  expect(ids.size).toBe(128)
+  expect(Object.keys(metadata).sort()).toEqual([...ids].sort())
+  for (const r of records) {
+    const s = study.projects.find((p) => p.name === r.project)
+    if (s) expect(s.repository.toLowerCase()).toBe(r.repository.toLowerCase())
+    expect(metadata[r.project as keyof typeof metadata]).toHaveProperty('dependencies')
+  }
+  for (const entry of Object.values(metadata)) {
+    expect(entry.description).toBeTruthy()
+    expect(entry.version).toBeTruthy()
+    if ('readme' in entry) {
+      expect(entry.readme.commit).toMatch(/\/commit\/[0-9a-f]{40}$/)
+      expect(entry.readme.sha256).toMatch(/^[0-9a-f]{64}$/)
+    }
+  }
+})
 
 test('December site publishes only current observations and identifiers', () => {
   expect(new Set(records.map((r) => r.project)).size).toBe(70)

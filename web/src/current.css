@@ -130,9 +130,109 @@
   margin: auto;
   padding: clamp(18px, 4vw, 52px);
 }
-.current-explore h2,
-.report h2 {
+.current-explore h2 {
   margin-top: 34px;
+}
+.software-report {
+  grid-template-columns: 230px minmax(0, 880px);
+}
+.software-report nav button {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--muted);
+}
+.software-report nav button:hover {
+  color: var(--accent);
+}
+.software-report h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.software-report .report h1 + p {
+  font-size: 17px;
+  color: var(--text);
+}
+.software-report .report section {
+  margin-top: 28px;
+  padding-top: 26px;
+}
+.software-report details {
+  margin: 18px 0;
+}
+.software-report code {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.software-report select {
+  display: none;
+}
+@media (max-width: 600px) {
+  .report table[aria-label='Command evidence'] thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .report table[aria-label='Command evidence'] tbody {
+    display: block;
+  }
+  .report table[aria-label='Command evidence'] td:nth-child(n + 3)::before {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .report table[aria-label='Command evidence'] td:nth-child(3)::before {
+    content: 'Exit';
+  }
+  .report table[aria-label='Command evidence'] td:nth-child(4)::before {
+    content: 'stdout bytes';
+  }
+  .report table[aria-label='Command evidence'] td:nth-child(5)::before {
+    content: 'stderr bytes';
+  }
+  .report table[aria-label='Command evidence'] tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .report table[aria-label='Command evidence'] tr > :is(th, td) {
+    position: static;
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+    text-align: left;
+  }
+  .report table[aria-label='Command evidence'] tr > :first-child {
+    grid-column: span 2;
+    font-weight: 650;
+  }
+  .report table[aria-label='Command evidence'] tr > :nth-child(2) {
+    text-align: right;
+  }
+  .report table[aria-label='Command evidence'] tbody tr > :nth-child(-n + 2) {
+    background: var(--inset);
+  }
+}
+.current-directory .tool-row + h2 {
+  margin-top: 32px;
+}
+@media (max-width: 1100px) {
+  .reading.software-report {
+    grid-template-columns: minmax(0, 880px);
+  }
+  .reading.software-report nav {
+    display: none;
+  }
+  .software-report select {
+    display: block;
+    width: 100%;
+  }
 }
 .current-explore .tabs {
   margin-top: 20px;

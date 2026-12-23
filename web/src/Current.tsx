@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import records from './december.json'
 import study from './study.json'
-import { studyMatch, Table } from './Study'
+import { eventLabel, Table } from './Study'
+import metadata from './reportMetadata.json'
 import { Copy, useParams } from './common'
 import './current.css'
 
@@ -165,8 +166,8 @@ export function Overview() {
         <section>
           <h2>Information in terminal help</h2>
           <p>
-            Of 68 interpretable help outputs, <strong>57 had a usage or synopsis heading</strong> and six
-            contained an example heading.
+            Of 68 interpretable help outputs, <strong>57 had a usage or synopsis heading</strong>{' '}
+            and six contained an example heading.
           </p>
           <Plot
             title="Help text markers"
@@ -320,13 +321,418 @@ export function Explore() {
 }
 
 const state = (result: boolean | null) => (result === null ? 'Unassessed' : result ? 'Yes' : 'No')
+type Metadata = {
+  description: string
+  version: string
+  dependencies?: string[]
+  help?: string[]
+  versionArgs?: string[]
+  readme?: { commit: string; sha256: string; installation: string; usage: string; citation: string }
+}
+const catalog: Record<string, Metadata> = metadata
+const directory = Object.keys(metadata).map((id) => ({
+  id,
+  tool: records.find((t) => t.project === id),
+  steward: study.projects.find((s) => s.name === id),
+}))
+const languages: Record<string, string> = {
+  cpp: 'C++',
+  c: 'C',
+  java: 'Java',
+  python: 'Python',
+  perl: 'Perl',
+  cython: 'Cython',
+  rust: 'Rust',
+}
+
+function Results({ tool, rows }: { tool: Tool; rows: Metric[] }) {
+  return (
+    <dl className="result-list">
+      {rows.map((m) => (
+        <div key={m.id}>
+          <dt>{m.title}</dt>
+          <dd>{state(m.measure(tool))}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Recommendations({ tool, info }: { tool: Tool; info: Metadata }) {
+  const observed = (key: string) =>
+    tool.probes.find((p) => p.probe === key && p.status === 'OBSERVED')
+  const invalid = observed('invalid')
+  const bare = observed('noargs')
+  const stream = invalid?.sizes
+  const unavailable = 'Unassessed'
+  const switchResult = (key: string, args: string[] | undefined, expected: string) => {
+    const probe = observed(key)
+    if (!probe) return unavailable
+    const actual = args?.join(' ')
+    if (actual !== expected)
+      return `Tested ${actual || 'without arguments'}; ${expected} unassessed`
+    return `${actual} · exit ${probe.exit} · ${key === 'help' ? 'help keyword' : 'version string'} ${probe[key === 'help' ? 'help_keyword' : 'version_string'] ? 'detected' : 'not detected'}`
+  }
+  return (
+    <>
+      <p>
+        Evidence for{' '}
+        <a href="https://doi.org/10.1186/2047-217X-2-15">Seemann’s ten recommendations</a>. Each
+        observation covers one invocation. The wording and usefulness of messages were not reviewed.
+      </p>
+      <Table
+        label="Seemann recommendations"
+        columns={['Recommendation', 'December evidence']}
+        rows={[
+          [
+            '1. No-argument guidance',
+            bare
+              ? bare.help_keyword
+                ? 'Help keyword detected'
+                : 'No help keyword detected'
+              : unavailable,
+          ],
+          ['2. Standard help switch', switchResult('help', info.help, '--help')],
+          ['3. Standard version switch', switchResult('version', info.versionArgs, '--version')],
+          [
+            '4. Diagnostic streams',
+            stream
+              ? `Unknown option: ${stream[0]} bytes on stdout, ${stream[1]} on stderr`
+              : unavailable,
+          ],
+          [
+            '5. Failure exit status',
+            invalid ? `Unknown option: exit ${invalid.exit}` : unavailable,
+          ],
+          ['6. Parameter validation', 'Parameter values untested'],
+          ['7. Portable resource paths', unavailable],
+          ['8. Command namespace', unavailable],
+          ['9. Dependency checks at startup', unavailable],
+          [
+            '10. Java launcher',
+            tool.language === 'java'
+              ? observed('help')
+                ? `Invoked ${tool.command} for help; launcher origin unverified`
+                : unavailable
+              : 'Not applicable to the primary language',
+          ],
+        ]}
+      />
+    </>
+  )
+}
+
+function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: string }) {
+  const { id, tool, steward: s } = entry
+  const info = catalog[id]
+  const doc = info.readme
+  const repo = tool?.repository ?? s!.repository
+  const studyUrl = `#/study?tool=${id}`
+  const invalid = tool?.probes.find((p) => p.probe === 'invalid' && p.status === 'OBSERVED')
+  const lang = tool && languages[tool.language]
+  const evidence = {
+    package: id,
+    channelSnapshot: '2026-12-22',
+    metadata: info,
+    command: tool,
+    stewardship: s,
+  }
+  const sections = [
+    [
+      'Maintenance and stewardship',
+      s ? (
+        <>
+          <p>
+            Latest observed event:{' '}
+            <a href={s.source}>
+              {eventLabel(s.event)} on {s.date.slice(0, 10)}
+            </a>
+            . {s.limited && 'Retrieval limits affected this record.'}
+          </p>
+          <p>
+            README maintenance statement: {s.statement}. Public activity alone cannot establish
+            support.
+          </p>
+          <a href={studyUrl}>Stewardship record</a> · Activity, issues and handover evidence
+        </>
+      ) : (
+        <p>Outside the 60-repository stewardship sample. Maintenance status is unknown.</p>
+      ),
+    ],
+    [
+      'Documentation and discoverability',
+      <>
+        {doc ? (
+          <>
+            <p>
+              First matches in the root README at the census revision. A keyword or code block alone
+              cannot establish that instructions are complete.
+            </p>
+            <dl className="result-list">
+              {(['installation', 'usage', 'citation'] as const).map((k, i) => (
+                <div key={k}>
+                  <dt>
+                    {['Installation marker', 'Usage, example or shell block', 'Citation marker'][i]}
+                  </dt>
+                  <dd>
+                    {doc[k] === 'NO_MATCH' ? (
+                      'No match'
+                    ) : (
+                      <a href={`${doc.commit.replace('/commit/', '/blob/')}/README.md#L${doc[k]}`}>
+                        Line {doc[k]}
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ) : (
+          <p>No verified root README.md screen available for this revision.</p>
+        )}
+        {s && (
+          <p>
+            <a href={s.readme}>Stewardship README</a> · AI-assisted contribution policy:{' '}
+            {s.aiPolicy} ({s.aiScope}).
+          </p>
+        )}
+        {tool && (
+          <details>
+            <summary>Terminal help markers</summary>
+            <Results tool={tool} rows={help} />
+          </details>
+        )}
+      </>,
+    ],
+    [
+      'Command-line usability',
+      tool ? (
+        <>
+          <p>
+            23 December 2026 · {tool.probes.filter((p) => p.status === 'OBSERVED').length} of{' '}
+            {tool.probes.length} attempted checks interpretable. Only completed observations
+            contribute to results.
+          </p>
+          <Table
+            label="Command evidence"
+            columns={['Invocation', 'Result', 'Exit', 'stdout bytes', 'stderr bytes']}
+            rows={Object.entries(probes).map(([key, title]) => {
+              const p = tool.probes.find((r) => r.probe === key)
+              return [
+                title,
+                p?.reason ?? (p ? 'Observed' : 'Not run'),
+                p?.exit ?? '—',
+                p?.sizes[0] ?? '—',
+                p?.sizes[1] ?? '—',
+              ]
+            })}
+          />
+          <Results tool={tool} rows={behaviour} />
+        </>
+      ) : (
+        <p>
+          Outside the December command sample. Command behaviour, Seemann’s recommendations, input
+          robustness and language-specific checks were not assessed.
+        </p>
+      ),
+    ],
+    ['Seemann’s recommendations', tool && <Recommendations tool={tool} info={info} />],
+    [
+      'Robustness and error handling',
+      tool && (
+        <>
+          <p>
+            {invalid
+              ? `The unknown option returned exit code ${invalid.exit}. ${invalid.exit === 0 ? 'A workflow may interpret zero as success.' : 'A nonzero code signals failure to the caller.'}`
+              : 'The unknown-option check was inconclusive.'}
+          </p>
+          <p>
+            Missing files, zero-byte files, malformed data and wrong formats were not tested in
+            December.
+          </p>
+        </>
+      ),
+    ],
+    [
+      'Language-specific assessments',
+      tool && (
+        <>
+          {tool.language === 'python' ? (
+            <>
+              <p>
+                Python diagnostics in the captured output. Warning filters can suppress messages.
+              </p>
+              <Results tool={tool} rows={diagnostics} />
+            </>
+          ) : (
+            <p>
+              {lang} ·{' '}
+              {tool.language === 'java' ? 'See recommendation 10 for launcher evidence. ' : ''}No
+              separate language-specific checks completed.
+            </p>
+          )}
+        </>
+      ),
+    ],
+    [
+      'Packaging and dependencies',
+      tool ? (
+        <>
+          <p>
+            Bioconda build <code>{tool.build}</code>. Direct requirements declared by this installed
+            package may differ from the versions resolved in its environment.
+          </p>
+          <details>
+            <summary>Declared dependencies ({info.dependencies?.length})</summary>
+            <ul>
+              {info.dependencies?.map((d) => (
+                <li key={d}>
+                  <code>{d}</code>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </>
+      ) : (
+        <p>Channel version only. No installed build or dependency assessment.</p>
+      ),
+    ],
+    [
+      'Linting and coding conventions',
+      <p>No December source or lint report available. Coding conventions remain unassessed.</p>,
+    ],
+    [
+      'Evidence and provenance',
+      <>
+        <p>
+          Description and channel version:{' '}
+          <a href={`https://anaconda.org/bioconda/${id}`}>Bioconda package</a>, snapshot of 22
+          December 2026. <a href="#/methods">Assessment methods</a>
+        </p>
+        {s && (
+          <p>
+            Stewardship census: 22 December 2026 ·{' '}
+            <a href={studyUrl}>Sources and retrieval limits</a>
+          </p>
+        )}
+        {doc && (
+          <p>
+            <a href={doc.commit}>README revision</a> · SHA-256: <code>{doc.sha256}</code>
+          </p>
+        )}
+        {tool && (
+          <details>
+            <summary>Build and evidence identifiers</summary>
+            <p>Cluster 3 · Slurm task {tool.run}</p>
+            {Object.entries({
+              Artifact: tool.artifact,
+              'Environment lock': tool.lock,
+              Executable: tool.binary,
+              Plan: tool.plan,
+              Script: tool.script,
+            }).map(([label, value]) => (
+              <p key={label}>
+                {label} SHA-256: <code>{value}</code>
+              </p>
+            ))}
+            {tool.probes.map((p) => (
+              <p key={p.probe}>
+                {probes[p.probe as keyof typeof probes]} · {p.started_at} · {p.seconds} s ·{' '}
+                {p.status}
+                <br />
+                stdout SHA-256: <code>{p.stdout_sha256}</code>
+                <br />
+                stderr SHA-256: <code>{p.stderr_sha256}</code>
+              </p>
+            ))}
+          </details>
+        )}
+        <a
+          download={`seebot-${id}-2026-12.json`}
+          href={
+            'data:application/json;charset=utf-8,' +
+            encodeURIComponent(JSON.stringify(evidence, null, 2))
+          }
+        >
+          Download this report (JSON)
+        </a>
+      </>,
+    ],
+  ] as const
+  function jump(i: number) {
+    const h = document.getElementById(`report-${i}`)
+    h?.focus({ preventScroll: true })
+    h?.scrollIntoView()
+  }
+  return (
+    <div className="reading study-layout software-report">
+      <nav aria-label="Report sections">
+        {sections.map(
+          ([title, body], i) =>
+            body && (
+              <button key={title} onClick={() => jump(i)}>
+                {title}
+              </button>
+            ),
+        )}
+      </nav>
+      <article className="panel study report">
+        <div className="row">
+          <a href={'#/software' + suffix}>Back to search</a>
+          <Copy />
+        </div>
+        <h1>{tool?.name ?? id}</h1>
+        <p>{info.description}</p>
+        <p>
+          {tool ? (
+            <>
+              Tested version <strong>{tool.version}</strong> · <code>{tool.command}</code> · {lang}
+            </>
+          ) : (
+            <>Channel version {info.version} · Stewardship study only</>
+          )}{' '}
+          · <a href={repo}>Project repository</a>
+        </p>
+        <select
+          aria-label="Jump to report section"
+          value=""
+          onChange={(e) => jump(Number(e.target.value))}
+        >
+          <option value="" disabled>
+            Jump to section
+          </option>
+          {sections.map(
+            ([title, body], i) =>
+              body && (
+                <option key={title} value={i}>
+                  {title}
+                </option>
+              ),
+          )}
+        </select>
+        {sections.map(
+          ([title, body], i) =>
+            body && (
+              <section key={title}>
+                <h2 id={`report-${i}`} tabIndex={-1}>
+                  {title}
+                </h2>
+                {body}
+              </section>
+            ),
+        )}
+      </article>
+    </div>
+  )
+}
+
 export function Software({ id }: { id?: string }) {
   const { params, change } = useParams()
   const metric = all.find((m) => m.id === params.get('metric'))
   const q = params.get('query') ?? ''
   const lang = params.get('language') ?? ''
   const filter = params.get('result') ?? ''
-  const current = records.find((r) => r.project === id)
+  const current = directory.find((r) => r.id === id)
   const suffix = params.size ? '?' + params.toString() : ''
   if (id && !current)
     return (
@@ -334,57 +740,9 @@ export function Software({ id }: { id?: string }) {
         Unknown tool. <a href="#/software">Software directory</a>
       </p>
     )
-  if (current) {
-    const related = studyMatch(current.repository)
-    return (
-      <article className="panel study record report">
-        <a href={'#/software' + suffix}>Back to search</a>
-        <h1>{current.name}</h1>
-        <p>
-          {current.command} · {current.version} · {current.language} · 23 December 2026
-        </p>
-        <a href={current.repository}>Project repository</a>
-        {related && (
-          <>
-            {' '}
-            · <a href={`#/study?tool=${related.name}`}>Stewardship record</a>
-          </>
-        )}
-        <h2>Primary command observations</h2>
-        <Table
-          label="Command evidence"
-          columns={['Invocation', 'Result', 'Exit', 'stdout bytes', 'stderr bytes']}
-          rows={Object.entries(probes).map(([key, title]) => {
-            const p = current.probes.find((r) => r.probe === key)
-            return [
-              title,
-              p?.reason ?? (p ? 'Observed' : 'Not assessed'),
-              p?.exit ?? '—',
-              p?.sizes[0] ?? '—',
-              p?.sizes[1] ?? '—',
-            ]
-          })}
-        />
-        <h2>Interface and diagnostics</h2>
-        <dl className="result-list">
-          {all
-            .filter((m) => current.language === 'python' || !diagnostics.includes(m))
-            .map((m) => (
-              <div key={m.id}>
-                <dt>{m.title}</dt>
-                <dd>{state(m.measure(current))}</dd>
-              </div>
-            ))}
-        </dl>
-        <details>
-          <summary>Build and evidence identifiers</summary>
-          <p>Build: {current.build}</p>
-          <p>Artifact SHA-256: {current.artifact}</p>
-          <p>Environment lock SHA-256: {current.lock}</p>
-        </details>
-      </article>
-    )
-  }
+  if (current) return <Report key={id} entry={current} suffix={suffix} />
+  const stewardshipOnly =
+    metric || lang ? [] : directory.filter((e) => !e.tool && e.id.includes(q.trim().toLowerCase()))
   const tools = records.filter(
     (t) =>
       (!lang || t.language === lang) &&
@@ -443,7 +801,11 @@ export function Software({ id }: { id?: string }) {
         )}
         <a href="#/software">Clear filters</a>
       </div>
-      <p>{tools.length} tools · Primary commands reviewed on 23 December 2026</p>
+      <p>
+        {tools.length + stewardshipOnly.length} tools · {tools.length} with command checks
+        {stewardshipOnly.length > 0 &&
+          ` · ${stewardshipOnly.length} with stewardship evidence only`}
+      </p>
       {metric && <h2>{metric.title}</h2>}
       {tools.map((t) => (
         <a className="tool-row" key={t.project} href={`#/software/${t.project}${suffix}`}>
@@ -453,7 +815,18 @@ export function Software({ id }: { id?: string }) {
           <span>{metric ? state(metric.measure(t)) : t.version}</span>
         </a>
       ))}
-      {!tools.length && <a href="#/software">Show all tools</a>}
+      {stewardshipOnly.length > 0 && (
+        <>
+          <h2>Stewardship only</h2>
+          {stewardshipOnly.map((e) => (
+            <a className="tool-row" key={e.id} href={`#/software/${e.id}${suffix}`}>
+              <strong>{e.id}</strong>
+              <span>Channel version {catalog[e.id].version}</span>
+            </a>
+          ))}
+        </>
+      )}
+      {!tools.length && !stewardshipOnly.length && <a href="#/software">Show all tools</a>}
     </section>
   )
 }

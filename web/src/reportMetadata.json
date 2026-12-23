@@ -1,0 +1,2231 @@
+{
+  "abyss": {
+    "description": "Assembly By Short Sequences - a de novo, parallel, paired-end short read sequence assembler.",
+    "version": "2.3.10",
+    "dependencies": [
+      "boost-cpp",
+      "btllib >=1.7.5,<2.0a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "make",
+      "openmpi >=4.1.6,<5.0a0",
+      "perl",
+      "util-linux"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "anarci": {
+    "description": "ANARCI: Antibody Numbering and Antigen Receptor ClassIfication",
+    "version": "2024.05.21",
+    "dependencies": [
+      "biopython",
+      "hmmer >=3.3.2",
+      "python"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": []
+  },
+  "any2fasta": {
+    "description": "Convert various sequence formats to FASTA",
+    "version": "0.8.1",
+    "dependencies": [
+      "bzip2",
+      "gzip",
+      "perl >=5.18.0",
+      "unzip",
+      "xz"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": [
+      "-v"
+    ]
+  },
+  "augustus": {
+    "description": "AUGUSTUS is a gene prediction program for eukaryotes written by Mario Stanke and Oliver Keller. It can be used as an ab initio program, which means it bases its prediction purely on the sequence. AUGUSTUS may also incorporate hints on the gene structure coming from extrinsic sources such as EST, MS/MS, protein alignments and synthenic genomic alignments.",
+    "version": "3.6.0",
+    "dependencies": [
+      "bamtools >=2.5.3,<3.0a0",
+      "biopython",
+      "boost-cpp",
+      "cdbtools",
+      "diamond",
+      "gsl >=2.8",
+      "gsl >=2.8,<2.9.0a0",
+      "htslib >=1.22.1,<1.24.0a0",
+      "libamd >=3.3.3,<4.0a0",
+      "libblas >=3.9.0,<4.0a0",
+      "libbtf >=2.3.2,<3.0a0",
+      "libcamd >=3.3.3,<4.0a0",
+      "libcblas >=3.9.0,<4.0a0",
+      "libccolamd >=3.3.4,<4.0a0",
+      "libcholmod >=5.3.1,<6.0a0",
+      "libcolamd >=3.3.4,<4.0a0",
+      "libcxsparse >=4.4.1,<5.0a0",
+      "libgcc >=13",
+      "libklu >=2.3.5,<3.0a0",
+      "libldl >=3.3.2,<4.0a0",
+      "libparu >=1.0.0,<2.0a0",
+      "librbio >=4.3.4,<5.0a0",
+      "libspex >=3.2.3,<4.0a0",
+      "libspqr >=4.3.4,<5.0a0",
+      "libsqlite >=3.50.4,<4.0a0",
+      "libstdcxx >=13",
+      "libsuitesparseconfig >=7.10.1,<8.0a0",
+      "libumfpack >=6.3.5,<7.0a0",
+      "libzlib >=1.3.1,<2.0a0",
+      "lp_solve",
+      "perl >=5.32.1,<5.33.0a0 *_perl5",
+      "perl-app-cpanminus",
+      "perl-dbi",
+      "perl-file-which",
+      "perl-module-build 0.4234.*",
+      "perl-parallel-forkmanager",
+      "perl-scalar-list-utils",
+      "perl-yaml",
+      "samtools >=1.22.1,<2.0a0",
+      "sqlite",
+      "suitesparse >=7.10.1,<8.0a0",
+      "tar",
+      "ucsc-fatotwobit",
+      "ucsc-twobitinfo"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/Gaius-Augustus/Augustus/commit/66fd773c1c0de114d0e6f1eca5f4cc4828d8909b",
+      "sha256": "f2c3b16f1c5369bb9b5cbcedded6842c3ca577ac3edd456a789977f999c149c2",
+      "installation": "6",
+      "usage": "61",
+      "citation": "NO_MATCH"
+    }
+  },
+  "bactopia": {
+    "description": "Bactopia is a flexible pipeline for complete analysis of bacterial genomes.",
+    "version": "4.1.0",
+    "readme": {
+      "commit": "https://github.com/bactopia/bactopia/commit/29fb7419d7bf1b11e9d44590c0833b02b978ec5e",
+      "sha256": "126a287819264c4770f244eb998557a9eb731b118b7a5058f47d274fad11599c",
+      "installation": "64",
+      "usage": "NO_MATCH",
+      "citation": "2"
+    }
+  },
+  "bamsnap": {
+    "description": "A converter from .bam to .png for specific genomic region.",
+    "version": "0.2.19",
+    "readme": {
+      "commit": "https://github.com/parklab/bamsnap/commit/c134440a46c5ad680f664069103ea86129b399ad",
+      "sha256": "0488c1f71c376c450211e98324fdcd5726e801138bf80baee088ac8589f073bd",
+      "installation": "17",
+      "usage": "28",
+      "citation": "NO_MATCH"
+    }
+  },
+  "bamtools": {
+    "description": "C++ API & command-line toolkit for working with BAM data.",
+    "version": "2.5.3",
+    "dependencies": [
+      "jsoncpp >=1.9.6,<1.9.7.0a0",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "bcftools": {
+    "description": "BCFtools, utilities for manipulating variant calls in VCF and BCF formats.",
+    "version": "1.25",
+    "dependencies": [
+      "gsl >=2.7,<2.8.0a0",
+      "htslib >=1.23,<1.25.0a0",
+      "libgcc >=14",
+      "libzlib >=1.3.1,<2.0a0",
+      "perl"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/samtools/bcftools/commit/2018f66650663e861f722b99f04e481b4176b199",
+      "sha256": "98603a0145a6a7743599938cb37a767064a90eb31bdef125ec8fc5c99f3893df",
+      "installation": "NO_MATCH",
+      "usage": "NO_MATCH",
+      "citation": "21"
+    }
+  },
+  "bedops": {
+    "description": "High-performance genomic feature operations.",
+    "version": "2.4.42",
+    "readme": {
+      "commit": "https://github.com/bedops/bedops/commit/009c10c0d11a2c7bc8f33e087d591574d04ae94c",
+      "sha256": "02416fbc6ae0ce5611affb0f49c3f382f70ae31f8a11e48989c112609a63471b",
+      "installation": "28",
+      "usage": "NO_MATCH",
+      "citation": "45"
+    }
+  },
+  "bedtools": {
+    "description": "A powerful toolset for genome arithmetic",
+    "version": "2.31.1",
+    "readme": {
+      "commit": "https://github.com/arq5x/bedtools2/commit/3c982f5292588533454ef81f68035861bd4c747f",
+      "sha256": "6f0a5208cb47c59494e9533a6ec163d3854f6b98f0658afa78d8475cb63e62d2",
+      "installation": "NO_MATCH",
+      "usage": "14",
+      "citation": "46"
+    }
+  },
+  "bfc": {
+    "description": "BFC is a standalone high-performance tool for correcting sequencing errors from Illumina sequencing data.",
+    "version": "r181",
+    "readme": {
+      "commit": "https://github.com/lh3/bfc/commit/69ab176e7aac4af482d7d8587e45bfe239d02c96",
+      "sha256": "6e1216c73d425b127abff62344eab86682fce4d5a597a74a07290cd4f517d191",
+      "installation": "NO_MATCH",
+      "usage": "18",
+      "citation": "NO_MATCH"
+    }
+  },
+  "bgt": {
+    "description": "Flexible genotype query among 30,000+ samples whole-genome.",
+    "version": "r283",
+    "readme": {
+      "commit": "https://github.com/lh3/bgt/commit/93ce0c92281d313d991fb8ef567062406676aa32",
+      "sha256": "85391f31c74766f560f5144942e730fcb89e07e0bb21865d0147165aae2c539e",
+      "installation": "17",
+      "usage": "4",
+      "citation": "NO_MATCH"
+    }
+  },
+  "binsanity": {
+    "description": "Method to cluster contigs based a biphasic method with coverage and composition",
+    "version": "0.5.4",
+    "readme": {
+      "commit": "https://github.com/edgraham/BinSanity/commit/1dc6dd5e9e7a2c7e011e335a7df1b48067e6afdf",
+      "sha256": "5d456293757707f769d8c70b68bb58df44b94d8ca3ea5f0958f9309fb7c48755",
+      "installation": "5",
+      "usage": "13",
+      "citation": "23"
+    }
+  },
+  "bowtie": {
+    "description": "An ultrafast memory-efficient short read aligner",
+    "version": "1.3.1",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "libzlib >=1.3.2,<2.0a0",
+      "perl",
+      "python",
+      "tbb >=2022.3.0",
+      "zlib"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "bowtie2": {
+    "description": "A fast and sensitive gapped read aligner.",
+    "version": "2.5.5",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "libgcc >=14",
+      "libgomp",
+      "libstdcxx >=14",
+      "libzlib >=1.3.1,<2.0a0",
+      "perl",
+      "python",
+      "zstd >=1.5.7,<1.6.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/BenLangmead/bowtie2/commit/f9d216d6246d0a99a053c31beaef948ecc4304c4",
+      "sha256": "d4bf30bd1dd9dceb5d82d0dc1af0aedac5c8d7264a3a36714d50ede536eefbf7",
+      "installation": "24",
+      "usage": "51",
+      "citation": "118"
+    }
+  },
+  "bsmap": {
+    "description": "BSMAP is a short reads mapping software for bisulfite sequencing reads.",
+    "version": "2.90",
+    "readme": {
+      "commit": "https://github.com/xi11west/bsmap/commit/9e2e9c9436dbc263f12846a4994aa777b813ae6e",
+      "sha256": "97a842dd26459e1214f4080cde409e540bcd6c3318eb26706bd713642e06d3ea",
+      "installation": "23",
+      "usage": "36",
+      "citation": "356"
+    }
+  },
+  "chiron": {
+    "description": "A deep neural network basecaller for nanopore sequencing.",
+    "version": "0.6.1.1",
+    "readme": {
+      "commit": "https://github.com/haotianteng/Chiron/commit/56a5362b1cdb2b7ec6c2bae0a062300fb208b306",
+      "sha256": "af4189bea9a420a38e99034b01f86e5850ff14db13b113ce5de3adf74254c476",
+      "installation": "26",
+      "usage": "100",
+      "citation": "11"
+    }
+  },
+  "cnvkit": {
+    "description": "Copy number variant detection from high-throughput sequencing.",
+    "version": "0.9.14"
+  },
+  "cnvnator": {
+    "description": "Tool for calling copy number variations.",
+    "version": "0.4.1",
+    "readme": {
+      "commit": "https://github.com/abyzovlab/CNVnator/commit/df36b5ccfafd31306ab3144c8f12cb1b90e0a0b2",
+      "sha256": "e3eb2aa79ccc093e8458ca528fc955977e08ffff22e4e79837cebc9f6c71bbee",
+      "installation": "69",
+      "usage": "135",
+      "citation": "NO_MATCH"
+    }
+  },
+  "cooler": {
+    "description": "Sparse binary format for genomic interaction matrices.",
+    "version": "0.12.1",
+    "dependencies": [
+      "asciitree",
+      "click >=7",
+      "cytoolz",
+      "dask",
+      "h5py >=2.5",
+      "multiprocess",
+      "numpy >=1.26",
+      "pairix",
+      "pandas >1.5",
+      "pyfaidx",
+      "pysam",
+      "python >=3.8",
+      "pyyaml",
+      "scipy",
+      "simplejson"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/open2c/cooler/commit/a42493cbd3ae1c8e0465d6fa5a58a0dccf6a4a2a",
+      "sha256": "594818c5da2c10bc5aa65c708957a152723a86f776ac9922f9d7983aaea9292e",
+      "installation": "101",
+      "usage": "109",
+      "citation": "70"
+    }
+  },
+  "crisprme": {
+    "description": "CRISPRme+: variant- and haplotype-aware CRISPR off-target assessment",
+    "version": "2.10.2",
+    "dependencies": [
+      "axel",
+      "crispritz 2.7.0.*",
+      "dash 1.10.0.*",
+      "dash-bootstrap-components 0.10.0.*",
+      "dash-core-components 1.9.0.*",
+      "dash-daq 0.4.0.*",
+      "dash-html-components 1.0.3.*",
+      "dash-renderer 1.3.0.*",
+      "dash-table 4.6.2.*",
+      "flask 1.1.3.*",
+      "flask-caching 1.7.1.*",
+      "flask-compress 1.5.0.*",
+      "fontconfig 2.13.1.*",
+      "freetype 2.10.1.*",
+      "future 0.18.2.*",
+      "gdown",
+      "gettext 0.19.8.1.*",
+      "gunicorn 20.0.4.*",
+      "itsdangerous >=0.24,<2.0",
+      "numpy 1.20.0.*",
+      "pandas 1.2.5.*",
+      "pysam 0.22.1.*",
+      "python >=3.8,<3.9.0a0",
+      "werkzeug 1.0.1.*",
+      "zip"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "cutadapt": {
+    "description": "Trim adapters from high-throughput sequencing reads",
+    "version": "5.2",
+    "dependencies": [
+      "dnaio >=1.2.2",
+      "libgcc >=14",
+      "python >=3.13,<3.14.0a0",
+      "python_abi 3.13.* *_cp313",
+      "xopen >=1.6.0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "cutesv": {
+    "description": "cuteSV is a long-read based human genomic structural variation detection tool.",
+    "version": "2.1.4",
+    "readme": {
+      "commit": "https://github.com/tjiangHIT/cuteSV/commit/2cbc4a1a4bd47b9161cf5da307dbbe00e4c3ea10",
+      "sha256": "3cf7cc49f91382d1c070d71c20aaee0546be34afed4936f8c5942a442496c353",
+      "installation": "13",
+      "usage": "59",
+      "citation": "62"
+    }
+  },
+  "cyvcf2": {
+    "description": "A cython wrapper around htslib built for fast parsing of Variant Call Format (VCF) files.",
+    "version": "0.35.0",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "click",
+      "coloredlogs",
+      "htslib >=1.23.1,<1.24.0a0",
+      "libgcc >=14",
+      "numpy >=1.23,<3",
+      "numpy >=2.4.6,<3.0a0",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [],
+    "readme": {
+      "commit": "https://github.com/brentp/cyvcf2/commit/576362004e8f78ebc2083206cfc73c53a7076e9c",
+      "sha256": "a02ceef0fbe02a6407894928964f5097e4a2b21fd6440a14d9f07c26ffa486d6",
+      "installation": "75",
+      "usage": "25",
+      "citation": "11"
+    }
+  },
+  "deeptools": {
+    "description": "A set of user-friendly tools for normalization and visualzation of deep-sequencing data.",
+    "version": "4.1.0",
+    "dependencies": [
+      "deeptoolsintervals >=0.1.8",
+      "importlib-metadata",
+      "matplotlib-base >=3.5.0",
+      "numpy >=2.0.0",
+      "numpydoc >=0.5",
+      "plotly >=4.9",
+      "py2bit >=0.2.0",
+      "pybigwig >=0.2.3",
+      "pysam >=0.14.0",
+      "python >=3.9",
+      "scipy >=0.17.0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [],
+    "readme": {
+      "commit": "https://github.com/deeptools/deepTools/commit/a126abe0d66d725d1557ad4b2d6d7ae47175997c",
+      "sha256": "6ba2874be6001de427cf44eca69f779711c1194c43853f98c08ee636056df047",
+      "installation": "4",
+      "usage": "15",
+      "citation": "10"
+    }
+  },
+  "dendropy": {
+    "description": "A Python library for phylogenetics and phylogenetic computing: reading, writing, simulation, processing and manipulation of phylogenetic trees (phylogenies) and characters.",
+    "version": "5.1.3",
+    "dependencies": [
+      "python >=3.6"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": []
+  },
+  "diamond": {
+    "description": "Accelerated BLAST compatible local sequence aligner.",
+    "version": "2.2.9",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14",
+      "libsqlite >=3.53.2,<4.0a0",
+      "libstdcxx >=14",
+      "libzlib >=1.3.2,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "dinamo": {
+    "description": "An exact and efficient method for IUPAC motif discovery in DNA sequences.",
+    "version": "1.0",
+    "readme": {
+      "commit": "https://github.com/bonsai-team/DiNAMO/commit/95c392f98220e33c2d084f4babe72e5bef393a77",
+      "sha256": "8199f05bd246d18ea1ddebfcba0f2c0c1125c2a7f93ed260a664f36935db31f0",
+      "installation": "10",
+      "usage": "26",
+      "citation": "58"
+    }
+  },
+  "dsk": {
+    "description": "DSK is a k-mer counter for reads or genomes.",
+    "version": "2.3.3",
+    "readme": {
+      "commit": "https://github.com/GATB/dsk/commit/373709434ef98ab3e9f9d4fcdf36df100732d7bf",
+      "sha256": "44bac3b28a0ad78a17add93521744da3355bd899f5150d99d7ad548e247c59be",
+      "installation": "31",
+      "usage": "47",
+      "citation": "NO_MATCH"
+    }
+  },
+  "dxpy": {
+    "description": "DNAnexus Platform API bindings for Python.",
+    "version": "0.423.0",
+    "dependencies": [
+      "argcomplete >=2.0.0",
+      "awscrt",
+      "certifi",
+      "crc32c >=2.7.1",
+      "psutil >=5.9.3",
+      "python >=3.8",
+      "python-dateutil >=2.5",
+      "urllib3 >=1.25,<2.2",
+      "websocket-client >=1.6.0,<1.8.0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "eefinder": {
+    "description": "Identification of endogenous viral and bacterial elements in eukaryotic genomes",
+    "version": "1.1.3",
+    "readme": {
+      "commit": "https://github.com/WallauBioinfo/EEfinder/commit/99c72c1df4ad15f34c14add59a019237b0e0c7af",
+      "sha256": "a6a8a70fc435cd0ce7bb7a7872823d028281ce1d2d579c5898ed8550f89c7dbb",
+      "installation": "NO_MATCH",
+      "usage": "NO_MATCH",
+      "citation": "9"
+    }
+  },
+  "elector": {
+    "description": "ELECTOR EvaLuator of Error Correction Tools for lOng Reads",
+    "version": "1.0.4",
+    "readme": {
+      "commit": "https://github.com/kamimrcht/ELECTOR/commit/5292fcf8ee5028676115d6d54c2868045890e9ce",
+      "sha256": "90491311e73ede0d156abf0c152fb17cbef2dfbd8108d9057032d99aa9b02760",
+      "installation": "20",
+      "usage": "18",
+      "citation": "NO_MATCH"
+    }
+  },
+  "emvc-2": {
+    "description": "An efficient SNV variant caller based on the expectation maximization algorithm.",
+    "version": "1.0",
+    "readme": {
+      "commit": "https://github.com/guilledufort/EMVC-2/commit/332437674252776567bb37c80ec6be1b40838a04",
+      "sha256": "8caa85d4ee861bdc02929e96a3cc7d03bc85f98b30e98633d2a140b3a6cca72e",
+      "installation": "7",
+      "usage": "12",
+      "citation": "NO_MATCH"
+    }
+  },
+  "enano": {
+    "description": "ENANO is a FASTQ compression tool especially designed for nanopore sequencing FASTQ files.",
+    "version": "1.0",
+    "readme": {
+      "commit": "https://github.com/guilledufort/EnanoFASTQ/commit/d6119dbccd19485c8222ec6d72516114401d1a08",
+      "sha256": "71b6cb1a18098981ea8a33b94d585fdea001c8fccf063d2047f2a543698fa069",
+      "installation": "7",
+      "usage": "11",
+      "citation": "3"
+    }
+  },
+  "f5c": {
+    "description": "An optimised re-implementation of the call-methylation and eventalign modules in Nanopolish.",
+    "version": "1.7",
+    "dependencies": [
+      "hdf5 >=1.14.3,<1.14.4.0a0",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "zlib"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "famsa": {
+    "description": "Algorithm for large-scale multiple sequence alignments.",
+    "version": "2.4.1",
+    "dependencies": [],
+    "help": [
+      "-help"
+    ],
+    "versionArgs": [
+      "-help"
+    ]
+  },
+  "fastp": {
+    "description": "A ultra-fast FASTQ preprocessor with full features (QC/adapters/trimming/filtering/splitting...).",
+    "version": "1.4.0",
+    "dependencies": [
+      "isa-l >=2.31.1,<3.0a0",
+      "libdeflate >=1.25,<1.27.0a0",
+      "libgcc >=14",
+      "libhwy >=1.3.0,<1.4.0a0",
+      "libstdcxx >=14"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/OpenGene/fastp/commit/ee125a52fddae9d8189e13cd8a33ad04988a1351",
+      "sha256": "54f1036464613d04131dea9bc85bbcc3e8311e96c5eb663216f54da5444d3a14",
+      "installation": "1",
+      "usage": "20",
+      "citation": "16"
+    }
+  },
+  "fasttree": {
+    "description": "FastTree infers approximately-maximum-likelihood phylogenetic trees from alignments of nucleotide or protein sequences.",
+    "version": "2.2.0",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "libgcc >=13",
+      "libgomp"
+    ],
+    "help": [
+      "-help"
+    ],
+    "versionArgs": [
+      "-help"
+    ]
+  },
+  "foldseek": {
+    "description": "Foldseek: fast and accurate protein structure search",
+    "version": "11.b853a93",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "aria2",
+      "bzip2 >=1.0.8,<2.0a0",
+      "gawk",
+      "libgcc-ng >=12",
+      "libstdcxx-ng >=12",
+      "libzlib >=1.2.13,<1.3.0a0",
+      "perl >=5.32.1,<5.33.0a0 *_perl5",
+      "wget",
+      "zlib >=1.2.13,<1.3.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "version"
+    ]
+  },
+  "freebayes": {
+    "description": "Bayesian haplotype-based polymorphism discovery and genotyping.",
+    "version": "1.3.10",
+    "dependencies": [
+      "bzip2 >=1.0.8,<2.0a0",
+      "htslib >=1.21,<1.24.0a0",
+      "libgcc >=13",
+      "liblzma >=5.8.1,<6.0a0",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "parallel",
+      "samtools",
+      "seqlib >=1.2.0,<2.0a0",
+      "vcflib >=1.0.14,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/freebayes/freebayes/commit/fdf7eee643767688c11015c17126732aca1a69f6",
+      "sha256": "bfb2c72e327c47d80d65d0dda4377d8ec9a0d7e1eaa2d8f00e0c016925a13468",
+      "installation": "59",
+      "usage": "74",
+      "citation": "49"
+    }
+  },
+  "gatk4": {
+    "description": "Genome Analysis Toolkit (GATK4)",
+    "version": "4.6.2.0",
+    "dependencies": [
+      "openjdk >=17",
+      "python >=3.10,<3.11.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/broadinstitute/gatk/commit/322bbd1303c9f205e184740cd0416619d2c77e2b",
+      "sha256": "54b430f98ccc3c7752ef44c355aefe667a57da4ffe4678940b0b9af824ff2f5a",
+      "installation": "59",
+      "usage": "74",
+      "citation": "694"
+    }
+  },
+  "genomedata": {
+    "description": "Tools for accessing large amounts of genomic data.",
+    "version": "1.7.4"
+  },
+  "genometools-genometools": {
+    "description": "GenomeTools genome analysis system.",
+    "version": "1.6.7",
+    "dependencies": [
+      "cairo >=1.18.4,<2.0a0",
+      "font-ttf-dejavu-sans-mono",
+      "fontconfig",
+      "gettext",
+      "libgcc >=14",
+      "libglib >=2.86.4,<3.0a0",
+      "libstdcxx >=14",
+      "pango >=1.56.4,<2.0a0",
+      "python >=3.11,<3.12.0a0",
+      "python_abi 3.11.* *_cp311",
+      "xorg-libsm",
+      "xorg-libxext",
+      "xorg-libxrender"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/genometools/genometools/commit/8cff3363b7f0f395b93dd12cd67dbf7e6804109e",
+      "sha256": "4c03ee82d085ce4080a2cba8ac764366f9e06be3ce30fc46681950c94ec726e1",
+      "installation": "20",
+      "usage": "18",
+      "citation": "NO_MATCH"
+    }
+  },
+  "graphbin": {
+    "description": "GraphBin: Refined binning of metagenomic contigs using assembly graphs",
+    "version": "1.7.4",
+    "readme": {
+      "commit": "https://github.com/metagentools/GraphBin/commit/d9b037acd61aaef2913da67d8435e66d17d4af85",
+      "sha256": "4e9b8951986e554fb566a03d88a1bcaecd26b4b0753d0ce8e839c151de75af34",
+      "installation": "9",
+      "usage": "22",
+      "citation": "8"
+    }
+  },
+  "graphtyper": {
+    "description": "Population-scale genotyping using pangenome graphs",
+    "version": "2.7.7",
+    "readme": {
+      "commit": "https://github.com/DecodeGenetics/graphtyper/commit/49643915ed69a20d408d5758afdb62dbd88c4d33",
+      "sha256": "fb9a2d4ae82f4e889641beaf92b0ae6a47574bf488a99ea9f9973c36b06a7675",
+      "installation": "8",
+      "usage": "15",
+      "citation": "55"
+    }
+  },
+  "harpy": {
+    "description": "Process linked-read or WGS data, from raw sequences to phased haplotypes and beyond.",
+    "version": "5.0",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "altair >=6.0",
+      "bcftools >=1.23",
+      "click >=8.2",
+      "conda >=24.8",
+      "djinn >=2.3",
+      "htslib >=1.23",
+      "jupyter-book >=2.1.0",
+      "pandas >=2.3.3",
+      "papermill >=2.6",
+      "pillow >=12.2",
+      "polars >=1.39",
+      "pysam >=0.23",
+      "python >=3.13,<3.14.0a0",
+      "python_abi 3.13.* *_cp313",
+      "rich-click >=1.9.3",
+      "samtools >=1.23",
+      "seqtk",
+      "snakemake-minimal >=9.19.0",
+      "vl-convert-python >=1.9.0",
+      "xeus-python >=0.18.1"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "hhsuite": {
+    "description": "HH-suite3 for fast remote homology detection and deep protein annotation.",
+    "version": "3.3.0",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "libgcc >=13",
+      "libgomp",
+      "libstdcxx >=13",
+      "perl",
+      "python"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": []
+  },
+  "hifiasm": {
+    "description": "Haplotype-resolved assembler for accurate Hifi reads.",
+    "version": "0.25.0",
+    "readme": {
+      "commit": "https://github.com/chhylp123/hifiasm/commit/ec9a8b222d149d25b7355e83765698640d59b189",
+      "sha256": "82bf387dbaa0ef19c32a6bca48e5c83b42324c76529fe0bee6d7d1056b05238e",
+      "installation": "4",
+      "usage": "3",
+      "citation": "59"
+    }
+  },
+  "hmmibd": {
+    "description": "A hidden Markov model for detecting segments of shared ancestry (identity by descent) in haploid genomes",
+    "version": "2.1.3",
+    "readme": {
+      "commit": "https://github.com/glipsnort/hmmIBD/commit/c553843db8a7c070c50bdd96623e1f8280a8009d",
+      "sha256": "1c60e76d5e656bab6d6c9bae539818943543ab015839e25da5f03a164bcda5ad",
+      "installation": "18",
+      "usage": "NO_MATCH",
+      "citation": "8"
+    }
+  },
+  "htseq": {
+    "description": "HTSeq is a Python library to facilitate processing and analysis of data from high-throughput sequencing (HTS) experiments.",
+    "version": "2.1.2",
+    "dependencies": [
+      "anndata",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "loompy",
+      "matplotlib-base",
+      "numpy >=1.23,<3",
+      "pysam >=0.23.3,<0.24.0a0",
+      "python >=3.12,<3.13.0a0",
+      "python_abi 3.12.* *_cp312",
+      "scipy"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/htseq/htseq/commit/76723210af19d37160baa60020c7f1a16c73bc19",
+      "sha256": "cc75112971be1942a1fe2396d784daacfeca276e72063519da96fe3f8b9af6ba",
+      "installation": "52",
+      "usage": "58",
+      "citation": "10"
+    }
+  },
+  "igv-reports": {
+    "description": "Creates self-contained html pages for visual variant review with IGV (igv.js).",
+    "version": "1.17.0",
+    "dependencies": [
+      "intervaltree",
+      "pysam",
+      "python",
+      "pytwobit",
+      "pyyaml",
+      "requests"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [],
+    "readme": {
+      "commit": "https://github.com/igvteam/igv-reports/commit/0f4329f8f76c7090d8f622fbf4ec5b197cf770d9",
+      "sha256": "21b3c1a2f2d5c577b9d184ecfd063904003d4fb61219f4bbc48f0d859987ec4c",
+      "installation": "8",
+      "usage": "16",
+      "citation": "NO_MATCH"
+    }
+  },
+  "infernal": {
+    "description": "Infernal is for searching DNA sequence databases for RNA structure and sequence similarities.",
+    "version": "1.1.5",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "libgcc >=13",
+      "libgomp",
+      "perl >=5.32.1,<5.33.0a0 *_perl5"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": [],
+    "readme": {
+      "commit": "https://github.com/EddyRivasLab/infernal/commit/f80cd7618636e44e3963f65625cea78c38a8d823",
+      "sha256": "ccfa1469a4d244923128c7fe6e26e93935cb8679b02d089e7766b4844a1b7538",
+      "installation": "30",
+      "usage": "53",
+      "citation": "NO_MATCH"
+    }
+  },
+  "iqtree": {
+    "description": "Efficient phylogenomic software by maximum likelihood.",
+    "version": "3.1.4",
+    "readme": {
+      "commit": "https://github.com/iqtree/iqtree3/commit/6100a5f08984fc48224a1209f9702cc19f46303f",
+      "sha256": "2ceac31ba96517b402aa243419bcb39a64a430d638d587dd7d87955439890c13",
+      "installation": "NO_MATCH",
+      "usage": "NO_MATCH",
+      "citation": "17"
+    }
+  },
+  "isescan": {
+    "description": "A python pipeline to identify IS (Insertion Sequence) elements in genomes and metagenomes",
+    "version": "1.7.3",
+    "readme": {
+      "commit": "https://github.com/xiezhq/ISEScan/commit/146581fa0074a7e9d35c53c543e113bc8899ba51",
+      "sha256": "a40d63bfba68505bb2bbb702676da456c2c5948b78e6f7ee6d21562f4aa789b0",
+      "installation": "1",
+      "usage": "24",
+      "citation": "16"
+    }
+  },
+  "itsxpress": {
+    "description": "ITSxpress: Software to rapidly trim the Internally Transcribed Spacer (ITS) region from FASTQ files.",
+    "version": "2.2.0",
+    "dependencies": [
+      "biopython >=1.79",
+      "hmmer >=3.1b2",
+      "pandas",
+      "python >=3.7",
+      "pyzstd",
+      "vsearch"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "kaiju": {
+    "description": "Fast and sensitive taxonomic classification for metagenomics.",
+    "version": "1.10.4",
+    "readme": {
+      "commit": "https://github.com/bioinformatics-centre/kaiju/commit/570830d737ce41d233c6a1269a9bd46b6353bea1",
+      "sha256": "62074dd6868f7f3e9a1f424291f821ae22fb1a866a45847276c71c886e423018",
+      "installation": "39",
+      "usage": "89",
+      "citation": "NO_MATCH"
+    }
+  },
+  "kat": {
+    "description": "KAT is a suite of tools that analyse jellyfish hashes or sequence files (fasta or fastq) using kmer counts.",
+    "version": "2.4.2",
+    "readme": {
+      "commit": "https://github.com/EarlhamInst/KAT/commit/ee8473fb438b7a17005d19c2e91067043208870a",
+      "sha256": "8b684b12ece2f9debfe07c43f301571f7b9ea18e8038440517c0141cc25e2823",
+      "installation": "25",
+      "usage": "91",
+      "citation": "112"
+    }
+  },
+  "kmerstream": {
+    "description": "Streaming algorithm for computing kmer statistics for massive genomics datasets",
+    "version": "1.1",
+    "readme": {
+      "commit": "https://github.com/pmelsted/KmerStream/commit/7c33d963b1d2f8569116cd33d3fa49546a985f80",
+      "sha256": "489d8acb06152b763ebe670940ddd29cc10db2d4dd31c27e309561b633658d35",
+      "installation": "5",
+      "usage": "11",
+      "citation": "NO_MATCH"
+    }
+  },
+  "kraken": {
+    "description": "Kraken is a system for assigning taxonomic labels to short DNA sequences, usually obtained through metagenomic studies.",
+    "version": "1.1.1",
+    "readme": {
+      "commit": "https://github.com/DerrickWood/kraken/commit/e75654f70c3d5672899075141ebf554a23bd790c",
+      "sha256": "72d9f26b575b66c13212319b1a3b2a2fddfa091f795a868baef08a0829dd684c",
+      "installation": "5",
+      "usage": "NO_MATCH",
+      "citation": "NO_MATCH"
+    }
+  },
+  "ldsc": {
+    "description": "ldsc is a tool for estimating heritability and genetic correlation from GWAS summary statistics. It also computes LD Scores.",
+    "version": "1.0.1",
+    "readme": {
+      "commit": "https://github.com/bulik/ldsc/commit/2fdeeb3b44379408794154993dbd6101b8946b7e",
+      "sha256": "f53daa5fdd1ee6ca5ec4c3b75eafe83b9c858a5698cc02e8cf9441fcb6a4cf7e",
+      "installation": "19",
+      "usage": "NO_MATCH",
+      "citation": "3"
+    }
+  },
+  "lighter": {
+    "description": "Lighter is a kmer-based error correction method for whole genome sequencing data.",
+    "version": "1.1.3",
+    "readme": {
+      "commit": "https://github.com/mourisl/Lighter/commit/517e187febf4945c62c0f36749ad6eb2347611ce",
+      "sha256": "80c0a636f02be2a604251b57022d05f84dc1385482457b7954834f159e00a1fd",
+      "installation": "17",
+      "usage": "26",
+      "citation": "NO_MATCH"
+    }
+  },
+  "lofreq": {
+    "description": "A fast and sensitive variant-caller for inferring SNVs and indels from next-generation sequencing data.",
+    "version": "2.1.5",
+    "readme": {
+      "commit": "https://github.com/CSB5/lofreq/commit/46bd58d7f5b2c38c5b422820ece82b119830e4b7",
+      "sha256": "8dd6b294d0629e5caff6023650acbcda1f05410d56e1e429e380f578e9446f0b",
+      "installation": "1",
+      "usage": "NO_MATCH",
+      "citation": "NO_MATCH"
+    }
+  },
+  "longreadsum": {
+    "description": "Long read sequencing data quality control tool.",
+    "version": "1.6.0",
+    "readme": {
+      "commit": "https://github.com/WGLab/LongReadSum/commit/fcce66e53ccad630234348ffb440a267c00a2ace",
+      "sha256": "0b6a6523f8449e3aaba88d8760af4bf0440cd7f800bb145889a88aaaebd27b47",
+      "installation": "10",
+      "usage": "14",
+      "citation": "419"
+    }
+  },
+  "lordfast": {
+    "description": "Sensitive and Fast Alignment Search Tool for Long Read sequencing Data",
+    "version": "0.0.10",
+    "readme": {
+      "commit": "https://github.com/vpc-ccg/lordfast/commit/5ea340ae8e5dfe5ab127065c9f8b7cec73c8d7cf",
+      "sha256": "01113c8b3d6985e56fa07e80fde436e17ec9cbc4d22cc11feec2d7f17b89f285",
+      "installation": "6",
+      "usage": "88",
+      "citation": "99"
+    }
+  },
+  "mapseq": {
+    "description": "Open source metagenomic 16S/18S read classifier enabling comparative metagenomics.",
+    "version": "2.1.1",
+    "readme": {
+      "commit": "https://github.com/jfmrod/MAPseq/commit/28f75fd192cf50a6bbea5eb2ad1b28431ebed54e",
+      "sha256": "2b9321057c720635a40bcc71cd3bc718fbe7860e65d24f6a51ba0e8b414a3d20",
+      "installation": "12",
+      "usage": "13",
+      "citation": "7"
+    }
+  },
+  "masurca": {
+    "description": "MaSuRCA (Maryland Super-Read Celera Assembler) genome assembly software.",
+    "version": "4.1.4",
+    "readme": {
+      "commit": "https://github.com/alekseyzimin/masurca/commit/43e485a2485fd2ec358ceb84a354f81fb9b0de45",
+      "sha256": "bfd043ff43a9003005093aac957bfbdbf49a140ce978eda9d78035f9f018b314",
+      "installation": "15",
+      "usage": "3",
+      "citation": "7"
+    }
+  },
+  "metaphlan": {
+    "description": "Metagenomic Phylogenetic Analysis.",
+    "version": "4.3",
+    "dependencies": [
+      "bioconductor-microbiome",
+      "biom-format",
+      "biopython",
+      "blast",
+      "bowtie2 >=2.3.0",
+      "cmseq",
+      "dendropy",
+      "h5py",
+      "hclust2",
+      "matplotlib-base",
+      "minimap2 >=2.26",
+      "muscle >=3.8.1551",
+      "numpy",
+      "pandas",
+      "phylophlan",
+      "pysam",
+      "python >=3.7",
+      "r-ape",
+      "r-base >=4",
+      "r-biocmanager",
+      "r-compositions",
+      "r-essentials",
+      "r-optparse",
+      "r-rbiom",
+      "raxml >=8.2.10",
+      "requests",
+      "samtools",
+      "scipy"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/biobakery/MetaPhlAn/commit/612a852fa5edd5d95ff3600ab020e9decc073dc1",
+      "sha256": "7ef7fc29f86a2d3b8e7de03003bb0b9726ad18b2227f87842acdb774d4736d49",
+      "installation": "2",
+      "usage": "NO_MATCH",
+      "citation": "21"
+    }
+  },
+  "minced": {
+    "description": "MinCED - Mining CRISPRs in Environmental Datasets",
+    "version": "0.4.2",
+    "dependencies": [
+      "openjdk >=8"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "minimap2": {
+    "description": "A versatile pairwise aligner for genomic and spliced nucleotide sequences.",
+    "version": "2.31",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "k8",
+      "libgcc >=14",
+      "libzlib >=1.3.2,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/lh3/minimap2/commit/9bbf994c25831ff695311eef91ea9c4f73dff214",
+      "sha256": "5488a9f29931fae6ca0218d8abe26fcb131d61af9a90572a45c40d4e0354ae29",
+      "installation": "2",
+      "usage": "7",
+      "citation": "53"
+    }
+  },
+  "mitofinder": {
+    "description": "Mitofinder is a pipeline to assemble mitochondrial genomes and annotate mitochondrial genes from trimmed read sequencing data.",
+    "version": "1.4.1",
+    "readme": {
+      "commit": "https://github.com/RemiAllio/MitoFinder/commit/e8ab3adc53786a7c1a6f7638b7ed211dce719d78",
+      "sha256": "80c7e50ccdd5784bd87e133edcaef1673d5d2556521a185fba489af5b75b102e",
+      "installation": "22",
+      "usage": "50",
+      "citation": "2"
+    }
+  },
+  "mlst": {
+    "description": "Scan contig files against PubMLST typing schemes",
+    "version": "2.35.0",
+    "dependencies": [
+      "any2fasta",
+      "blast >=2.16.0",
+      "libxcrypt1",
+      "perl",
+      "perl-bioperl >=1.7.2",
+      "perl-file-which",
+      "perl-json",
+      "perl-list-moreutils",
+      "perl-moo",
+      "zlib"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/tseemann/mlst/commit/950abcc0bd855d148d59fda10bf560e269fe30d8",
+      "sha256": "f2d329d13694c3eb5f6c23d7dd27f284fcf762bc8b039133544bdf45384b6046",
+      "installation": "39",
+      "usage": "54",
+      "citation": "437"
+    }
+  },
+  "mmseqs2": {
+    "description": "MMseqs2: ultra fast and sensitive sequence search and clustering suite",
+    "version": "20.ae60e",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "aria2",
+      "bzip2 >=1.0.8,<2.0a0",
+      "gawk",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "perl >=5.32.1,<5.33.0a0 *_perl5",
+      "wget",
+      "zlib"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "version"
+    ]
+  },
+  "mreps": {
+    "description": "mreps is a flexible and efficient software for identifying serial repeats (usually called tandem repeats) in DNA sequences.",
+    "version": "2.6.01",
+    "readme": {
+      "commit": "https://github.com/gregorykucherov/mreps/commit/5e0ec29fe3ac25373c026d2f849208acea7eec76",
+      "sha256": "1bea4b2f9ed433d0ccae52c6af0de46d9ccf668b3b289e0db943d5f2fc6604b8",
+      "installation": "1",
+      "usage": "NO_MATCH",
+      "citation": "NO_MATCH"
+    }
+  },
+  "muscle": {
+    "description": "Multiple sequence and structure alignment with top benchmark scores scalable to thousands of sequences.",
+    "version": "5.3",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "libgcc >=13",
+      "libgomp",
+      "libstdcxx >=13"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": [
+      "-version"
+    ]
+  },
+  "nanomod": {
+    "description": "A computational method for Nanopore signal analysis and modification detection.",
+    "version": "0.2.2",
+    "readme": {
+      "commit": "https://github.com/WGLab/NanoMod/commit/d3b93edbcc707c983e7a18e0dd2d2b51c3019dc1",
+      "sha256": "2c94f089de94d47cfd5958d12148b9e3834a7733037c7a28205ac5b6981a9791",
+      "installation": "NO_MATCH",
+      "usage": "12",
+      "citation": "NO_MATCH"
+    }
+  },
+  "ngmlr": {
+    "description": "Long-read mapper for PacBio and Oxford Nanopore reads",
+    "version": "0.2.7",
+    "dependencies": [
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/philres/ngmlr/commit/a2a31fb6a63547be29c5868a7747e0c6f6e9e41f",
+      "sha256": "dd8d936e91ff314db1b14568bb94860d22d5904ffcdb788590ea57d0a0ea150b",
+      "installation": "3",
+      "usage": "6",
+      "citation": "28"
+    }
+  },
+  "pairix": {
+    "description": "2D indexing on bgzipped text files of paired genomic coordinates",
+    "version": "0.3.9",
+    "readme": {
+      "commit": "https://github.com/4dn-dcic/pairix/commit/60d71341dab88e72d3c1e8b0cc02908133ced0a1",
+      "sha256": "09d70d4d4c05062577ebbff9f67dae783a9f752d3b85c943b793ede3981adef9",
+      "installation": "40",
+      "usage": "8",
+      "citation": "NO_MATCH"
+    }
+  },
+  "pandaseq": {
+    "description": "PANDASEQ is a program to align Illumina reads, optionally with PCR primers embedded in the sequence, and reconstruct an overlapping sequence.",
+    "version": "2.11",
+    "readme": {
+      "commit": "https://github.com/neufeld/pandaseq/commit/5eb701bcf62c13ccc58acea69bb21a9814849dac",
+      "sha256": "34a0424afb6f71e659dc7d1065ce832084a9d4f3b78337783b02166e2d7d4ec4",
+      "installation": "6",
+      "usage": "31",
+      "citation": "118"
+    }
+  },
+  "pasta": {
+    "description": "An implementation of the PASTA (Practical Alignment using Sate and TrAnsitivity) algorithm.",
+    "version": "1.9.3",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "clustalw >=2.1,<3.0a0",
+      "dendropy >=5.0.8,<6.0a0",
+      "fasttree >=2.2.0,<3.0a0",
+      "hmmer >=3.4,<3.5.0a0",
+      "libgcc >=14",
+      "libgomp",
+      "mafft >=7.526,<8.0a0",
+      "muscle <4",
+      "muscle >=3.8.1551,<4.0a0",
+      "openjdk",
+      "openmpi >=4.1.6,<5.0a0",
+      "pcre >=8.45,<9.0a0",
+      "prank >=251117",
+      "pymongo",
+      "python >=3.12,<3.13.0a0",
+      "python_abi 3.12.* *_cp312",
+      "raxml >=8.2.13,<9.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "peptide-shaker": {
+    "description": "Independent platform for interpretation of proteomics identification results.",
+    "version": "3.0.11",
+    "dependencies": [
+      "openjdk >=17",
+      "python"
+    ],
+    "help": [
+      "eu.isas.peptideshaker.cmd.PeptideShakerCLI",
+      "-help"
+    ],
+    "versionArgs": []
+  },
+  "pgrc": {
+    "description": "A tool for compressing the DNA stream of FASTQ datasets.",
+    "version": "2.0.2",
+    "readme": {
+      "commit": "https://github.com/kowallus/PgRC/commit/c2d85e4025c2f1a46cc72c96da7c04ebec642345",
+      "sha256": "4dad02af07c5b057fb1308756d22889f31930434f2bebbf2a4bee4324d765cd0",
+      "installation": "15",
+      "usage": "18",
+      "citation": "NO_MATCH"
+    }
+  },
+  "phyloflash": {
+    "description": "phyloFlash is a pipeline to rapidly reconstruct the SSU rRNAs and explore phylogenetic composition of an illumina (meta)genomic dataset.",
+    "version": "3.4.2",
+    "readme": {
+      "commit": "https://github.com/HRGV/phyloFlash/commit/95198bc0adf987a895f9af89825948863af8bb1c",
+      "sha256": "3e376e9fe48946e7bbbe77948310334e3d486b66039679ab40f4bf206876b3f5",
+      "installation": "25",
+      "usage": "44",
+      "citation": "18"
+    }
+  },
+  "picard": {
+    "description": "Java tools for working with NGS data in the BAM format",
+    "version": "3.5.0",
+    "dependencies": [
+      "openjdk >=17",
+      "r-base"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [],
+    "readme": {
+      "commit": "https://github.com/broadinstitute/picard/commit/40c3e2b56197bc581008f0bebb66ce81a55671e3",
+      "sha256": "e79379f4fedfa2f8dcb228b19cdddc4d184e0f4a7c4f4e526dbb6e1f1f71ef77",
+      "installation": "96",
+      "usage": "91",
+      "citation": "136"
+    }
+  },
+  "pirate": {
+    "description": "Pangenome analysis and threshold evaluation toolbox",
+    "version": "1.0.5",
+    "readme": {
+      "commit": "https://github.com/SionBayliss/PIRATE/commit/148f649c608bd171041a426a238277a93ba568f0",
+      "sha256": "97b0245e9d7211d6cbe048bc971bd3b09cedb7b33586c422b5caf8b70a97eecd",
+      "installation": "32",
+      "usage": "13",
+      "citation": "NO_MATCH"
+    }
+  },
+  "pirs": {
+    "description": "pIRS is a program for simulating Illumina PE reads.",
+    "version": "2.0.2"
+  },
+  "portcullis": {
+    "description": "Splice junction analysis and filtering from BAM files.",
+    "version": "1.2.4",
+    "dependencies": [
+      "boost-cpp",
+      "libgcc >=14",
+      "libstdcxx >=14",
+      "libzlib >=1.3.2,<2.0a0",
+      "matplotlib-base",
+      "numpy",
+      "pandas",
+      "python >=3.10,<3.11.0a0",
+      "python_abi 3.10.* *_cp310",
+      "samtools >=1.23.1,<2.0a0",
+      "samtools >=1.9",
+      "setuptools <82",
+      "sphinx",
+      "tabulate"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "prank": {
+    "description": "PRANK is a probabilistic multiple alignment program for DNA, codon and amino-acid sequences.",
+    "version": "251117",
+    "dependencies": [
+      "libgcc >=14",
+      "libstdcxx >=14"
+    ],
+    "help": [
+      "-help"
+    ],
+    "versionArgs": []
+  },
+  "primer3": {
+    "description": "Design PCR primers from DNA sequence. From mispriming libraries to sequence quality data to the generation of internal oligos, primer3 does it.",
+    "version": "2.6.1",
+    "dependencies": [
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "perl >=5.32.1,<5.33.0a0 *_perl5"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--about"
+    ],
+    "readme": {
+      "commit": "https://github.com/primer3-org/primer3/commit/1fe3c80f273de61dc3f107e68bef2e652bacc75f",
+      "sha256": "65a61ed88cfbeec1096f33fa45c7f96ab33ab26e6b8694f6724f6b18df84e013",
+      "installation": "5",
+      "usage": "22",
+      "citation": "NO_MATCH"
+    }
+  },
+  "prodigal": {
+    "description": "Prodigal (Prokaryotic Dynamic Programming Genefinding Algorithm) is a microbial (bacterial and archaeal) gene finding program.",
+    "version": "2.6.3",
+    "dependencies": [
+      "libgcc >=13",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": [
+      "-v"
+    ],
+    "readme": {
+      "commit": "https://github.com/hyattpd/Prodigal/commit/c1e2d361479cc1b18175ea79ebd8ff10411c46cb",
+      "sha256": "4973681e8a9600a12cb836d2873533129c46fb9e7ece2d22f4115db9b40ca632",
+      "installation": "17",
+      "usage": "5",
+      "citation": "NO_MATCH"
+    }
+  },
+  "prophyle": {
+    "description": "ProPhyle is an accurate, resource-frugal and deterministic phylogeny-based metagenomic classifier.",
+    "version": "0.3.3.2",
+    "dependencies": [
+      "bitarray",
+      "ete3",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "psutil",
+      "pysam",
+      "python >=3.9,<3.10.0a0",
+      "python_abi 3.9.* *_cp39",
+      "samtools >=1.22.1,<2.0a0",
+      "scipy",
+      "wheel",
+      "zlib"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "pyfaidx": {
+    "description": "pyfaidx: efficient pythonic random access to fasta subsequences",
+    "version": "0.9.4",
+    "dependencies": [
+      "biopython",
+      "importlib-metadata",
+      "packaging",
+      "python >=3.7",
+      "pyvcf3",
+      "setuptools",
+      "six"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "pyrodigal": {
+    "description": "Python bindings to Prodigal, an ORF finder for microbial sequences.",
+    "version": "3.7.1",
+    "dependencies": [
+      "archspec >=0.2.0",
+      "libgcc >=14",
+      "python >=3.12,<3.13.0a0",
+      "python_abi 3.12.* *_cp312"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "raxml": {
+    "description": "Phylogenetics - Randomized Axelerated Maximum Likelihood.",
+    "version": "8.2.13",
+    "dependencies": [
+      "libgcc >=13"
+    ],
+    "help": [
+      "-h"
+    ],
+    "versionArgs": [
+      "-v"
+    ]
+  },
+  "rfmix": {
+    "description": "RFMix implements a fast discriminative approach to modeling ancestry along an admixed chromosome given observed haplotype sequences of known or inferred ancestry.",
+    "version": "2.03.r0.9505bfa",
+    "readme": {
+      "commit": "https://github.com/slowkoni/rfmix/commit/09599c19c69f81571c7a7aab4cd2d847a9e0633a",
+      "sha256": "3f9914406e570b9049f884e9a0d7a2e8bcd1ea12f6ac461eba9f3e022f7eb797",
+      "installation": "30",
+      "usage": "29",
+      "citation": "NO_MATCH"
+    }
+  },
+  "rgi": {
+    "description": "This tool provides a preliminary annotation of your DNA sequence(s) based upon the data available in The Comprehensive Antibiotic Resistance Database (CARD). Hits to genes tagged with Antibiotic Resistance ontology terms will be highlighted. As CARD expands to include more pathogens, genomes, plasmids, and ontology terms this tool will grow increasingly powerful in providing first-pass detection of antibiotic resistance associated genes. See license at CARD website.",
+    "version": "6.0.8",
+    "dependencies": [
+      "bamtools 2.5.2.*",
+      "beautifulsoup4 >=4.9.3",
+      "bedtools >=2.31.1",
+      "biopython >=1.78",
+      "blast 2.16.0",
+      "bowtie2 >=2.5.4",
+      "bwa >=0.7.18",
+      "dask",
+      "diamond >=0.8.36",
+      "filetype >=1.0.0",
+      "jellyfish",
+      "kma >=1.4.17",
+      "lxml >=4.9.1",
+      "matplotlib-base >=2.1.2",
+      "oligoarrayaux 3.8.*",
+      "pandas >=0.15.0",
+      "prodigal 2.6.3.*",
+      "pyahocorasick 2.1.0",
+      "pyfaidx >=0.5.4.1",
+      "pyrodigal >=3.0.0",
+      "pysam >=0.16.0.1",
+      "pytest >=3.0.0",
+      "python >=3.6",
+      "requests 2.32.4",
+      "samtools 1.22.1.*",
+      "seaborn-base >=0.8.1",
+      "setuptools >=47.1.0",
+      "wget"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": []
+  },
+  "rsem": {
+    "description": "RSEM is a software package for estimating gene and isoform expression levels from RNA-Seq data.",
+    "version": "1.3.3",
+    "dependencies": [
+      "bioconductor-biobase",
+      "bioconductor-ebseq",
+      "htslib >=1.22.1,<1.24.0a0",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "perl >=5.32.1,<5.33.0a0 *_perl5",
+      "perl-module-build 0.4234.*",
+      "r-base",
+      "samtools",
+      "ucsc-bigwigsummary"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "salmon": {
+    "description": "Highly-accurate & wicked fast transcript-level quantification from RNA-seq reads (salmon 2.0, Rust).",
+    "version": "2.14.0",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "libgcc >=14"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "sambamba": {
+    "description": "Tools for working with SAM/BAM data.",
+    "version": "1.0.1",
+    "readme": {
+      "commit": "https://github.com/biod/sambamba/commit/dba65af68708859203338caa04ac62265fcebeab",
+      "sha256": "17fa5f3712bf7addea0fb2e847c33a250a5cf553e6996a1531f6ae518fc3dbce",
+      "installation": "11",
+      "usage": "52",
+      "citation": "3"
+    }
+  },
+  "samsift": {
+    "description": "Advanced filtering and tagging of SAM/BAM alignments using Python expressions.",
+    "version": "0.3.1",
+    "dependencies": [
+      "curl",
+      "pysam",
+      "python >=3.8",
+      "python-dateutil"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "samstat": {
+    "description": "Quality control for SAM, BAM, CRAM, FASTA and FASTQ files, split by mapping quality.",
+    "version": "2.5.0"
+  },
+  "samtools": {
+    "description": "Tools for dealing with SAM, BAM and CRAM files",
+    "version": "1.25",
+    "dependencies": [
+      "htslib >=1.23.1,<1.25.0a0",
+      "libgcc >=14",
+      "libzlib >=1.3.1,<2.0a0",
+      "ncurses >=6.5,<7.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/samtools/samtools/commit/327f0957d44bedf8ae41e219743ed4006dea06d9",
+      "sha256": "0de14f211153d36ff14cebd4684f2983746f7d20930d620ca88d31880556fb01",
+      "installation": "20",
+      "usage": "25",
+      "citation": "42"
+    }
+  },
+  "scanpy-scripts": {
+    "description": "Scripts for using scanpy from the command line",
+    "version": "1.9.301",
+    "dependencies": [
+      "bats",
+      "bbknn >=1.5.0,<1.6.0",
+      "black",
+      "click <8",
+      "fa2",
+      "flit-core",
+      "harmonypy >=0.0.5",
+      "igraph",
+      "leidenalg",
+      "loompy",
+      "louvain",
+      "mnnpy >=0.1.9.5",
+      "packaging",
+      "pytest",
+      "python <3.10",
+      "pytoml",
+      "scanpy 1.9.3.*",
+      "scikit-learn <1.3.0",
+      "scipy <1.9.0",
+      "scrublet",
+      "setuptools_scm"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": []
+  },
+  "searchgui": {
+    "description": "User-friendly graphical tool for using proteomics identification search engines.",
+    "version": "4.3.15",
+    "dependencies": [
+      "blast >=2.16.0",
+      "fontconfig",
+      "fonts-conda-ecosystem",
+      "metamorpheus 1.1.0",
+      "mono >=6.0.0",
+      "openjdk >=21",
+      "python",
+      "xtandem 15.12.15.2"
+    ],
+    "help": [
+      "eu.isas.searchgui.cmd.SearchCLI",
+      "-help"
+    ],
+    "versionArgs": []
+  },
+  "sepp": {
+    "description": "SATe-enabled phylogenetic placement.",
+    "version": "4.5.6",
+    "dependencies": [
+      "hmmer",
+      "pasta",
+      "pplacer >=1.1.alpha17",
+      "python >=3.13,<3.14.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "seqtk": {
+    "description": "Seqtk is a fast and lightweight tool for processing sequences in the FASTA or FASTQ format.",
+    "version": "1.5",
+    "dependencies": [
+      "libgcc >=13",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [],
+    "versionArgs": [],
+    "readme": {
+      "commit": "https://github.com/lh3/seqtk/commit/94e707082d39b0a038f234df676e32d9802c0dc7",
+      "sha256": "9f08b79d7ee9b1e4f61e212efb8e7235be3c3df5792aa89190cd0d947137a259",
+      "installation": "6",
+      "usage": "7",
+      "citation": "NO_MATCH"
+    }
+  },
+  "sibeliaz": {
+    "description": "A fast whole-genome aligner based on de Bruijn graphs.",
+    "version": "1.2.7",
+    "readme": {
+      "commit": "https://github.com/medvedevgroup/SibeliaZ/commit/88576c624a39fe96c8e3ea952ce3d1960ce538d2",
+      "sha256": "5bfc4e428a806e634cec335f52e40ba2d764e1c05d43abaf7e95e2e01f407337",
+      "installation": "1",
+      "usage": "75",
+      "citation": "285"
+    }
+  },
+  "simug": {
+    "description": "A simple, flexible, and powerful tool to simulate genome sequences with pre-defined or random genomic variants.",
+    "version": "1.0.1",
+    "readme": {
+      "commit": "https://github.com/yjx1217/simuG/commit/0289e584995b6cc0e6e959f98b8e277f4106e168",
+      "sha256": "bf62b0cbdbe698f2099c00a75c76ec62c92fe4bc162c1c373559a4a6afc0ec75",
+      "installation": "23",
+      "usage": "25",
+      "citation": "17"
+    }
+  },
+  "slow5tools": {
+    "description": "Toolkit for S/BLOW5 format.",
+    "version": "1.5.0",
+    "dependencies": [
+      "hdf5 >=1.14.3,<1.14.4.0a0",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/hasindu2008/slow5tools/commit/8341d93b175cace57f8a6bae6049af6b87630e0c",
+      "sha256": "fb3df531124b7dd99c9133a695cee0a2a8299e436029ada3b9c5a210d45a2641",
+      "installation": "9",
+      "usage": "23",
+      "citation": "46"
+    }
+  },
+  "snakemake-minimal": {
+    "description": "A popular workflow management system aiming at full in-silico reproducibility.",
+    "version": "9.27.2",
+    "dependencies": [
+      "conda-inject >=1.3.1,<2.0",
+      "configargparse",
+      "connection_pool >=0.0.3",
+      "docutils >=0.20,<0.23",
+      "dpath >=2.1.6,<3.0.0",
+      "gitpython",
+      "humanfriendly",
+      "immutables",
+      "jinja2 >=3.0,<4.0",
+      "jsonschema",
+      "nbformat",
+      "packaging >=24.0,<26",
+      "platformdirs",
+      "psutil",
+      "pulp >=2.3.1,<3.4",
+      "python >=3.11",
+      "pyyaml",
+      "referencing",
+      "requests >=2.8.1,<3.0",
+      "smart_open >=4.0,<8.0",
+      "snakemake-interface-common >=1.20.1,<2.0",
+      "snakemake-interface-executor-plugins >=9.3.2,<10.0",
+      "snakemake-interface-logger-plugins >=1.1.0,<3.0.0",
+      "snakemake-interface-report-plugins >=1.2.0,<2.0.0",
+      "snakemake-interface-scheduler-plugins >=2.0.0,<3.0.0",
+      "snakemake-interface-storage-plugins >=4.3.2,<5.0",
+      "sqlmodel >=0.0.37,<0.0.38",
+      "tabulate",
+      "tenacity >=9.1.4,<10.0",
+      "throttler",
+      "wrapt",
+      "yte >=1.5.5,<2.0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "spades": {
+    "description": "SPAdes (St. Petersburg genome assembler) is intended for both standard isolates and single-cell MDA bacteria assemblies.",
+    "version": "4.3.0",
+    "dependencies": [
+      "__glibc >=2.17,<3.0.a0",
+      "_openmp_mutex >=4.5",
+      "bzip2 >=1.0.8,<2.0a0",
+      "libgcc >=13",
+      "libgomp",
+      "libstdcxx >=13",
+      "libzlib >=1.3.2,<2.0a0",
+      "openmpi >=4.1.6,<5.0a0",
+      "python >=3.8"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/ablab/spades/commit/76a8a75d7d50ac8b6b462483b95f630a0d417a7f",
+      "sha256": "6e230f2cb66475bb334c291017deb0ae970f1980873978f797065f15cda83a11",
+      "installation": "38",
+      "usage": "NO_MATCH",
+      "citation": "67"
+    }
+  },
+  "sra-tools": {
+    "description": "The SRA Toolkit and SDK from NCBI.",
+    "version": "3.4.1",
+    "dependencies": [
+      "ca-certificates",
+      "curl",
+      "ossuuid",
+      "perl",
+      "perl-uri",
+      "perl-xml-libxml"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "star": {
+    "description": "An RNA-seq read aligner.",
+    "version": "2.7.11b",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "htslib >=1.21",
+      "htslib >=1.22.1,<1.24.0a0",
+      "libgcc >=13",
+      "libgomp",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "star-fusion": {
+    "description": "STAR-Fusion fusion variant caller. All dependencies required to run FusionInspector and FusionAnnotator are included.",
+    "version": "1.15.2",
+    "dependencies": [
+      "bbmap",
+      "blast",
+      "bzip2",
+      "gmap",
+      "htslib",
+      "igv-reports",
+      "openssl",
+      "perl",
+      "perl-carp",
+      "perl-carp-assert",
+      "perl-db_file",
+      "perl-json-xs",
+      "perl-perlio-gzip",
+      "perl-set-intervaltree",
+      "perl-uri",
+      "python",
+      "samtools <1.10",
+      "star 2.7.11b",
+      "trinity <2.9"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "strainge": {
+    "description": "Strain Genome Explorer: a tool suite for tracking and characterizing low-abundance strains.",
+    "version": "1.3.9",
+    "readme": {
+      "commit": "https://github.com/broadinstitute/StrainGE/commit/86de923dba7f70b25cf1f887a4873fa4eae63eeb",
+      "sha256": "7e8201caa5fd6e5ce789dd3e8316f1f97a8db00303116a31e982195d696834f3",
+      "installation": "38",
+      "usage": "NO_MATCH",
+      "citation": "76"
+    }
+  },
+  "stringtie": {
+    "description": "StringTie employs efficient algorithms for transcript structure recovery and abundance estimation from bulk RNA-Seq reads aligned to a reference genome.",
+    "version": "3.0.3",
+    "dependencies": [
+      "bzip2 >=1.0.8,<2.0a0",
+      "htslib >=1.22.1,<1.24.0a0",
+      "libgcc >=13",
+      "liblzma >=5.8.1,<6.0a0",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "python"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "tedna": {
+    "description": "Tedna is a lightweight de novo transposable element assembler.",
+    "version": "1.3.1",
+    "readme": {
+      "commit": "https://github.com/mzytnicki/tedna/commit/d49feb317f92ae87308679528f2092cb9cda9ede",
+      "sha256": "f817213ac150831d26573fa5754b7abdcd830cdd2255496ed3d7f54cf9653bb9",
+      "installation": "28",
+      "usage": "NO_MATCH",
+      "citation": "NO_MATCH"
+    }
+  },
+  "thesias": {
+    "description": "Testing Haplotype Effects In Association Studies",
+    "version": "3.1.1",
+    "readme": {
+      "commit": "https://github.com/daissi/thesias/commit/10201fddde57ea1449da7c58e94ef6c87a609848",
+      "sha256": "702d4329704ec5f856a9abec7e7ffdadf41d1d9d2dc51892389d5e7f436f5403",
+      "installation": "1",
+      "usage": "NO_MATCH",
+      "citation": "45"
+    }
+  },
+  "trinity": {
+    "description": "Trinity assembles transcript sequences from Illumina RNA-Seq data.",
+    "version": "2.16.5",
+    "dependencies": [
+      "_openmp_mutex >=4.5",
+      "bioconductor-ctc",
+      "bioconductor-dexseq",
+      "bioconductor-edger",
+      "bioconductor-go.db",
+      "bioconductor-goseq",
+      "bioconductor-qvalue",
+      "bowtie2 >=2.3.0",
+      "coreutils",
+      "htslib >=1.22.1,<1.24.0a0",
+      "kallisto",
+      "kmer-jellyfish >=2.3",
+      "libgcc >=13",
+      "libgomp",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "numpy",
+      "openjdk >=17",
+      "perl >=5.32.1,<5.33.0a0 *_perl5",
+      "perl-db_file",
+      "python >=3.7",
+      "r-ape",
+      "r-argparse",
+      "r-base",
+      "r-cluster",
+      "r-fastcluster",
+      "r-gplots",
+      "r-phangorn",
+      "r-sm",
+      "r-tidyverse",
+      "r-vioplot",
+      "salmon",
+      "samtools >=1.14",
+      "trimmomatic >=0.39"
+    ],
+    "help": [
+      "--show_full_usage_info"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "trnascan-se": {
+    "description": "tRNA detection in large-scale genomic sequences",
+    "version": "2.0.13",
+    "dependencies": [
+      "infernal >=1.1.4",
+      "libgcc >=13",
+      "perl >=5.32.1,<5.33.0a0 *_perl5"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "ultra": {
+    "description": "ULTRA is a tool for finding and annotating tandem repeats within genomic sequence.",
+    "version": "1.4.2",
+    "readme": {
+      "commit": "https://github.com/TravisWheelerLab/ULTRA/commit/9ae81dde8e823961d90c240e83f83b3c51316189",
+      "sha256": "2c4fd9a5cd5c3d30a33038c7e97aea49ef2633f635b4cd8134490f609e275f2d",
+      "installation": "NO_MATCH",
+      "usage": "15",
+      "citation": "213"
+    }
+  },
+  "unicycler": {
+    "description": "Hybrid assembly pipeline for bacterial genomes.",
+    "version": "0.5.1",
+    "dependencies": [
+      "blast",
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "miniasm",
+      "python >=3.9,<3.10.0a0",
+      "python_abi 3.9.* *_cp39",
+      "racon",
+      "spades >=4.0.0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/rrwick/Unicycler/commit/1429301eb24df9162f3c9386e8522f942594ae42",
+      "sha256": "10f5b4574c78f1ea007915ddeb1f44c9ff860416e94374bd86e1dfd22fb6f305",
+      "installation": "19",
+      "usage": "22",
+      "citation": "NO_MATCH"
+    }
+  },
+  "vcfdist": {
+    "description": "vcfdist: benchmarking phased germline variant calls in VCF format.",
+    "version": "2.6.4",
+    "readme": {
+      "commit": "https://github.com/TimD1/vcfdist/commit/655025b531d74fad14f5a44c89a3f6a6d200ed5d",
+      "sha256": "d955e86e70174f7f3ce08d6dbf7c453f1d41589b9831ae240ad17e9dfb671b06",
+      "installation": "8",
+      "usage": "9",
+      "citation": "26"
+    }
+  },
+  "vcftools": {
+    "description": "A set of tools written in Perl and C++ for working with VCF files.",
+    "version": "0.1.17",
+    "dependencies": [
+      "libgcc >=13",
+      "libstdcxx >=13",
+      "libzlib >=1.3.1,<2.0a0",
+      "perl >=5.32.1,<5.33.0a0 *_perl5"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ],
+    "readme": {
+      "commit": "https://github.com/vcftools/vcftools/commit/1f87a83402ffd17ea2723a456b7edf5d80b4a22c",
+      "sha256": "1996b9005addf6e9c087bb8ef04f783c8c6c6123174c006e52a32d3cec6f9ffc",
+      "installation": "35",
+      "usage": "54",
+      "citation": "70"
+    }
+  },
+  "viewbs": {
+    "description": "ViewBS is a powerful toolkit for visualization of high-throughput bisulfite sequencing data",
+    "version": "0.1.11",
+    "readme": {
+      "commit": "https://github.com/xie186/ViewBS/commit/087bc7af0afd9d0a9d675e2fb34db9e8b600b067",
+      "sha256": "d859dfe2387e3199d454f1b1255c0f8bf3a8f54d254d398a81f5cd5d94078c6a",
+      "installation": "8",
+      "usage": "10",
+      "citation": "26"
+    }
+  },
+  "vsearch": {
+    "description": "A versatile open source tool for metagenomics (USEARCH alternative).",
+    "version": "2.33.0",
+    "readme": {
+      "commit": "https://github.com/torognes/vsearch/commit/c5b5f1e94b9c1c385fd614bb6e63cb3cdde24cef",
+      "sha256": "9323d4a278d41bbba145b00143be349349f2f80eac2b934c884cf14124b86b1f",
+      "installation": "42",
+      "usage": "44",
+      "citation": "194"
+    }
+  },
+  "winnowmap": {
+    "description": "Winnowmap is a long-read mapping algorithm optimized for mapping ONT and PacBio reads to repetitive reference sequences.",
+    "version": "2.03",
+    "readme": {
+      "commit": "https://github.com/marbl/Winnowmap/commit/72403b350fafd3aec98d1a6c67123d0d0d1dff7c",
+      "sha256": "952d0aa8822818146eb8a4fcf52b81664ad2242fcd229a9713ceef688c42ceb2",
+      "installation": "NO_MATCH",
+      "usage": "13",
+      "citation": "6"
+    }
+  },
+  "yacrd": {
+    "description": "Yet Another Chimeric Read Detector, with long-read mapper result as input.",
+    "version": "1.0.0",
+    "dependencies": [
+      "bzip2 >=1.0.8,<2.0a0",
+      "libgcc >=13",
+      "liblzma >=5.8.1,<6.0a0",
+      "libzlib >=1.3.1,<2.0a0"
+    ],
+    "help": [
+      "--help"
+    ],
+    "versionArgs": [
+      "--version"
+    ]
+  },
+  "zdb": {
+    "description": "zDB is both a bacterial comparative genomics pipeline and a tool to visualize the results",
+    "version": "1.3.12",
+    "dependencies": [
+      "conda >=23.10.0",
+      "nextflow >=24.04"
+    ],
+    "help": [
+      "help"
+    ],
+    "versionArgs": [
+      "help"
+    ],
+    "readme": {
+      "commit": "https://github.com/metagenlab/zDB/commit/3db3cbcc1c2570523bc2c5e6b4c9701b3ed5ecda",
+      "sha256": "3dfec8b1c9089228fdb73e1219ad27a9c038f54f4e02ee06e23a61e316a17e07",
+      "installation": "24",
+      "usage": "92",
+      "citation": "389"
+    }
+  }
+}

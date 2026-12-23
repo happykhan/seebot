@@ -449,7 +449,7 @@ function Statements() {
   )
 }
 
-function eventLabel(value: string) {
+export function eventLabel(value: string) {
   return value
     .replace('pullRequests', 'pull requests')
     .replace('pr_', 'pull request ')
@@ -463,6 +463,7 @@ function RecordView({ p }: { p: Project }) {
         <Copy />
       </div>
       <h1>{p.name} stewardship</h1>
+      <a href={`#/software/${p.name}`}>Full software report</a>
       <p>
         22 December 2026 pilot ·{' '}
         <a href={p.repository}>{p.repository.replace('https://github.com/', '')}</a>
