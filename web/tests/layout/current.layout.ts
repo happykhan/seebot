@@ -38,7 +38,7 @@ test('December release and download', async ({ page: p }) => {
   await expect(p.locator('main')).not.toContainText('13,184')
   await expect(p.locator('main')).toContainText('447 of 714 repositories')
   await expect(p.locator('main')).toContainText('134 repositories')
-  const index = p.getByRole('navigation', { name: 'Explore the evidence' })
+  const index = p.getByRole('navigation', { name: 'Explore Seebot' })
   const destinations = p.getByRole('navigation', { name: 'Main' }).locator('a:not([aria-current])')
   await expect(index.getByRole('link')).toHaveCount(6)
   for (const link of await destinations.all()) {
@@ -50,7 +50,7 @@ test('December release and download', async ({ page: p }) => {
   )
   await check(p, 'overview')
   const download = p.waitForEvent('download')
-  await p.getByText('Download December command checks').click()
+  await p.getByText('Download command checks (JSON)').click()
   expect((await download).suggestedFilename()).toBe('seebot-december-2026.json')
   await p.getByLabel('Use dark mode').click()
   await check(p, 'overview-dark')

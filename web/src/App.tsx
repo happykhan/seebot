@@ -130,7 +130,7 @@ export default function App() {
       <footer>
         {page !== 'overview' && <a href="#/methods">Methods and coverage</a>}
         <a href={download} download="seebot-december-2026.json">
-          Download December command checks
+          Download command checks (JSON)
         </a>
         <a href="https://github.com/happykhan/seebot">Source code</a>
       </footer>

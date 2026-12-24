@@ -231,7 +231,7 @@ export function Overview() {
         </section>
       </div>
       <nav className="current-index" aria-labelledby="explore-evidence">
-        <h2 id="explore-evidence">Explore the evidence</h2>
+        <h2 id="explore-evidence">Explore Seebot</h2>
         {[
           ['study', 'Maintenance', 'Follow repository activity, issue replies and handover guidance.'],
           ['usability', 'Usability', 'See how tools provide help, handle errors and document usage.'],
