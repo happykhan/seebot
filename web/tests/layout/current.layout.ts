@@ -95,7 +95,7 @@ test('Stewardship figures and records', async ({ page: p }) => {
 })
 test('Individual reports combine only eligible evidence', async ({ page: p }) => {
   await p.goto('./#/software')
-  await expect(p.locator('.current-directory')).toContainText('70 with command checks')
+  await expect(p.locator('.current-directory')).toContainText('700 with command checks')
   await expect(p.locator('.tool-row')).toHaveCount(50)
   await p.getByRole('searchbox').fill('bactopia')
   await expect(

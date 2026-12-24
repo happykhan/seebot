@@ -24,8 +24,23 @@ declare const __DIRECTORY_EVIDENCE__: {
   aliases: Record<string, string[]>
   shared: Record<string, string>
   matched: string[]
+  downloads: Record<string, [number | null, number]>
+  checked: string[]
 }
 const evidence = __DIRECTORY_EVIDENCE__
+const checkedNames = new Set(evidence.checked)
+const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
+
+function DownloadCount({ id }: { id: string }) {
+  const [total, months] = evidence.downloads[id]
+  return (
+    <span className="download-count">
+      <span className="download-label">Downloads: </span>
+      {total === null ? 'Unknown' : total.toLocaleString('en-US')}
+      {months > 0 && months < 12 && <small>{months}/12 months</small>}
+    </span>
+  )
+}
 
 type Tool = (typeof records)[number]
 type Probe = Tool['probes'][number]
@@ -919,7 +934,52 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
   function extraEntries(name: string) {
     return Object.hasOwn(evidence.aliases, name) ? evidence.aliases[name] : []
   }
-  const count = matches.filter((e) => pilot.get(e.id)?.tool).length
+  const count = matches.filter((e) => checkedNames.has(e.id)).length
+  type Entry = (typeof entries)[number]
+  const tool = (e: Entry) => marker ? undefined : pilot.get(e.id)?.tool
+  const eligibility = (e: Entry) => e.eligible === 'eligible' ? 'Included'
+    : e.eligible === 'unresolved' ? 'Not included'
+    : e.cohort === 'supplement' ? 'Supplementary screen' : 'Pilot only'
+  const checksOnly = !marker && !metric && matches.every(e => tool(e))
+  const columns: { key: string; label: string; value: (e: Entry) => string | number | null }[] = [
+    { key: 'software', label: 'Software', value: e => tool(e)?.name ?? e.id },
+    { key: 'command', label: 'Command', value: e => (tool(e)?.command ?? e.command) || null },
+    { key: 'language', label: 'Language', value: langOf },
+    metric || marker
+      ? { key: 'result', label: 'Result', value: e => {
+          const result = marker ? e.markers?.includes(marker) : metric?.measure(tool(e)!)
+          return result == null ? null : Number(result)
+        }}
+      : { key: 'version', label: 'Version', value: e => tool(e)?.version ?? e.version },
+    { key: 'downloads', label: 'Downloads', value: e => evidence.downloads[e.id][0] },
+  ]
+  if (checksOnly) {
+    for (const check of quickChecks) {
+      columns.push({ key: `check-${check.metric.id}`, label: check.label, value: e => {
+        const result = check.metric.measure(tool(e)!)
+        return result == null ? null : Number(result)
+      }})
+    }
+  } else if (!metric) columns.push({key: 'eligibility', label: 'Eligibility', value: eligibility})
+  const sort = columns.find(c => c.key === params.get('sort')) ?? columns[0]
+  const descending = params.get('dir') === 'desc'
+  const setSort = (key: string) => change({
+    sort: key,
+    dir: (key === sort.key ? !descending : key === 'downloads') ? 'desc' : 'asc',
+  })
+  matches.sort((a, b) => {
+    const x = sort.value(a), y = sort.value(b)
+    if (x === null || y === null) return Number(x === null) - Number(y === null) || a.id.localeCompare(b.id)
+    const cmp = typeof x === 'number' && typeof y === 'number' ? x - y : collator.compare(String(x), String(y))
+    return (descending ? -cmp : cmp) || a.id.localeCompare(b.id)
+  })
+  const header = ({ key, label }: (typeof columns)[number]) => (
+    <button key={key} type="button" onClick={() => setSort(key)}
+      aria-label={`Sort by ${label}${sort.key === key ? descending ? ', descending' : ', ascending' : ''}`}
+      className={sort.key === key ? 'active-sort' : ''}>
+      {label} <span aria-hidden="true">{sort.key === key ? descending ? '↓' : '↑' : '↕'}</span>
+    </button>
+  )
   const size = cohort === 'command' ? 70 : 50
   const pages = Math.max(1, Math.ceil(matches.length / size))
   const page = Math.min(pages, Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1))
@@ -1049,6 +1109,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
         {matches.length.toLocaleString('en-US')} records · {count} with command checks. Language
         refers to the leading repository language at collection. Versions below are{' '}
         {cohort === 'command' ? 'tested builds' : 'labelled by source'}.
+        {' '}Downloads cover November 2025–October 2026. Partial totals show the number of months recorded.
       </p>
       {q.trim() && (
         <p>
@@ -1075,23 +1136,22 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
       {band && <p>Commit intervals cover the fixed candidate set.</p>}
       {matches.length > 0 && metric?.id !== 'noargs' && <Key />}
       {paginate}
-      {!metric && !marker && matches.length > 0 && (
-        <div aria-hidden="true" className="directory-head">
-          <span>Software</span>
-          <span>Command</span>
-          <span>Language</span>
-          <span>Version</span>
-          {count === matches.length ? (
-            <span className="quick-checks">
-              {quickChecks.map((c) => (
-                <span key={c.label}>{c.label}</span>
-              ))}
-            </span>
-          ) : (
-            <span>Eligibility or measured command checks</span>
-          )}
+      {matches.length > 0 && <>
+        <div className="directory-sort">
+          <label>Sort by
+            <select aria-label="Sort by" value={sort.key} onChange={e => setSort(e.target.value)}>
+              {columns.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
+            </select>
+          </label>
+          <button type="button" onClick={() => setSort(sort.key)}>
+            {descending ? '↓ Descending' : '↑ Ascending'}
+          </button>
         </div>
-      )}
+        <div className={`directory-head${metric ? ' metric-head' : ''}`}>
+          {columns.slice(0,5).map(header)}
+          {checksOnly ? <div className="quick-checks">{columns.slice(5).map(header)}</div> : columns.slice(5).map(header)}
+        </div>
+      </>}
       {visible.map((e) => {
         const t = pilot.get(e.id)?.tool
         const href = `#/software/${e.id}${suffix}`
@@ -1106,15 +1166,8 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
               ) : (
                 <span>Channel {e.version}</span>
               )}
-              <span>
-                {e.eligible === 'eligible'
-                  ? 'Included'
-                  : e.eligible === 'unresolved'
-                    ? 'Not included'
-                    : e.cohort === 'supplement'
-                      ? 'Supplementary screen'
-                      : 'Pilot only'}
-              </span>
+              <DownloadCount id={e.id} />
+              <span>{eligibility(e)}</span>
             </a>
           )
         return (
@@ -1141,7 +1194,11 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
             </code>
             <span>{t.language}</span>
             <span>{metric ? <Indicator tool={t} metric={metric} /> : 'Tested ' + t.version}</span>
-            {!metric && <QuickChecks tool={t} />}
+            <DownloadCount id={e.id} />
+            {!metric && (checksOnly ? <QuickChecks tool={t} /> : <div className="mixed-checks">
+              <span>{eligibility(e)}</span>
+              <QuickChecks tool={t} />
+            </div>)}
           </a>
         )
       })}

@@ -5,6 +5,25 @@ const entries: typeof import('../../src/censusIndex.json') = JSON.parse(
 )
 const summary = JSON.parse(readFileSync('src/censusSummary.json', 'utf8'))
 
+test('Directory sorts recorded downloads across pages and preserves filters', async ({page,isMobile}) => {
+  await page.goto('./#/software?page=2')
+  const top = page.locator('.tool-row').first()
+  if (isMobile) await page.getByLabel('Sort by', {exact:true}).selectOption('downloads')
+  else await page.getByRole('button', {name:'Sort by Downloads'}).click()
+  await expect(top.locator('strong')).toHaveText('htslib')
+  await expect(top.locator('.download-count')).toContainText('3,592,712')
+  await expect(page).not.toHaveURL(/page=2/)
+  await page.getByLabel('Cohort', {exact:true}).selectOption('eligible')
+  await expect(top.locator('strong')).toHaveText('SAMtools',{ignoreCase:true})
+  await expect(top.locator('.download-count')).toContainText('3,298,933')
+  if (isMobile) await page.getByRole('button',{name:/Descending/}).click()
+  else await page.getByRole('button',{name:'Sort by Downloads'}).click()
+  await expect(page).toHaveURL(/dir=asc/)
+  await expect(top.locator('.download-count')).not.toContainText('Unknown')
+  await page.goto('./#/software?sort=downloads&dir=desc&page=53')
+  await expect(top.locator('.download-count')).toContainText('Unknown')
+})
+
 test('Diagnostic selectors exclude inapplicable builds even after navigation', async ({ page }) => {
   const rows = page.locator('.tool-row')
   await page.goto('./#/software?metric=warning&result=Unassessed')

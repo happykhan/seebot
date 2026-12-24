@@ -9,14 +9,19 @@ function directoryEvidence() {
   const aliases: Record<string, string[]> = {}
   const shared: Record<string, string> = {}
   const matched: string[] = []
+  const downloads: Record<string, [number | null, number]> = {}
+  const checked: string[] = []
   for (const name of Object.keys(data)) {
     const r = data[name]
+    const months = r.downloads.filter((n: number | null) => n !== null)
+    downloads[name] = [months.length ? months.reduce((a: number, b: number) => a + b, 0) : null, months.length]
+    if (r.command || r.checksByPackage?.artifact) checked.push(name)
     if (r.inventory) aliases[name] = r.inventory.entries
     if (r.shared.length > 1) shared[name] = r.shared[0]
     if (r.controls?.length === 4 && r.controls.every((c: { matched: boolean }) => c.matched))
       matched.push(name)
   }
-  return { aliases, shared, matched }
+  return { aliases, shared, matched, downloads, checked }
 }
 
 function reports() {
