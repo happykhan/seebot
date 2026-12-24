@@ -22,9 +22,11 @@ def index(name):
 coverage = index('issue-coverage')
 history = index('longitudinal-coverage')
 policies = index('maintenance-final')
-outcomes = collections.defaultdict(collections.Counter)
+days = (7, 30, 90, 180, 365)
+outcomes = collections.defaultdict(lambda: [collections.Counter() for _ in days])
 for row in rows('issue-sample'):
-    outcomes[row['repoId']][row['day365']] += 1
+    for day, counts in zip(days, outcomes[row['repoId']]):
+        counts[row[f'day{day}']] += 1
 markers = collections.defaultdict(dict)
 for row in rows('handover'):
     markers[row['repoId']][row['indicator']] = row['marker']
@@ -40,8 +42,10 @@ for row in rows('repositories'):
     key = row['repoId']
     sample, hist, policy = coverage[key], history[key], policies[key]
     assert all(r['revision'] == row['revision'] for r in (sample, hist, policy))
-    issues = [outcomes[key][k] for k in ('neither', 'replyOnly', 'both', 'closureOnly')]
-    assert sum(issues) == int(sample['sampled'] or 0)
+    series = [[counts[k] for k in ('neither', 'replyOnly', 'both', 'closureOnly')]
+              for counts in outcomes[key]]
+    assert all(sum(values) == int(sample['sampled'] or 0) for values in series)
+    issues = series[-1]
     assert len(markers[key]) == 5
     for name in json.loads(row['names']):
         assert name not in records
@@ -52,10 +56,14 @@ for row in rows('repositories'):
             pmid=hist['pmid'] if key in annual else '',
             years=[dict(commits=c, replies=r) for c,r in annual[key]] if key in annual else None,
             issues=issues if sum(issues) else None, status=sample['status'],
+            followUp=series if sum(issues) else None,
             handover=markers[key], statement=policy['forwardPolicy']
             if policy['screen']=='candidate' else 'unknown (no search hit)',
         )
 
 assert len(records) == 1316 and len(coverage) == 1314 and len(annual) == 134
-assert len(outcomes) == 1314 and sum(map(sum, (x.values() for x in outcomes.values()))) == 7902
+assert len(outcomes) == 1314
+for i, row in enumerate(json.loads((web / 'src/maintenance.json').read_text())['panels'][2]['rows']):
+    assert [sum(repo[i][k] for repo in outcomes.values()) for k in
+            ('neither', 'replyOnly', 'both', 'closureOnly')] == list(map(int, row[1:5]))
 (web / 'src/maintenanceRecords.json').write_text(json.dumps(records, sort_keys=True, separators=(',', ':')) + '\n')

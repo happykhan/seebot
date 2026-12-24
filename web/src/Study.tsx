@@ -75,8 +75,9 @@ function RecordView({ name, p }: { name: string; p: MaintenanceRecord }) {
       <h2>User issues</h2>
       {p.issues ? (
         <>
-          <p>Day 365 outcomes for {p.issues.reduce((n, x) => n + x, 0)} sampled issues. A closure can include a reopened issue.</p>
-          <Table label="One-year outcomes" columns={['Outcome', 'Issues']} rows={p.issues.map((n, i) => [outcomes[i], n])} />
+          <p>Each deadline follows the same {p.issues.reduce((n, x) => n + x, 0)} sampled issues. A closure can include a reopened issue.</p>
+          <Table label="Issue follow-up" columns={['Deadline', ...outcomes]}
+            rows={(p.followUp ?? []).map((values, i) => [`${[7,30,90,180,365][i]} days`, ...values])} />
         </>
       ) : <p>{p.status === 'no eligible' ? 'No eligible issues in the sampling window.' : 'Comparable issue history unavailable.'}</p>}
       <h2>Maintenance and handover</h2>

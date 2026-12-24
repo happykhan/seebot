@@ -13,23 +13,26 @@ import { Copy, useParams } from './common'
 import {
   CatalogueDownloads,
   CensusTables,
-  ExtraChecks,
   EvidencePanel,
-  reportURL,
+  downloadURL,
   terms,
   Signal,
 } from './Census'
 import './current.css'
+import {
+  assessed, behaviour as currentBehaviour, buildsFor, CommandPlot, CommandRecord, CommandSections,
+  hasLint, matchedControls, metrics, perCall, results, statusText, switches, tested, type Build,
+} from './Commands'
 
 declare const __DIRECTORY_EVIDENCE__: {
   aliases: Record<string, string[]>
   shared: Record<string, string>
-  matched: string[]
   downloads: Record<string, [number | null, number]>
   checked: string[]
 }
 const evidence = __DIRECTORY_EVIDENCE__
 const checkedNames = new Set(evidence.checked)
+const buildChecks = {help: 'Help keyword', version: 'Version text', invalid: 'Unknown option exits nonzero'}
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 
 function DownloadCount({ id }: { id: string }) {
@@ -110,42 +113,6 @@ const diagnostics = [
   ),
   measure('bare', 'No traceback without arguments', 'noargs', (p) => p.traceback === false, true),
 ]
-const all = [...help, ...behaviour, ...diagnostics]
-const selected = (row: Metric, tools: Tool[] = records) => {
-  const values = tools.map(row.measure)
-  return [values.filter((v) => v === true).length, values.filter((v) => v !== null).length]
-}
-function Plot({
-  title,
-  rows,
-  tools = records,
-  points = false,
-}: {
-  title: string
-  rows: Metric[]
-  tools?: Tool[]
-  points?: boolean
-}) {
-  return (
-    <figure className={`current-plot ${points ? 'points' : ''}`} aria-label={title}>
-      {rows.map((row) => {
-        const [n, total] = selected(row, tools)
-        return (
-          <a
-            key={row.id}
-            href={`#/software?metric=${row.id}${tools !== records || diagnostics.includes(row) ? '&language=python' : ''}`}
-          >
-            <span>{row.title}</span>
-            <i aria-hidden="true">
-              {total > 0 && <b style={{ width: `${(100 * n) / total}%` }} />}
-            </i>
-            <strong>{total ? `${n} / ${total}` : 'Unknown'}</strong>
-          </a>
-        )
-      })}
-    </figure>
-  )
-}
 
 export function Overview() {
   const totals = overview.totals
@@ -207,22 +174,7 @@ export function Overview() {
             Of 555 builds with both responses, <strong>526 returned zero for help and a nonzero
             status for an unknown option</strong>.
           </p>
-          <figure className="current-plot" aria-label="Command-line checks">
-            {([
-              ['Help text with --help', 427, 429],
-              ['Help text with -h', 134, 136],
-              ['Help exited zero', 560, 565],
-              ['Help on stdout only', 474, 565],
-              ['Version text', 187, 193],
-              ['Unknown option: nonzero exit', 533, 558],
-            ] as const).map(([label,n,total]) => (
-              <a key={label} href="#/usability?section=7">
-                <span>{label}</span>
-                <i aria-hidden="true"><b style={{width:`${100*n/total}%`}} /></i>
-                <strong>{n} / {total}</strong>
-              </a>
-            ))}
-          </figure>
+          <CommandPlot title="Command-line checks" rows={Object.fromEntries(Object.entries(currentBehaviour).slice(0,6))}/>
           <p className="caption">
             We tested 675 builds of 666 included packages. Each row counts interpretable
             responses to that check. Some builds supplied both help switches.
@@ -262,64 +214,7 @@ export function Usability() {
   if (id) return <Software id={id} />
   return (
     <StudyFigures>
-        <h2>Explore the 70 pilot installations</h2>
-        <p>23 December 2026 · 255 interpretable observations from 264 checks</p>
-        <p>
-          We examined the primary command of each tool. Select a row to see the underlying records.
-          Counts describe what appeared in the terminal. They cannot establish whether someone could
-          complete a task independently.
-        </p>
-        <section>
-          <h2 id="commands-1" tabIndex={-1}>
-            Information in terminal help
-          </h2>
-          <p>
-            All 68 interpretable outputs contained a help-related keyword. Six contained an example
-            heading. Examples presented without a heading may have been missed.
-          </p>
-          <Plot title="Help text markers" rows={help} points />
-          <p className="caption">
-            Literal English headings, keywords and switches in the captured text. A link may point
-            to a repository or publication rather than a manual.
-          </p>
-        </section>
-        <section>
-          <h2 id="commands-2" tabIndex={-1}>
-            Command behaviour and exit status
-          </h2>
-          <p>
-            Eight commands returned a nonzero status for help. Five returned zero with the
-            unrecognised option, a response that automated workflows may interpret as success.
-          </p>
-          <Plot title="Command outcomes" rows={behaviour} />
-          <p className="caption">
-            The version check looks for a substring. Output without arguments may be an error. These
-            checks used no input files.
-          </p>
-        </section>
-        <section>
-          <h2 id="commands-3" tabIndex={-1}>
-            Python runtime diagnostics
-          </h2>
-          <p>
-            Among the 19 installations with both observations, two printed a traceback without
-            arguments and none did so for the unknown option.
-          </p>
-          <Plot title="Python checks" rows={diagnostics} />
-          <p className="caption">
-            The chart uses all assessed responses per scenario in Python-leading repositories.
-            Timeouts are excluded. Warning filters can suppress messages.
-          </p>
-        </section>
-        <section>
-          <ExtraChecks />
-          <h2>Assessment coverage</h2>
-          <p>
-            Six probes were affected by write restrictions in two installations. Three exceeded the
-            time limit. All nine are excluded from the measured proportions.
-          </p>
-          <a href="#/explore">Explore command checks →</a>
-        </section>
+        <CommandSections />
     </StudyFigures>
   )
 }
@@ -327,7 +222,7 @@ export function Usability() {
 export function Explore() {
   const { params, change } = useParams()
   const py = params.get('language') === 'python'
-  const subset = py ? records.filter((r) => r.language === 'python') : records
+  const subset = py ? tested.filter((r) => r.language === 'Python') : tested
   return (
     <article className="panel current-explore">
       <div className="row">
@@ -346,15 +241,12 @@ export function Explore() {
         ))}
       </div>
       <p>
-        {subset.length} tools · Select any observation to inspect individual results and exclusions.
+        <a href={`#/software?cohort=command${py ? '&language=python' : ''}`}>{subset.length} tested builds
+          of {new Set(subset.map(b => b.id)).size} included packages</a>. The study includes 1,319 packages.
+        Each check uses the available evidence for that request.
       </p>
-      <h2>Command behaviour</h2>
-      <Plot title="Behaviour" rows={behaviour} tools={subset} />
-      <h2>Help content</h2>
-      <Plot title="Help content" rows={help} tools={subset} points />
-      <h2>Python diagnostics</h2>
-      <Plot title="Python diagnostics" rows={diagnostics} tools={subset} />
-      <CensusTables />
+      <CommandSections py={py}/>
+      <p><a href="#/usability?section=13">Evidence tables and downloads</a></p>
     </article>
   )
 }
@@ -617,8 +509,7 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
         </>
       ) : (
         <p>
-          Outside the December command sample. Command behaviour, Seemann’s recommendations, input
-          robustness and language-specific checks were not assessed.
+          See the build records above for current command coverage.
         </p>
       ),
     ],
@@ -680,15 +571,14 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           </details>
         </>
       ) : (
-        <p>Channel version only. No installed build or dependency assessment.</p>
+        <p>Direct dependency details are unavailable here. See the build records for installation coverage.</p>
       ),
     ],
     [
       'Linting and coding conventions',
       <p>
-        {census.lint.some((r) => r.package === id)
-          ? 'Six Ruff checks cover selected Python source files. The counts and revision appear under Evidence and provenance.'
-          : 'Outside the selected Python source screen. Coding conventions remain unassessed.'}
+        {hasLint(id) ? 'The selected source revision was screened for E501, I001 and F401.' : 'No comparable three-rule screen for this package.'}
+        {' '}<a href="#/usability?section=12">Python coding criteria</a>
       </p>,
     ],
     [
@@ -754,7 +644,7 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           </details>
         )}
         <EvidencePanel id={id} />
-        <a download={`seebot-${id}-2026-12.json`} href={reportURL(id)}>
+        <a download={`seebot-${id}-2026-12.json`} href={downloadURL(id)}>
           Download this report (JSON)
         </a>
       </>,
@@ -785,9 +675,9 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
         <h1>{tool?.name ?? id}</h1>
         <p>{info.description}</p>
         <p>
-          {tool ? (
+          {tool && !buildsFor(id).length ? (
             <>
-              Tested version <strong>{tool.version}</strong> · <code>{tool.command}</code> · Leading
+              Outside the included study. Tested version <strong>{tool.version}</strong> · <code>{tool.command}</code> · Leading
               repository language: {lang}
             </>
           ) : (
@@ -795,7 +685,7 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           )}{' '}
           {repo && <>· <a href={repo}>Project repository</a></>}
         </p>
-        {tool && (
+        {tool && !buildsFor(id).length && (
           <div className="report-checks">
             <QuickChecks tool={tool} />
             <Key />
@@ -808,6 +698,8 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
             </button>
           </div>
         )}
+        <CommandRecord id={id}/>
+        {tool && <p>Supplementary installation details below refer to {tool.version} ({tool.build}) only.</p>}
         <select
           aria-label="Jump to report section"
           value=""
@@ -871,7 +763,8 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
   const { params, change: update } = useParams()
   const change = (values: Record<string, string>, replace = false) =>
     update({ page: '', ...values }, replace)
-  const metric = all.find((m) => m.id === params.get('metric'))
+  const requested = params.get('metric') ?? ''
+  const metric = Object.hasOwn(metrics, requested) ? requested : ''
   const q = params.get('query') ?? ''
   const lang = params.get('language') ?? ''
   const filter = params.get('result') ?? ''
@@ -887,20 +780,26 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
     )
   if (current) return <Report key={id} entry={current} suffix={suffix} />
   const cohort = params.get('cohort') ?? ''
-  const marker = params.get('marker') ?? ''
+  const marker = metric ? '' : params.get('marker') ?? ''
   const band = params.get('band') ?? ''
   const coverage = params.get('coverage') ?? ''
-  const pilot = new Map(directory.map((e) => [e.id, e]))
-  const langOf = (e: (typeof entries)[number]) =>
-    pilot.get(e.id)?.tool?.language ??
-    (e.language === 'C++' ? 'cpp' : e.language.toLowerCase() || 'unknown')
-  const matches = entries.filter((e) => {
-    const p = pilot.get(e.id)
-    const t = p?.tool
+  const reports = new Map(directory.map((e) => [e.id, e]))
+  type Entry = (typeof entries)[number] & {build?: Build; status?: string; slot?: string}
+  const langOf = (e: Entry) => {
+    const language = e.build?.language ?? e.language
+    return language === 'C++' ? 'cpp' : language.toLowerCase() || 'unknown'
+  }
+  const byBuild = !!metric || (cohort === 'command' && !marker)
+  const rows: Entry[] = byBuild ? entries.flatMap(e =>
+    buildsFor(e.id).filter(b => b.installation === 'PROBED').flatMap(build =>
+      metric ? results(build, metric).map(result => ({...e, build, ...result})) : [{...e, build, slot:'', status:''}]
+    )) : entries
+  const matches = rows.filter((e) => {
+    const t = reports.get(e.id)?.tool
     const fixed = ['original', 'additional'].includes(e.cohort)
     if (
       cohort === 'command'
-        ? !t
+        ? !buildsFor(e.id).some(b => b.installation === 'PROBED')
         : cohort === 'study'
           ? !maintenanceRecord(e.id)
           : cohort === 'candidates'
@@ -910,28 +809,22 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
       return false
     if ((lang && langOf(e) !== lang) || (band && (!fixed || e.band !== band))) return false
     if (
-      (coverage === 'matched' && !evidence.matched.includes(e.id)) ||
-      (coverage === 'lint' &&
-        !census.lint.some((x) => x.package === e.id && x.status === 'OBSERVED')) ||
+      (coverage === 'matched' && !(e.build ? assessed(e.build.checks.missing_input) : matchedControls(e.id))) ||
+      (coverage === 'lint' && !hasLint(e.id)) ||
       (coverage === 'mapped' && (!e.mapped || !fixed)) ||
       (coverage === 'unmapped' && e.band !== 'Unmapped') ||
       (coverage === 'readme' && !e.markers) ||
       (coverage === 'partial' && (e.markers || e.cohort === 'pilot'))
     )
       return false
-    if (
-      metric &&
-      (!t ||
-        (diagnostics.includes(metric) && t.language !== 'python') ||
-        (filter && state(metric.measure(t)) !== filter))
-    )
-      return false
+    if (metric && filter && (filter === 'Assessed' ? !assessed(e.status) :
+      filter === 'Unassessed' ? assessed(e.status) : statusText(e.status!) !== filter)) return false
     if (
       marker &&
       (!e.mapped || !fixed || (filter && state(e.markers?.includes(marker) ?? null) !== filter))
     )
       return false
-    return [e.id, e.command, t?.name ?? '', ...extraEntries(e.id)].some((x) =>
+    return [e.id, e.command, e.build?.command ?? '', t?.name ?? '', ...extraEntries(e.id)].some((x) =>
       x.toLowerCase().includes(q.trim().toLowerCase()),
     )
   })
@@ -939,29 +832,27 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
     return Object.hasOwn(evidence.aliases, name) ? evidence.aliases[name] : []
   }
   const count = matches.filter((e) => checkedNames.has(e.id)).length
-  type Entry = (typeof entries)[number]
-  const tool = (e: Entry) => marker ? undefined : pilot.get(e.id)?.tool
   const eligibility = (e: Entry) => e.eligible === 'eligible' ? 'Included'
     : e.eligible === 'unresolved' ? 'Not included'
-    : e.cohort === 'supplement' ? 'Supplementary screen' : 'Pilot only'
-  const checksOnly = !marker && !metric && matches.every(e => tool(e))
+    : e.cohort === 'supplement' ? 'Supplementary screen' : 'Outside candidate screen'
+  const checksOnly = byBuild && !metric && !marker
   const columns: { key: string; label: string; value: (e: Entry) => string | number | null }[] = [
-    { key: 'software', label: 'Software', value: e => tool(e)?.name ?? e.id },
-    { key: 'command', label: 'Command', value: e => (tool(e)?.command ?? e.command) || null },
+    { key: 'software', label: 'Software', value: e => e.id },
+    { key: 'command', label: 'Command', value: e => (e.build?.command ?? e.command) || null },
     { key: 'language', label: 'Language', value: langOf },
     metric || marker
       ? { key: 'result', label: 'Result', value: e => {
-          const result = marker ? e.markers?.includes(marker) : metric?.measure(tool(e)!)
+          const result = marker ? e.markers?.includes(marker) : assessed(e.status) ? e.status === 'YES' : null
           return result == null ? null : Number(result)
         }}
-      : { key: 'version', label: 'Version', value: e => tool(e)?.version ?? e.version },
+      : { key: 'version', label: 'Version', value: e => e.build?.version ?? e.version },
     { key: 'downloads', label: 'Downloads', value: e => evidence.downloads[e.id][0] },
   ]
   if (checksOnly) {
-    for (const check of quickChecks) {
-      columns.push({ key: `check-${check.metric.id}`, label: check.label, value: e => {
-        const result = check.metric.measure(tool(e)!)
-        return result == null ? null : Number(result)
+    for (const [key,label] of Object.entries(buildChecks)) {
+      columns.push({ key: `check-${key}`, label, value: e => {
+        const result = e.build!.checks[key]
+        return assessed(result) ? Number(result === 'YES') : null
       }})
     }
   } else if (!metric) columns.push({key: 'eligibility', label: 'Eligibility', value: eligibility})
@@ -984,7 +875,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
       {label} <span aria-hidden="true">{sort.key === key ? descending ? '↓' : '↑' : '↕'}</span>
     </button>
   )
-  const size = cohort === 'command' ? 70 : 50
+  const size = 50
   const pages = Math.max(1, Math.ceil(matches.length / size))
   const page = Math.min(pages, Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1))
   const visible = matches.slice((page - 1) * size, page * size)
@@ -1033,9 +924,9 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           {census.supplementary > 0 && <option value="supplement">Supplementary screen</option>}
           <option value="eligible">Included</option>
           <option value="unresolved">Not included</option>
-          <option value="command">Command study</option>
+          <option value="command">Tested builds · included packages</option>
           <option value="study">Maintenance records</option>
-          <option value="pilot">Pilot outside screen</option>
+          <option value="pilot">Outside candidate screen</option>
         </select>
         <select
           aria-label="Language"
@@ -1043,13 +934,13 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           onChange={(e) => change({ language: e.target.value })}
         >
           <option value="">All languages</option>
-          {[...new Set(entries.map(langOf))].sort().map((l) => (
+          {[...new Set([...entries.map(langOf), ...rows.map(langOf)])].sort().map((l) => (
             <option key={l}>{l}</option>
           ))}
         </select>
         <select
           aria-label="Observation"
-          value={marker ? 'doc:' + marker : (metric?.id ?? '')}
+          value={marker ? 'doc:' + marker : metric}
           onChange={(e) =>
             change({
               metric: e.target.value.startsWith('doc:') ? '' : e.target.value,
@@ -1064,9 +955,9 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
               README: {v}
             </option>
           ))}
-          {all.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.title}
+          {Object.entries(metrics).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
             </option>
           ))}
         </select>
@@ -1081,7 +972,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           <option value="readme">README assessed across screens</option>
           <option value="partial">Candidate README unassessed</option>
           <option value="matched">Matched input controls</option>
-          <option value="lint">Python source assessed</option>
+          <option value="lint">Python source · three common rules</option>
         </select>
         <select
           aria-label="Commit interval"
@@ -1102,6 +993,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
             onChange={(e) => change({ result: e.target.value })}
           >
             <option value="">All results</option>
+            {metric && <option value="Assessed">Assessed</option>}
             {['Yes', 'No', 'Unassessed'].map((s) => (
               <option key={s}>{s}</option>
             ))}
@@ -1110,9 +1002,12 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
         <a href="#/software">Clear filters</a>
       </div>
       <p>
-        {matches.length.toLocaleString('en-US')} records · {count} with command checks. Language
+        {byBuild ? <>{matches.length.toLocaleString('en-US')} {perCall(metric) ? 'help invocations' : 'builds'} · {new Set(matches.map(e => e.id)).size} packages.
+          {' '}Downloads apply to the package across all builds. </> :
+          <>{matches.length.toLocaleString('en-US')} records · {count} with command checks.
+            {!cohort && !q && !coverage && !lang && !band && !marker && <> Of these, <a href="#/software?cohort=command">666 included packages</a> contributed 675 tested builds.</>} </>}Language
         refers to the leading repository language at collection. Versions below are{' '}
-        {cohort === 'command' ? 'tested builds' : 'labelled by source'}.
+        {byBuild ? 'tested builds' : 'labelled by source'}.
         {' '}Downloads cover November 2025–October 2026. Partial totals show the number of months recorded.
       </p>
       {q.trim() && (
@@ -1121,10 +1016,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           shows the primary or candidate command.
         </p>
       )}
-      {metric && <h2>{metric.title}</h2>}
-      {metric && diagnostics.includes(metric) && (
-        <p>Applies to 21 builds from Python-leading repositories.</p>
-      )}
+      {metric && <h2>{metrics[metric]}</h2>}
       {marker && (
         <>
           <h2>README · {terms[marker]}</h2>
@@ -1138,7 +1030,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
         </>
       )}
       {band && <p>Commit intervals cover the fixed candidate set.</p>}
-      {matches.length > 0 && metric?.id !== 'noargs' && <Key />}
+      {matches.length > 0 && marker && <Key />}
       {paginate}
       {matches.length > 0 && <>
         <div className="directory-sort">
@@ -1157,7 +1049,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
         </div>
       </>}
       {visible.map((e) => {
-        const t = pilot.get(e.id)?.tool
+        const t = e.build
         const href = `#/software/${e.id}${suffix}`
         if (marker || !t)
           return (
@@ -1177,12 +1069,13 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
         return (
           <a
             className={`tool-row${metric ? '' : ' with-checks'}`}
-            key={t.project}
-            href={`#/software/${t.project}${suffix}`}
+            key={`${e.id}-${t.artifact}-${e.slot}`}
+            href={href}
           >
-            <strong>{t.name}</strong>
+            <strong>{e.id}</strong>
             <code>
-              {t.command}
+              {t.command} {switches[e.slot ?? '']}
+              <small><br/>{metric && `${t.version} · `}{t.build}</small>
               {q.trim() &&
                 extraEntries(e.id)
                   .filter(
@@ -1196,13 +1089,15 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
                     </small>
                   ))}
             </code>
-            <span>{t.language}</span>
-            <span>{metric ? <Indicator tool={t} metric={metric} /> : 'Tested ' + t.version}</span>
+            <span>{langOf(e)}</span>
+            <span>{metric ? statusText(e.status!) : t.version}</span>
             <DownloadCount id={e.id} />
-            {!metric && (checksOnly ? <QuickChecks tool={t} /> : <div className="mixed-checks">
-              <span>{eligibility(e)}</span>
-              <QuickChecks tool={t} />
-            </div>)}
+            {!metric && <span className="quick-checks">
+              {Object.entries(buildChecks).map(([key,label]) => <span key={key}>
+                <span className="check-name">{label}</span>
+                <span className={`signal ${t.checks[key] === 'YES' ? 'met' : t.checks[key] === 'NO' ? key === 'invalid' ? 'unmet' : 'review' : 'unknown'}`}>{statusText(t.checks[key])}</span>
+              </span>)}
+            </span>}
           </a>
         )
       })}
@@ -1283,6 +1178,7 @@ export function Methods() {
           claim of exhaustive eligibility or human validation is made.
         </p>
         <CatalogueDownloads />
+        <CensusTables />
         <h3>Independent masked screening</h3>
         <p>
           Two automated reviewers assessed the same 60 names in each stratum, masked to prior
@@ -1342,6 +1238,17 @@ export function Methods() {
       </div>
       <div className="method-section">
         <h2>Command observations</h2>
+        <p>We tested 675 builds of 666 included packages. The other 653 packages have no tested
+          build. Each chart counts interpretable results for its own check. Help exits and streams
+          count individual switch invocations, including five builds with both switches.
+          We screened 558 original help outputs with readable text and a help keyword.
+          Python diagnostics use the original response for each scenario in Python-leading repositories.
+          We searched for DeprecationWarning or PendingDeprecationWarning in help and the Python
+          traceback header in error responses. <a href="./scale/help-markers.csv" download>Help screen results (CSV)</a>.</p>
+        <p>The command JSON lists 1,319 target builds and 15 additional builds. Filter by
+          <code> installation = PROBED</code> for the tested set. Each included package report
+          separates the catalogue snapshot from the study’s build, source and maintenance records.
+          <a href="#/software?cohort=command"> Browse the tested builds</a>.</p>
         <p>
           We ran one primary executable per package in an isolated Linux environment with read-only
           installations, empty standard input and no external network. We allowed 60 seconds for
@@ -1374,7 +1281,7 @@ export function Methods() {
         </p>
         <h2>Interpretation</h2>
         <p>
-          Each fraction counts tools meeting the stated criterion among those assessed. Missing
+          Each fraction counts the stated units among those assessed. Missing
           observations and audit errors cannot count as passes. Text screens detect literal markers
           in both output streams. A version substring cannot prove exact identity. The study
           measured neither scientific accuracy nor user task completion.

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import data from './trends.json'
 import { Table } from './Study'
+import { maintenanceRecord } from './maintenanceRecords'
 import './trends.css'
 
 type Values = (number | null)[]
@@ -30,6 +31,7 @@ export function trendEvidence(id: string) {
   return {
     months: data.months,
     ...projects[id],
+    issues: maintenanceRecord(id)?.followUp ?? null,
     issueFollowUpDays: data.days,
     issueOutcomeOrder: ['neither', 'replyOnly', 'both', 'closureOnly'],
   }
@@ -150,7 +152,7 @@ export function Trends({
   years?: Years | null
   publication?: string
 }) {
-  const t = projects[id]
+  const t = trendEvidence(id)
   const [annual, setAnnual] = useState(false)
   const historical = annual && years
   const series: Series[] = [

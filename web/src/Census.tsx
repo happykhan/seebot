@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react'
 import summary from './censusSummary.json'
 import { Table } from './Study'
 import { maintenanceRecord } from './maintenanceRecords'
+import { CommandRecord, buildsFor } from './Commands'
 import { Copy } from './common'
 
 export const reportURL = (name: string) =>
   `${import.meta.env.BASE_URL}releases/${summary.release}/${encodeURIComponent(name)}.json`
+export const downloadURL = (name: string) => buildsFor(name).length
+  ? `${import.meta.env.BASE_URL}scale/reports/${encodeURIComponent(name)}.json` : reportURL(name)
 export const terms: Record<string, string> = {
   installation: 'Installation',
   usage: 'Usage, example or shell block',
@@ -151,7 +154,7 @@ export function CatalogueDownloads() {
         Across all {fmt(summary.packages)} candidates, Bioconda recorded {fmt(all.recorded)} downloads
         from November 2025 to October 2026. We had all twelve months of data for {fmt(all.complete)} packages.
         Totals exclude missing months and include automated installations.{' '}
-        <a href="#/explore">Explore activity and documentation</a>
+        <a href="#/software?cohort=candidates">Explore all candidates</a>
       </p>
     </>
   )
@@ -161,7 +164,7 @@ export function CensusTables() {
   const groups = summary.activity.filter((x) => x.cohort === 'expanded' && x.band !== 'All')
   return (
     <div className="census-details">
-      <h2>Recorded downloads by last observed commit</h2>
+      <h3>Recorded downloads by last observed commit</h3>
       <p>
         Expanded candidates · November 2025 to October 2026. Commit intervals end on 22 December
         2026. The median excludes packages without recorded months. A long interval cannot establish
@@ -179,7 +182,7 @@ export function CensusTables() {
           fmt(x.complete),
         ])}
       />
-      <h2>Text markers in repository documentation</h2>
+      <h3>Text markers in repository documentation</h3>
       <p>
         Each repository counts once. Select a count to see linked packages, including names that
         share a repository. A missing phrase can reflect different wording. A match alone cannot
@@ -200,7 +203,7 @@ export function CensusTables() {
             fmt(x.assessed),
           ])}
       />
-      <h2>File names at the repository root</h2>
+      <h3>File names at the repository root</h3>
       <Table
         label="Root inventory"
         columns={['File or directory', 'Match', 'Assessed', 'Unassessed']}
@@ -212,47 +215,6 @@ export function CensusTables() {
   )
 }
 
-export function ExtraChecks() {
-  return (
-    <div className="census-details">
-      <h2>Exit status varied with the input supplied</h2>
-      <a href="#/software?coverage=matched">Inspect the matched commands</a>
-      <p>
-        We supplied four inert inputs to the same commands with a single file argument. Each row
-        counts commands with interpretable results in all four scenarios. A nonzero exit alone does
-        not show why the command stopped.
-      </p>
-      <Table
-        label="Matched negative controls"
-        columns={['Input', 'Commands', 'Nonzero exit', 'Standard error text', 'Traceback']}
-        rows={summary.controls
-          .filter((x) => x.subset === 'matched')
-          .map((x) => [scenarios[x.case], x.assessed, x.nonzero, x.stderrText, x.traceback])}
-      />
-      <h2>Python source findings under common settings</h2>
-      <a href="#/software?coverage=lint">Inspect the source assessments</a>
-      <p>
-        Ruff 0.15.21 screened {summary.lint.reduce((n, x) => n + x.files, 0)} selected files. Counts
-        depend on source scope and configuration. Each row covers one rule. We excluded tests,
-        templates and known third-party code.
-      </p>
-      <Table
-        label="Python lint"
-        columns={['Rule', 'No findings', 'Assessed', 'Total findings']}
-        rows={Object.entries(rules).map(([k, title]) => {
-          const completed = summary.lint.filter((x) => x.status === 'OBSERVED' && x.files > 0)
-          const counts = completed.map((x) => x.counts[k as keyof typeof x.counts])
-          return [
-            `${k} · ${title}`,
-            counts.filter((n) => n === 0).length,
-            counts.length,
-            fmt(counts.reduce((a, b) => a + b, 0)),
-          ]
-        })}
-      />
-    </div>
-  )
-}
 
 function Downloads({ r }: { r: Evidence }) {
   const [month, set] = useState(0)
@@ -345,12 +307,13 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
           )}
         </p>
       ) : (
-        <p>This pilot record is outside the expanded candidate screen.</p>
+        <p>This historical record is outside the expanded candidate screen.</p>
       )}
       {s && !repo && (
         <p>Repository unassessed: {s.mapping}. No repository observations were transferred.</p>
       )}
-      <SoftwareChecks data={(r as Evidence & {checksByPackage?: Observation}).checksByPackage} />
+      {full && <CommandRecord id={r.package}/>}
+      <SoftwareChecks data={(r as Evidence & {checksByPackage?: Observation}).checksByPackage} showCommand={!buildsFor(r.package).length} />
       {full && <Downloads r={r} />}
       {repo && (
         <>
@@ -545,7 +508,7 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
           {maintenanceRecord(r.package) ? (
             <p><a href={`#/study?tool=${encodeURIComponent(r.package)}`}>Stewardship record</a> · Activity, issues and handover evidence</p>
           ) : <p>No repository linked to this package in the maintenance analysis.</p>}
-          <a download href={reportURL(r.package)}>
+          <a download href={downloadURL(r.package)}>
             Download this report (JSON)
           </a>
         </>

@@ -14,7 +14,9 @@ export function StudyFigures({children}:{children:React.ReactNode}) {
     <nav aria-label="Usability contents">
       {panels.map(p=><a key={p.id} href={`#/usability?section=${p.id}`}>{p.short}</a>)}
       <a href="#/usability?section=13">Evidence tables</a>
-      <a href="#/usability?section=1">Pilot records</a>
+      <a href="#/usability?section=2">Command behaviour</a>
+      <a href="#/usability?section=1">Help text</a>
+      <a href="#/usability?section=3">Python diagnostics</a>
       <a href="#/software">Tool records</a>
       <a href="#/methods">Methods and coverage</a>
     </nav>
@@ -43,6 +45,10 @@ export function StudyFigures({children}:{children:React.ReactNode}) {
         <h2 id="panel-13" tabIndex={-1}>Evidence tables</h2>
         <p>Of 1,319 included packages, 1,316 had linked READMEs. We found 1,044 possible command examples. For 216 of these, input and output terms appeared within eight lines. <a href="./review/first-read.csv" download>Review all 1,316 records (CSV)</a>.</p>
         <p><a href="./scale/pairs.csv" download>Command responses for all 675 tested builds (CSV)</a><br/>
+          <a href="./scale/help-markers.csv" download>Original help screens and exclusion states (CSV)</a><br/>
+          <a href="#/software?cohort=command">Browse all 675 tested builds</a><br/>
+          <a href="#/software?coverage=matched">17 commands with matched file controls</a><br/>
+          <a href="#/software?coverage=lint">88 comparable Python source assessments</a><br/>
           <a href="./scale/language.csv" download>Paired responses by repository language (CSV)</a><br/>
           <a href="./scale/figure9.csv" download>Matched file controls (CSV)</a></p>
         <p>Repository screens count each linked repository once. Command checks count installations. Shared package names can refer to different builds.</p>

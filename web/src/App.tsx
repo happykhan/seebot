@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom'
 import { SeebotIcon } from './ui'
 import { Guidance } from './Reference'
 import { Overview, Explore, Software, Methods, Usability } from './Current'
-import download from './verifiedCommands.json?url'
 import { Study } from './Study'
 
 const routes = [
@@ -129,7 +128,7 @@ export default function App() {
       </main>
       <footer>
         {page !== 'overview' && <a href="#/methods">Methods and coverage</a>}
-        <a href={download} download="seebot-december-2026.json">
+        <a href="./scale/commands.json" download="seebot-december-2026.json">
           Download command checks (JSON)
         </a>
         <a href="https://github.com/happykhan/seebot">Source code</a>

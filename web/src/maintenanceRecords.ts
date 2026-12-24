@@ -8,6 +8,7 @@ export type MaintenanceRecord = {
   source: string
   statement: string
   issues: number[] | null
+  followUp: number[][] | null
   status: string
   handover: Record<string, string>
   publication: string

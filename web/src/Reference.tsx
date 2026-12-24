@@ -268,7 +268,7 @@ const guidanceSections = [
   {
     area: 'usage',
     title: 'Command-line behaviour',
-    evidence: 'Six of 68 help outputs contained an example heading.',
+    evidence: '52 of 558 screened help outputs contained an example heading.',
     href: '#/usability?section=1',
     introduction:
       'Make normal operation predictable and errors useful to people and automated workflows.',
@@ -293,7 +293,7 @@ const guidanceSections = [
     area: 'dependencies',
     title: 'Installation and dependencies',
     evidence: 'Read how the command environments were isolated.',
-    href: '#/methods?section=2',
+    href: '#/methods?section=4',
     introduction:
       'Make runtime requirements visible and keep known vulnerable versions out of releases.',
     items: [
@@ -313,7 +313,7 @@ const guidanceSections = [
     title: 'Python packaging and diagnostics',
     introduction:
       'For Python projects, compare the installed command with the package declarations and the versions tested in CI.',
-    evidence: 'Two commands printed a Python traceback when run without arguments.',
+    evidence: 'Two of 295 interpretable unknown-option responses contained a Python traceback.',
     href: '#/usability?section=3',
     items: [
       'Declare the package version, build backend, supported Python versions and runtime dependencies.',

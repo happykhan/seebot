@@ -43,21 +43,22 @@ test('Directory sorts recorded downloads across pages and preserves filters', as
 test('Diagnostic selectors exclude inapplicable builds even after navigation', async ({ page }) => {
   const rows = page.locator('.tool-row')
   await page.goto('./#/software?metric=warning&result=Unassessed')
-  await expect(page.locator('.current-directory')).toContainText('0 records')
+  await expect(page.locator('.current-directory')).toContainText('64 builds')
   for (const [key, n] of [
-    ['warning', 0],
-    ['exception', 2],
-    ['bare', 1],
+    ['warning', 64],
+    ['exception', 67],
+    ['bare', 350],
   ] as const) {
     await page.getByLabel('Observation', { exact: true }).selectOption(key)
     await page.getByLabel('Result', { exact: true }).selectOption('')
-    await expect(rows).toHaveCount(21)
+    await expect(rows).toHaveCount(50)
+    await expect(page.locator('.current-directory')).toContainText('362 builds')
     await page.getByLabel('Language', { exact: true }).selectOption('python')
     await page.getByLabel('Result', { exact: true }).selectOption('Unassessed')
     await page.getByLabel('Language', { exact: true }).selectOption('')
-    await expect(rows).toHaveCount(n)
+    await expect(page.locator('.current-directory')).toContainText(`${n} builds`)
     await page.goBack()
-    await expect(rows).toHaveCount(n)
+    await expect(page.locator('.current-directory')).toContainText(`${n} builds`)
   }
 })
 
@@ -76,9 +77,9 @@ test('Executable aliases and measured subsets lead to the right reports', async 
     )
   }
   await page.goto('./#/software?coverage=matched')
-  await expect(page.locator('.tool-row')).toHaveCount(31)
+  await expect(page.locator('.tool-row')).toHaveCount(17)
   await page.goto('./#/software?coverage=lint')
-  await expect(page.locator('.tool-row')).toHaveCount(21)
+  await expect(page.locator('.current-directory')).toContainText('88 records')
   await page.goto('./#/software?marker=installation&result=Yes')
   await expect(page.locator('.current-directory')).toContainText('1,847 distinct repositories')
   for (const name of ['bactopia', 'tabix']) {
