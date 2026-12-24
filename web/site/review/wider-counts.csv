@@ -1,0 +1,10 @@
+figure,criterion,label,numerator,assessed,scope,unassessed
+10S,command,Selected command in project.scripts,210,283,283,0
+10S,constraint,Python version constraint,209,283,283,0
+10S,direct,Nonempty direct dependency list,184,283,283,0
+10S,optional,Nonempty optional dependency table,99,283,283,0
+10S,groups,Nonempty dependency groups table,13,283,283,0
+10S,withinRange,Locked interpreter satisfies the declared range,92,92,283,191
+10S,E501,No line-length findings at 100 characters,5,74,78,4
+10S,I001,No import ordering or formatting findings,6,74,78,4
+10S,F401,No unused import findings,27,74,78,4

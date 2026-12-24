@@ -1,0 +1,18 @@
+.study-figures img {
+  width:100%;
+  height:auto;
+  display:block;
+  background:white;
+  margin:1.25rem 0;
+}
+.study-figures h2 {scroll-margin-top: 5rem}
+.study-figures h2:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.study-figures table {font-variant-numeric:tabular-nums;width:100%}
+.study-figures th:first-child {white-space:normal;overflow-wrap:anywhere}
+.study-figures summary {padding:.65rem 0;cursor:pointer}
+.study-figures p {max-width:70ch}
+@media(max-width:600px) {
+  .study-figures section {margin-top:1.5rem;padding-top:1.5rem}
+  .study-figures table {font-size:.875rem}
+  .study-figures th,.study-figures td {padding:8px 5px}
+}

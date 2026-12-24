@@ -1,0 +1,724 @@
+[
+ {
+  "id": 6,
+  "short": "Documentation",
+  "title": "Documentation and releases",
+  "caption": "Of 70 pilot repositories, 61 mentioned installation and 54 included usage or example markers. These searches cover root documents only.",
+  "head": [
+   "Indicator",
+   "Yes",
+   "Assessed"
+  ],
+  "rows": [
+   [
+    "README retrieved",
+    "70",
+    "70"
+   ],
+   [
+    "Root licence file",
+    "65",
+    "70"
+   ],
+   [
+    "Installation terms",
+    "61",
+    "70"
+   ],
+   [
+    "Published release tag in snapshot",
+    "59",
+    "69"
+   ],
+   [
+    "Usage or example markers",
+    "54",
+    "70"
+   ],
+   [
+    "Citation or DOI markers",
+    "42",
+    "70"
+   ],
+   [
+    "Documentation URL pattern",
+    "29",
+    "70"
+   ],
+   [
+    "Root changelog or history file",
+    "33",
+    "70"
+   ]
+  ],
+  "width": 1980,
+  "height": 1116
+ },
+ {
+  "id": 7,
+  "short": "Standard checks",
+  "title": "Standard switches and diagnostics",
+  "caption": "Five installations received both help switches. The 67 responses represent 62 installations. Numeric and unwritable-output checks remain unassessed.",
+  "head": [
+   "Indicator",
+   "Yes",
+   "Assessed"
+  ],
+  "rows": [
+   [
+    "--help returned help text",
+    "56",
+    "56"
+   ],
+   [
+    "-h returned help text",
+    "11",
+    "11"
+   ],
+   [
+    "--version printed the package version",
+    "45",
+    "47"
+   ],
+   [
+    "No arguments: printed a response",
+    "65",
+    "65"
+   ],
+   [
+    "Unknown option: nonzero exit",
+    "61",
+    "66"
+   ],
+   [
+    "Help switch: exit code 0",
+    "61",
+    "67"
+   ],
+   [
+    "Help switch: output on stdout only",
+    "49",
+    "67"
+   ],
+   [
+    "Unknown option: output on stderr only",
+    "53",
+    "66"
+   ],
+   [
+    "Unknown option: explicit help direction",
+    "30",
+    "66"
+   ],
+   [
+    "Installation terms",
+    "61",
+    "70"
+   ],
+   [
+    "Usage or example markers",
+    "54",
+    "70"
+   ],
+   [
+    "Both installation and usage markers",
+    "52",
+    "70"
+   ],
+   [
+    "Documentation URL pattern",
+    "29",
+    "70"
+   ],
+   [
+    "Citation or DOI markers",
+    "42",
+    "70"
+   ],
+   [
+    "Invalid numeric value: nonzero exit",
+    "—",
+    "0"
+   ],
+   [
+    "Missing file: nonzero exit",
+    "33",
+    "33"
+   ],
+   [
+    "Empty file: nonzero exit",
+    "24",
+    "32"
+   ],
+   [
+    "Unwritable output: nonzero exit",
+    "—",
+    "0"
+   ]
+  ],
+  "width": 1980,
+  "height": 1980
+ },
+ {
+  "id": 8,
+  "short": "Seemann",
+  "title": "Ten recommendations for command-line tools",
+  "caption": "All 65 interpretable bare invocations produced output. Rows 6–9 describe wording a reader could find. Implementation remains uncertain.",
+  "head": [
+   "Indicator",
+   "Yes",
+   "Assessed"
+  ],
+  "rows": [
+   [
+    "Any output on either stream",
+    "65",
+    "65"
+   ],
+   [
+    "Help keyword with either tested switch",
+    "62",
+    "62"
+   ],
+   [
+    "Package version string with either switch",
+    "47",
+    "50"
+   ],
+   [
+    "Unknown option: stderr only",
+    "53",
+    "66"
+   ],
+   [
+    "Unknown option: nonzero exit",
+    "61",
+    "66"
+   ],
+   [
+    "Help states a value constraint",
+    "4",
+    "68"
+   ],
+   [
+    "Resource directory override mentioned",
+    "3",
+    "68"
+   ],
+   [
+    "Help presents a subcommand interface",
+    "17",
+    "68"
+   ],
+   [
+    "Help describes a dependency check",
+    "1",
+    "68"
+   ],
+   [
+    "Named help command without java -jar",
+    "3",
+    "3"
+   ]
+  ],
+  "width": 1980,
+  "height": 1452
+ },
+ {
+  "id": 9,
+  "short": "File controls",
+  "title": "Responses to four file conditions",
+  "caption": "All 31 commands returned a nonzero exit for a missing file. For an empty file, 23 did so. An exit code alone cannot identify the cause.",
+  "head": [
+   "Package",
+   "Missing",
+   "Empty",
+   "Punctuation",
+   "JSON"
+  ],
+  "rows": [
+   [
+    "any2fasta",
+    "255",
+    "255",
+    "255",
+    "255"
+   ],
+   [
+    "augustus",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   [
+    "bcftools",
+    "255",
+    "255",
+    "255",
+    "255"
+   ],
+   [
+    "cutadapt",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   [
+    "cyvcf2",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "deeptools",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "dendropy",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "diamond",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "famsa",
+    "255",
+    "255",
+    "255",
+    "255"
+   ],
+   [
+    "fastp",
+    "255",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "fasttree",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "foldseek",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "genometools-genometools",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "igv-reports",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "itsxpress",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "minced",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "mlst",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "muscle",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "pasta",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "primer3",
+    "255",
+    "253",
+    "252",
+    "252"
+   ],
+   [
+    "prodigal",
+    "5",
+    "9",
+    "9",
+    "9"
+   ],
+   [
+    "pyfaidx",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "pyrodigal",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   [
+    "samsift",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "samtools",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "seqtk",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "star",
+    "104",
+    "104",
+    "104",
+    "104"
+   ],
+   [
+    "stringtie",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "trnascan-se",
+    "2",
+    "25",
+    "255",
+    "255"
+   ],
+   [
+    "vcftools",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "yacrd",
+    "1",
+    "1",
+    "1",
+    "1"
+   ]
+  ],
+  "width": 1980,
+  "height": 1022
+ },
+ {
+  "id": 10,
+  "short": "Packaging",
+  "title": "Python packaging and versions",
+  "caption": "Among 21 projects, 18 declared dependencies. The installed interpreter and the repository declaration come from different records.",
+  "head": [
+   "Indicator",
+   "Yes",
+   "Assessed"
+  ],
+  "rows": [
+   [
+    "Literal project version",
+    "11",
+    "21"
+   ],
+   [
+    "Console script declaration",
+    "16",
+    "21"
+   ],
+   [
+    "Python version constraint",
+    "14",
+    "21"
+   ],
+   [
+    "Root pyproject.toml",
+    "11",
+    "21"
+   ],
+   [
+    "Explicit build backend",
+    "11",
+    "21"
+   ],
+   [
+    "Root requirements.txt",
+    "6",
+    "21"
+   ],
+   [
+    "Dependency declaration",
+    "18",
+    "21"
+   ],
+   [
+    "Optional dependency groups",
+    "7",
+    "21"
+   ],
+   [
+    "Dependency groups table",
+    "1",
+    "21"
+   ],
+   [
+    "Installed Python 3.8",
+    "1",
+    "21"
+   ],
+   [
+    "Installed Python 3.9",
+    "2",
+    "21"
+   ],
+   [
+    "Installed Python 3.12",
+    "5",
+    "21"
+   ],
+   [
+    "Installed Python 3.13",
+    "4",
+    "21"
+   ],
+   [
+    "Installed Python 3.14",
+    "9",
+    "21"
+   ],
+   [
+    "Help",
+    "21",
+    "21"
+   ],
+   [
+    "Unknown option",
+    "19",
+    "21"
+   ],
+   [
+    "No arguments",
+    "20",
+    "21"
+   ],
+   [
+    "Version",
+    "15",
+    "21"
+   ]
+  ],
+  "width": 1980,
+  "height": 1411
+ },
+ {
+  "id": 11,
+  "short": "Python practices",
+  "title": "Python tests and entry scripts",
+  "caption": "Fifteen projects defined test functions in the paths examined. We found 20 primary scripts or modules and left one unresolved.",
+  "head": [
+   "Indicator",
+   "Yes",
+   "Assessed",
+   "No",
+   "Unknown"
+  ],
+  "rows": [
+   [
+    "Constraint admits a Python 3.10–3.15 initial release",
+    "14",
+    "14",
+    "0",
+    "7"
+   ],
+   [
+    "Test function in a selected test path",
+    "15",
+    "21",
+    "6",
+    "0"
+   ],
+   [
+    "Actions matrix with multiple Python versions and pytest",
+    "5",
+    "21",
+    "16",
+    "0"
+   ],
+   [
+    "Import of logging in selected Python files",
+    "11",
+    "21",
+    "10",
+    "0"
+   ],
+   [
+    "Package __main__.py in selected source",
+    "5",
+    "21",
+    "16",
+    "0"
+   ],
+   [
+    "Absolute Python path in a shebang",
+    "0",
+    "21",
+    "21",
+    "0"
+   ],
+   [
+    "Direct CLI call at module level in the primary script",
+    "0",
+    "20",
+    "20",
+    "1"
+   ],
+   [
+    "Code invoking a package installer",
+    "2",
+    "21",
+    "19",
+    "0"
+   ]
+  ],
+  "width": 1980,
+  "height": 1377
+ },
+ {
+  "id": 12,
+  "short": "Coding criteria",
+  "title": "Python coding criteria",
+  "caption": "The checks cover 817 selected files across 21 projects. Each rule contributes its own result. Configuration alone cannot show whether a check ran.",
+  "head": [
+   "Indicator",
+   "Yes",
+   "Assessed"
+  ],
+  "rows": [
+   [
+    "No line-length findings at 100 characters",
+    "2",
+    "21"
+   ],
+   [
+    "No local variable naming violations flagged",
+    "3",
+    "21"
+   ],
+   [
+    "No import ordering or formatting issues flagged",
+    "2",
+    "21"
+   ],
+   [
+    "No multiple imports on one line flagged",
+    "15",
+    "21"
+   ],
+   [
+    "No missing module docstrings flagged",
+    "1",
+    "21"
+   ],
+   [
+    "No missing function docstrings flagged",
+    "2",
+    "21"
+   ],
+   [
+    "No missing class docstrings flagged",
+    "3",
+    "21"
+   ],
+   [
+    "No unused imports flagged",
+    "5",
+    "21"
+   ],
+   [
+    "No unused local variables flagged",
+    "8",
+    "21"
+   ],
+   [
+    "No bare except clauses flagged",
+    "10",
+    "21"
+   ],
+   [
+    "No mutable default arguments flagged",
+    "12",
+    "21"
+   ],
+   [
+    "Root linter file or pyproject tool table",
+    "4",
+    "21"
+   ],
+   [
+    "Pre-commit configuration file",
+    "3",
+    "21"
+   ],
+   [
+    "Named lint or format command in Actions",
+    "4",
+    "21"
+   ]
+  ],
+  "width": 1980,
+  "height": 1760
+ }
+]

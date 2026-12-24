@@ -149,8 +149,8 @@ export function CensusIntro() {
       <p>
         We screened 13,184 package names for a genomic purpose and a command-line interface. Of{' '}
         <a href="#/software?cohort=candidates">{fmt(summary.packages)} candidates</a>,{' '}
-        {fmt(summary.eligibility.eligible)} met the provisional evidence rules.{' '}
-        <a href="#/software?cohort=unresolved">{fmt(summary.eligibility.unresolved)} need review</a>
+        {fmt(summary.eligibility.eligible)} were included in the genomic command-line set.{' '}
+        <a href="#/software?cohort=unresolved">{fmt(summary.eligibility.unresolved)} were not included</a>
         .
       </p>
       <p>
@@ -326,10 +326,10 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
         <p>
           <strong>
             {s.eligibility === 'eligible'
-              ? 'Provisionally eligible'
+              ? 'Included'
               : s.eligibility === 'supplement'
                 ? 'Supplementary match'
-                : 'Eligibility unresolved'}
+                : 'Not included'}
             .
           </strong>{' '}
           {s.reason}.
@@ -358,6 +358,7 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
       {s && !repo && (
         <p>Repository unassessed: {s.mapping}. No repository observations were transferred.</p>
       )}
+      <SoftwareChecks data={(r as Evidence & {checksByPackage?: Observation}).checksByPackage} />
       {full && <Downloads r={r} />}
       {repo && (
         <>
@@ -604,3 +605,4 @@ export function EvidencePanel({
     body
   )
 }
+import { SoftwareChecks, type Observation } from './SoftwareChecks'

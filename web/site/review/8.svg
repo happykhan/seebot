@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="581.04pt" viewBox="0 0 792 581.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 581.04 
+L 792 581.04 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 33.12 141.12 
+L 758.88 141.12 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #17354a; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 33.12 173.52 
+L 758.88 173.52 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 33.12 205.92 
+L 758.88 205.92 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 33.12 238.32 
+L 758.88 238.32 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 33.12 270.72 
+L 758.88 270.72 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 33.12 303.12 
+L 758.88 303.12 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 33.12 335.52 
+L 758.88 335.52 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 33.12 367.92 
+L 758.88 367.92 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 33.12 400.32 
+L 758.88 400.32 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 33.12 432.72 
+L 758.88 432.72 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 33.12 465.12 
+L 758.88 465.12 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 33.12 493.2 
+L 758.88 493.2 
+" clip-path="url(#pea2b972fda)" style="fill: none; stroke: #dde6e9; stroke-width: 0.7"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796c" x="33.12" y="25.523438" transform="rotate(-0 33.12 25.523438)">FIGURE 8    /    SEEBOT</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4d6575" x="758.88" y="25.523438" transform="rotate(-0 758.88 25.523438)">23–24 DECEMBER 2026     ·     PRIVATE DRAFT</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="63.11875" transform="rotate(-0 33.12 63.11875)">A reader’s view of Seemann’s ten recommendations</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="33.12" y="89.98975" transform="rotate(-0 33.12 89.98975)">70 pilot installations   ·   One observation per tool and indicator, using documentation and basic command output.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="33.12" y="130.199375" transform="rotate(-0 33.12 130.199375)">No.</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="75.6" y="130.199375" transform="rotate(-0 75.6 130.199375)">Recommendation</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="316.08" y="130.199375" transform="rotate(-0 316.08 130.199375)">What a reader could observe</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4d6575" x="757.44" y="130.199375" transform="rotate(-0 757.44 130.199375)">Observed</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="160.54975" transform="rotate(-0 33.12 160.54975)">1</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="160.481922" transform="rotate(-0 75.6 160.481922)">Print something with no arguments</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="160.494563" transform="rotate(-0 316.08 160.494563)">Any output on either stream</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796c" x="757.44" y="160.577344" transform="rotate(-0 757.44 160.577344)">65 / 65</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="192.94975" transform="rotate(-0 33.12 192.94975)">2</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="192.922156" transform="rotate(-0 75.6 192.922156)">Provide -h or --help</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="192.894563" transform="rotate(-0 316.08 192.894563)">Help keyword with either tested switch</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796c" x="757.44" y="192.977344" transform="rotate(-0 757.44 192.977344)">62 / 62</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="225.34975" transform="rotate(-0 33.12 225.34975)">3</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="225.322156" transform="rotate(-0 75.6 225.322156)">Provide -v or --version</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="225.294563" transform="rotate(-0 316.08 225.294563)">Package version string with either switch</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796c" x="757.44" y="225.377344" transform="rotate(-0 757.44 225.377344)">47 / 50</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="257.74975" transform="rotate(-0 33.12 257.74975)">4</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="257.722156" transform="rotate(-0 75.6 257.722156)">Keep errors off stdout</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="257.694563" transform="rotate(-0 316.08 257.694563)">Unknown option: stderr only</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796c" x="757.44" y="257.777344" transform="rotate(-0 757.44 257.777344)">53 / 66</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="290.14975" transform="rotate(-0 33.12 290.14975)">5</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="290.081922" transform="rotate(-0 75.6 290.081922)">Signal failure</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="290.094562" transform="rotate(-0 316.08 290.094562)">Unknown option: nonzero exit</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796c" x="757.44" y="290.177344" transform="rotate(-0 757.44 290.177344)">61 / 66</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="322.54975" transform="rotate(-0 33.12 322.54975)">6</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="322.522156" transform="rotate(-0 75.6 322.522156)">Validate parameters</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="322.494563" transform="rotate(-0 316.08 322.494563)">Help states a value constraint</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #365f99" x="757.44" y="322.577344" transform="rotate(-0 757.44 322.577344)">4 / 68</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="354.94975" transform="rotate(-0 33.12 354.94975)">7</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="354.922156" transform="rotate(-0 75.6 354.922156)">Avoid hard-coded paths</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="354.894563" transform="rotate(-0 316.08 354.894563)">Resource directory override mentioned</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #365f99" x="757.44" y="354.977344" transform="rotate(-0 757.44 354.977344)">3 / 68</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="387.34975" transform="rotate(-0 33.12 387.34975)">8</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="387.322156" transform="rotate(-0 75.6 387.322156)">Keep PATH uncluttered</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="387.294562" transform="rotate(-0 316.08 387.294562)">Help presents a subcommand interface</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #365f99" x="757.44" y="387.377344" transform="rotate(-0 757.44 387.377344)">17 / 68</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="419.74975" transform="rotate(-0 33.12 419.74975)">9</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="419.722156" transform="rotate(-0 75.6 419.722156)">Check dependencies</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="419.694562" transform="rotate(-0 316.08 419.694562)">Help describes a dependency check</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #365f99" x="757.44" y="419.777344" transform="rotate(-0 757.44 419.777344)">1 / 68</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="33.12" y="452.14975" transform="rotate(-0 33.12 452.14975)">10</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="75.6" y="452.122156" transform="rotate(-0 75.6 452.122156)">Provide a Java launcher</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="316.08" y="452.094562" transform="rotate(-0 316.08 452.094562)">Named help command without java -jar</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796c" x="757.44" y="452.177344" transform="rotate(-0 757.44 452.177344)">3 / 3</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="33.12" y="513.018625" transform="rotate(-0 33.12 513.018625)">Rows 6–9 (blue) count wording in the original help responses. Row 7 also checks the corresponding READMEs.</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="33.12" y="528.138625" transform="rotate(-0 33.12 528.138625)">These clues do not verify enforcement, relocation, PATH contents or startup behaviour. Other wording may be missed.</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="33.12" y="543.258625" transform="rotate(-0 33.12 543.258625)">Three of five Java tools gave interpretable help. Rows 2–3 count each tool once for the standard switches actually tried.</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="33.12" y="558.378625" transform="rotate(-0 33.12 558.378625)">Source: Seemann T. GigaScience (2013), 2:15. doi:10.1186/2047-217X-2-15</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pea2b972fda">
+   <rect x="0" y="0" width="792" height="581.04"/>
+  </clipPath>
+ </defs>
+</svg>

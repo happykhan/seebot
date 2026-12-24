@@ -352,6 +352,7 @@ function Handover() {
         <strong>six also documented a test command</strong>. The search found no match in 26,
         unclear evidence in six and unavailable evidence in two.
       </p>
+      <p>Among 60 selected projects, 33 documented where to ask for help, give feedback or report a bug. The evidence was inconclusive for 24 projects. The other three archives exceeded the size limit. These directions do not establish whether users received a reply.</p>
       <Stacks />
       <p>
         Among the 27 projects with a gap of at least two years, 21 had source setup guidance. Four
@@ -515,6 +516,11 @@ function RecordView({ p }: { p: Project }) {
         <p>No eligible issues in the sampling window. Reply frequency is unknown.</p>
       )}
       <h2>Handover and support</h2>
+      {p.supportEvidence ? (
+        <p><a href={p.supportEvidence}>Published help or feedback instructions</a>. Response times were assessed separately.</p>
+      ) : (
+        <p>{p.handover.support === 3 ? 'Archive unavailable within the size limit.' : 'We could not verify a support route.'}</p>
+      )}
       <p>
         <a href={p.readme}>Pinned root README</a>: {p.statement}. Statements may be undated. Other
         channels were outside this screen.

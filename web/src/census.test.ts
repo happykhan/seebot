@@ -16,7 +16,17 @@ test('Released pointers and the two cohort identities reconcile', () => {
     expect(createHash('sha256').update(zip).digest('hex')).toBe(pointer.sha256)
     if (name === 'latest') expect(pointer.release).toBe(summary.release)
   }
-  expect(directory.filter((x) => x.eligible === 'eligible')).toHaveLength(1074)
+  expect(directory.filter((x) => x.eligible === 'eligible')).toHaveLength(1319)
+  expect(directory.filter((x) => x.eligible === 'unresolved')).toHaveLength(979)
+  const table = readFileSync('site/Seebot-Table-S1.csv', 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/)
+  expect(table).toHaveLength(2299)
+  const decisions = new Map(table.slice(1).map(row => {
+    const [name, included] = row.split(',')
+    return [name, included] as const
+  }))
+  for (const x of directory.filter(x => ['original','additional'].includes(x.cohort))) {
+    expect(decisions.get(x.id)).toBe(x.eligible === 'eligible' ? 'Yes' : 'No')
+  }
   expect(directory.filter((x) => x.cohort === 'supplement')).toHaveLength(282)
   expect(directory.filter((x) => x.cohort === 'pilot')).toHaveLength(28)
   expect(directory.filter((x) => files[x.id].separateRepository).map((x) => x.id)).toEqual([

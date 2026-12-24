@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { InclusionTable } from './InclusionTable'
+import { StudyFigures } from './StudyFigures'
 import records from './verifiedCommands.json'
 import launchers from './launchers.json'
 import census from './censusSummary.json'
@@ -225,26 +227,15 @@ export function Overview() {
 export function Usability() {
   const { params } = useParams()
   const requested = Number(params.get('section'))
-  const section = requested === 12 ? 2 : requested
+  const section = requested
   const id = params.get('tool')
   useEffect(() => {
     if (!id) document.getElementById(`commands-${section}`)?.focus()
   }, [section, id])
   if (id) return <Software id={id} />
-  const titles = ['Terminal help', 'Command behaviour', 'Python diagnostics']
   return (
-    <div className="reading study-layout">
-      <nav aria-label="Usability contents">
-        {titles.map((s, i) => (
-          <a key={s} href={`#/usability?section=${i + 1}`}>
-            {s}
-          </a>
-        ))}
-        <a href="#/software">Tool records</a>
-        <a href="#/methods">Methods and coverage</a>
-      </nav>
-      <article className="panel study">
-        <h1>Command-line usability in 70 genomic tools</h1>
+    <StudyFigures>
+        <h2>Explore the 70 pilot installations</h2>
         <p>23 December 2026 · 255 interpretable observations from 264 checks</p>
         <p>
           We examined the primary command of each tool. Select a row to see the underlying records.
@@ -253,7 +244,7 @@ export function Usability() {
         </p>
         <section>
           <h2 id="commands-1" tabIndex={-1}>
-            <span>Figure 6. </span>Information in terminal help
+            Information in terminal help
           </h2>
           <p>
             All 68 interpretable outputs contained a help-related keyword. Six contained an example
@@ -267,7 +258,7 @@ export function Usability() {
         </section>
         <section>
           <h2 id="commands-2" tabIndex={-1}>
-            <span>Figure 7. </span>Command behaviour and exit status
+            Command behaviour and exit status
           </h2>
           <p>
             Eight commands returned a nonzero status for help. Five returned zero with the
@@ -281,7 +272,7 @@ export function Usability() {
         </section>
         <section>
           <h2 id="commands-3" tabIndex={-1}>
-            <span>Figure 8. </span>Python runtime diagnostics
+            Python runtime diagnostics
           </h2>
           <p>
             Among the 19 installations with both observations, two printed a traceback without
@@ -302,8 +293,7 @@ export function Usability() {
           </p>
           <a href="#/explore">Compare assessed tools →</a>
         </section>
-      </article>
-    </div>
+    </StudyFigures>
   )
 }
 
@@ -977,8 +967,8 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           <option value="original">Original screen</option>
           <option value="additional">Additional candidates</option>
           {census.supplementary > 0 && <option value="supplement">Supplementary screen</option>}
-          <option value="eligible">Provisionally eligible</option>
-          <option value="unresolved">Eligibility unresolved</option>
+          <option value="eligible">Included</option>
+          <option value="unresolved">Not included</option>
           <option value="command">Command study</option>
           <option value="study">Stewardship study</option>
           <option value="pilot">Pilot outside screen</option>
@@ -1118,9 +1108,9 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
               )}
               <span>
                 {e.eligible === 'eligible'
-                  ? 'Provisionally eligible'
+                  ? 'Included'
                   : e.eligible === 'unresolved'
-                    ? 'Eligibility unresolved'
+                    ? 'Not included'
                     : e.cohort === 'supplement'
                       ? 'Supplementary screen'
                       : 'Pilot only'}
@@ -1165,12 +1155,13 @@ export function Methods() {
   return (
     <article className="methods-page">
       <h1>Methods and coverage</h1>
+      <InclusionTable />
       <div className="method-section">
         <h2>Dated evidence release</h2>
         <p>
           Release <code>{census.release}</code>. The channel snapshot and maintenance cutoff are 22
           December 2026 at 17:25:24 UTC. Repository documents and installed interfaces were assessed
-          on 23 December.
+          on 23–24 December.
         </p>
         <p>
           <a href={`${import.meta.env.BASE_URL}releases/${census.release}/evidence.zip`} download>
@@ -1202,19 +1193,19 @@ export function Methods() {
               2,078 repositories, 176 unmapped
             </li>
             <li>
-              Stricter evidence check → {census.eligibility.eligible.toLocaleString('en-US')}{' '}
-              provisional matches, {census.eligibility.unresolved.toLocaleString('en-US')}{' '}
-              unresolved
+              Genomic command-line software → {census.eligibility.eligible.toLocaleString('en-US')}{' '}
+              included, {census.eligibility.unresolved.toLocaleString('en-US')} not included
             </li>
           </ol>
         </figure>
         <p>
           The original screen identified 1,918 names. Of 646 priority reviews, 380 were added, 97
           concerned adjacent applications and 169 remained unresolved. We retained the 2,298
-          candidates for the fixed analyses. A stricter provisional subset requires a genomic
-          summary and evidence from a package entry point, a sampled installation or a candidate
-          command pattern in a pinned README alongside a recipe invocation. Version banners can
-          resemble arguments. The rule favours visible documentation.
+          candidates for the download analysis. Inclusion required a documented genomic use and
+          evidence that the package supplies a user-facing command. We checked descriptions,
+          recipes, source declarations, documentation and installed file inventories where available.
+          Of the 979 names not included, 907 had insufficient evidence, 70 awaited adjudication
+          and two supplied the command only through dependencies.
         </p>
         <p>
           The catalogue includes suites and multiple names per repository. We count each stable
@@ -1281,6 +1272,9 @@ export function Methods() {
       </div>
       <div className="method-section">
         <h2>Changes and corrections</h2>
+        <p>24 December 2026: Table S1 documents package selection. The usability analysis covers
+          70 pilot and 639 additional installations. Support routes require explicit directions
+          for questions, feedback or bug reports.</p>
         <p>
           23 December 2026: the directory now includes the fixed candidate set and a separate
           supplementary search. We tightened the command pattern to exclude installation

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="550.8pt" viewBox="0 0 792 550.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 550.8 
+L 792 550.8 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 445.68 150.48 
+L 545.04 150.48 
+L 545.04 180.72 
+L 445.68 180.72 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #519ccc"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 547.92 150.48 
+L 647.28 150.48 
+L 647.28 180.72 
+L 547.92 180.72 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 650.16 150.48 
+L 749.52 150.48 
+L 749.52 180.72 
+L 650.16 180.72 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 445.68 183.6 
+L 545.04 183.6 
+L 545.04 213.84 
+L 445.68 213.84 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #4594c7"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 547.92 183.6 
+L 647.28 183.6 
+L 647.28 213.84 
+L 547.92 213.84 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 650.16 183.6 
+L 749.52 183.6 
+L 749.52 213.84 
+L 650.16 213.84 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 445.68 216.72 
+L 545.04 216.72 
+L 545.04 246.96 
+L 445.68 246.96 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #c7dcef"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 547.92 216.72 
+L 647.28 216.72 
+L 647.28 246.96 
+L 547.92 246.96 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 650.16 216.72 
+L 749.52 216.72 
+L 749.52 246.96 
+L 650.16 246.96 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 445.68 249.84 
+L 545.04 249.84 
+L 545.04 280.08 
+L 445.68 280.08 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #79b5d9"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 547.92 249.84 
+L 647.28 249.84 
+L 647.28 280.08 
+L 547.92 280.08 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 650.16 249.84 
+L 749.52 249.84 
+L 749.52 280.08 
+L 650.16 280.08 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 445.68 282.96 
+L 545.04 282.96 
+L 545.04 313.2 
+L 445.68 313.2 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #c7dcef"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 547.92 282.96 
+L 647.28 282.96 
+L 647.28 313.2 
+L 547.92 313.2 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 650.16 282.96 
+L 749.52 282.96 
+L 749.52 313.2 
+L 650.16 313.2 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 445.68 364.32 
+L 545.04 364.32 
+L 545.04 394.56 
+L 445.68 394.56 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #ebf3fb"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 547.92 364.32 
+L 647.28 364.32 
+L 647.28 394.56 
+L 547.92 394.56 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 650.16 364.32 
+L 749.52 364.32 
+L 749.52 394.56 
+L 650.16 394.56 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 445.68 397.44 
+L 545.04 397.44 
+L 545.04 427.68 
+L 445.68 427.68 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #ebf3fb"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 547.92 397.44 
+L 647.28 397.44 
+L 647.28 427.68 
+L 547.92 427.68 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 650.16 397.44 
+L 749.52 397.44 
+L 749.52 427.68 
+L 650.16 427.68 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 445.68 430.56 
+L 545.04 430.56 
+L 545.04 460.8 
+L 445.68 460.8 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #dceaf6"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 547.92 430.56 
+L 647.28 430.56 
+L 647.28 460.8 
+L 547.92 460.8 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2f6f7"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 650.16 430.56 
+L 749.52 430.56 
+L 749.52 460.8 
+L 650.16 460.8 
+z
+" clip-path="url(#p5330f63f81)" style="fill: #f2ede6"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 34.56 493.2 
+L 757.44 493.2 
+" clip-path="url(#p5330f63f81)" style="fill: none; stroke: #dde6e9; stroke-width: 0.8"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796c" x="34.56" y="24.803438" transform="rotate(-0 34.56 24.803438)">FIGURE 11    /    SEEBOT</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4d6575" x="757.44" y="24.803438" transform="rotate(-0 757.44 24.803438)">DECEMBER 2026     ·     PRIVATE DRAFT</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="63.040625" transform="rotate(-0 34.56 63.040625)">Python repository conventions and source indicators</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="34.56" y="91.457344" transform="rotate(-0 34.56 91.457344)">21 projects   ·   Each row shows the number with a match, without a match or without enough evidence.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796c" x="34.56" y="135.07125" transform="rotate(-0 34.56 135.07125)">A</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="56.16" y="135.024375" transform="rotate(-0 56.16 135.024375)">Packaging, testing and implementation</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="134.519375" transform="rotate(-0 495.36 134.519375)">Yes</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="134.519375" transform="rotate(-0 597.6 134.519375)">No</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="134.519375" transform="rotate(-0 699.84 134.519375)">Unknown</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="168.580125" transform="rotate(-0 34.56 168.580125)">Constraint admits a Python 3.10–3.15 initial release</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="495.36" y="168.635313" transform="rotate(-0 495.36 168.635313)">14</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="168.635313" transform="rotate(-0 597.6 168.635313)">0</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="168.635313" transform="rotate(-0 699.84 168.635313)">7</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="201.700125" transform="rotate(-0 34.56 201.700125)">Test function in a selected test path</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="495.36" y="201.755313" transform="rotate(-0 495.36 201.755313)">15</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="201.755313" transform="rotate(-0 597.6 201.755313)">6</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="201.755313" transform="rotate(-0 699.84 201.755313)">0</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="234.820125" transform="rotate(-0 34.56 234.820125)">Actions matrix with multiple Python versions and pytest</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="234.875313" transform="rotate(-0 495.36 234.875313)">5</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="234.875313" transform="rotate(-0 597.6 234.875313)">16</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="234.875313" transform="rotate(-0 699.84 234.875313)">0</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="267.940125" transform="rotate(-0 34.56 267.940125)">Import of logging in selected Python files</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="267.995313" transform="rotate(-0 495.36 267.995313)">11</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="267.995313" transform="rotate(-0 597.6 267.995313)">10</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="267.995313" transform="rotate(-0 699.84 267.995313)">0</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="300.909938" transform="rotate(-0 34.56 300.909938)">Package __main__.py in selected source</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="301.115313" transform="rotate(-0 495.36 301.115313)">5</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="301.115313" transform="rotate(-0 597.6 301.115313)">16</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="301.115313" transform="rotate(-0 699.84 301.115313)">0</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796c" x="34.56" y="339.55125" transform="rotate(-0 34.56 339.55125)">B</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="56.16" y="339.504375" transform="rotate(-0 56.16 339.504375)">Source indicators requiring interpretation</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="382.420125" transform="rotate(-0 34.56 382.420125)">Absolute Python path in a shebang</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="382.475313" transform="rotate(-0 495.36 382.475313)">0</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="382.475313" transform="rotate(-0 597.6 382.475313)">21</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="382.475313" transform="rotate(-0 699.84 382.475313)">0</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="415.540125" transform="rotate(-0 34.56 415.540125)">Direct CLI call at module level in the primary script</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="415.595313" transform="rotate(-0 495.36 415.595313)">0</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="415.595313" transform="rotate(-0 597.6 415.595313)">20</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="415.595313" transform="rotate(-0 699.84 415.595313)">1</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17354a" x="34.56" y="448.660125" transform="rotate(-0 34.56 448.660125)">Code invoking a package installer</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="495.36" y="448.715313" transform="rotate(-0 495.36 448.715313)">2</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="597.6" y="448.715313" transform="rotate(-0 597.6 448.715313)">19</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17354a" x="699.84" y="448.715313" transform="rotate(-0 699.84 448.715313)">0</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="34.56" y="512.326219" transform="rotate(-0 34.56 512.326219)">Test definitions and workflow commands show intent. We did not run tests or installers. One primary script remains unidentified.</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #4d6575" x="34.56" y="527.446219" transform="rotate(-0 34.56 527.446219)">Source checks cover 817 files plus two entry scripts for the CLI row. A missing Python constraint remains unknown.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5330f63f81">
+   <rect x="0" y="0" width="792" height="550.8"/>
+  </clipPath>
+ </defs>
+</svg>
