@@ -965,8 +965,8 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
       }})
     }
   } else if (!metric) columns.push({key: 'eligibility', label: 'Eligibility', value: eligibility})
-  const sort = columns.find(c => c.key === params.get('sort')) ?? columns[0]
-  const descending = params.get('dir') === 'desc'
+  const sort = columns.find(c => c.key === params.get('sort')) ?? columns.find(c => c.key === 'downloads')!
+  const descending = (params.get('dir') ?? (sort.key === 'downloads' ? 'desc' : 'asc')) === 'desc'
   const setSort = (key: string) => change({
     sort: key,
     dir: (key === sort.key ? !descending : key === 'downloads') ? 'desc' : 'asc',

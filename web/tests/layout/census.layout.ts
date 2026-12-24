@@ -19,8 +19,11 @@ test('Repository files and directories link to the reviewed commit', async ({ pa
 })
 
 test('Directory sorts recorded downloads across pages and preserves filters', async ({page,isMobile}) => {
-  await page.goto('./#/software?page=2')
+  await page.goto('./#/software')
   const top = page.locator('.tool-row').first()
+  await expect(top.locator('strong')).toHaveText('htslib')
+  await expect(top.locator('.download-count')).toContainText('3,592,712')
+  await page.goto('./#/software?sort=software&dir=asc&page=2')
   if (isMobile) await page.getByLabel('Sort by', {exact:true}).selectOption('downloads')
   else await page.getByRole('button', {name:'Sort by Downloads'}).click()
   await expect(top.locator('strong')).toHaveText('htslib')
