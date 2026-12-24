@@ -79,31 +79,28 @@
       "id": 2,
       "short": "Downloads",
       "title": "Recorded downloads and observed activity",
-      "caption": "Each point represents one repository (1,210 shown). Triangles indicate truncated activity searches (795 shown); the full history was not searched. 247 of 1,210 repositories have missing download months. Recorded downloads do not measure unique users.",
+      "caption": "Each point represents one repository. For 247 repositories, download totals cover only the months recorded between November 2025 and October 2026. Missing months were not counted as zero.",
       "head": [
-        "Search window",
+        "Coverage",
         "Repositories",
-        "Plotted",
-        "Missing download months (repositories)"
+        "Partial download records"
       ],
       "rows": [
         [
-          "Exhausted",
-          "415",
-          "415",
-          "125"
+          "12 months",
+          "963",
+          "0"
         ],
         [
-          "Truncated",
-          "795",
-          "795",
-          "122"
+          "Fewer than 12 months",
+          "247",
+          "247"
         ]
       ],
-      "width": 2407,
-      "height": 1375,
-      "results": "We found a qualifying activity date for 1,274 of 1,284 GitHub repositories. Of the 1,210 with download data, 379 had no observed qualifying event in the preceding two years. Their packages accounted for 1,244,647 of 22,199,945 recorded downloads. Searches were truncated for 199 of these 379 repositories.",
-      "methods": "We used the latest observed non-bot commit by author date, merge, associated issue or pull request reply, or associated review. We examined up to 100 commits and 25 recently updated issues and pull requests each, with up to 15 comments or reviews per connection. We excluded releases. A search limit can make activity appear older than it was. This measure differs from the default-branch commit dates used for the full catalogue."
+      "results": "We found a qualifying activity date for 1,274 of 1,284 GitHub repositories. Of the 1,210 with download data, 379 had no observed qualifying event in the preceding two years. Their packages accounted for 1,244,647 of 22,199,945 recorded downloads.",
+      "methods": "We used the latest observed non-bot commit by author date, merge, associated reply or review through 22 December 2026. We followed commit pages to the end of the pinned history. For discussion searches that reached a page limit, we enumerated issue and pull request update dates and checked the threads that could contain a later event. This assumes the update time reflects replies and reviews. Releases were excluded. Deleted or inaccessible events may be missed.",
+      "width": 2128,
+      "height": 1378
     },
     {
       "id": 3,
@@ -169,7 +166,7 @@
       "id": 4,
       "short": "Markers",
       "title": "Automated text markers for maintenance tasks",
-      "caption": "Automated text markers across 1,314 repositories. Strong and weak refer to text matches. Unknown indicates insufficient evidence. The search does not verify that a build or test works.",
+      "caption": "Strong and weak markers describe how closely the evidence matched the search rules. “No marker” means the search was completed without a match. “Unknown” means a gap in file coverage prevented a conclusion. A match does not establish that a command works.",
       "head": [
         "Indicator",
         "Strong",
@@ -180,44 +177,44 @@
       "rows": [
         [
           "Source build",
-          "682",
-          "97",
-          "39",
-          "496"
+          "783",
+          "121",
+          "373",
+          "37"
         ],
         [
           "Test command",
-          "236",
-          "27",
-          "133",
-          "918"
+          "356",
+          "48",
+          "805",
+          "105"
         ],
         [
           "Tests",
-          "105",
-          "40",
-          "47",
-          "1122"
+          "710",
+          "206",
+          "348",
+          "50"
         ],
         [
           "Contribution guide",
-          "95",
-          "14",
-          "150",
-          "1055"
+          "213",
+          "46",
+          "918",
+          "137"
         ],
         [
           "Release instructions",
-          "33",
+          "98",
           "0",
-          "163",
-          "1118"
+          "1042",
+          "174"
         ]
       ],
+      "results": "Of 1,314 repositories, 904 contained wording about building or installing the software locally, 404 mentioned a test command or runner and 98 contained a release marker. For release instructions, 1,042 searches found no match and 174 were incomplete.",
+      "methods": "We searched pinned documentation and source files across 1,314 repositories. We obtained 1,221 complete archives and used file listings and selected files where available for the remaining repositories. We did not execute any builds or tests. For 90 of the 174 incomplete release searches, the only gap was a long or restricted line. For 46 it was a special or oversized file. The other 38 had multiple gaps or other limits, including partial archives and file retrieval limits.",
       "width": 2482,
-      "height": 1132,
-      "results": "In the 1,314 repositories, 779 had wording about building or installing the software locally, 263 mentioned a test command or runner and 33 had a release marker. The search for release guidance was incomplete for 1,118 repositories, so we cannot estimate how often projects provided that guidance across the whole set.",
-      "methods": "We searched the pinned README for every repository, additional documents where available and 197 complete source archives. Strong and weak matches distinguish specific phrases from more general terms. The searches did not establish that a command worked. A negative result required sufficient coverage of the relevant files."
+      "height": 1132
     },
     {
       "id": 5,
@@ -282,10 +279,10 @@
           "32"
         ]
       ],
-      "width": 2176,
-      "height": 1086,
       "results": "Of 410 repositories flagged for review, 59 had a relevant statement about maintenance, support or project status. One offered continued fixes and support, two offered maintenance as time allowed and one limited its scope. Three announced an end to maintenance or updates and two froze an old repository after moving. For 401 reviewed repositories the future policy remained unclear. Another 904 had no search hit.",
-      "methods": "An AI-assisted contextual review examined 1,425 matched lines in 729 documents. The classifications are provisional and have not been independently validated by people. We distinguished statements about the project itself from references to a dependency, feature or predecessor. Activity covers the two years to 22 December 2026. We could not date the statements or establish whether an event followed a statement."
+      "methods": "An AI-assisted contextual review examined 1,425 matched lines in 729 documents. The classifications are provisional and have not been independently validated by people. We distinguished statements about the project itself from references to a dependency, feature or predecessor. Activity covers the two years to 22 December 2026. We could not date the statements or establish whether an event followed a statement. This comparison uses the original set of documents flagged for statement review. The broader file search in Figure 4 addressed handover resources only.",
+      "width": 2176,
+      "height": 1086
     }
   ]
 }

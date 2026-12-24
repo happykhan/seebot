@@ -39,6 +39,12 @@ export function MaintenancePanel({ index }: { index: number }) {
           </table>
         </div>
         <a href={`./scale/figure${p.id}.csv`} download>Download Figure {p.id} data (CSV)</a>
+        {p.id === 2 && (
+          <p><a href="./scale/activity-coverage.csv" download>Activity search coverage by repository (CSV)</a></p>
+        )}
+        {p.id === 4 && (
+          <p><a href="./scale/handover.csv" download>Handover evidence and search gaps by repository (CSV)</a></p>
+        )}
       </details>
     </>
   )

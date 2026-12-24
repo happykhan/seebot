@@ -581,7 +581,7 @@ function Records() {
 
 const sectionTitles = [
   'Maintenance activity in the first five years after publication',
-  'Annual Bioconda downloads by time since last observed activity',
+  'Recorded Bioconda downloads by time since last observed activity',
   'Issue replies and closures during the first year of follow-up',
   'Availability of resources for repository handover',
   'Maintenance commitments and observed repository activity',
