@@ -141,27 +141,18 @@ export function Signal({ value }: { value: boolean | null }) {
   )
 }
 
-export function CensusIntro() {
+export function CatalogueDownloads() {
   const all = summary.activity.find((x) => x.cohort === 'expanded' && x.band === 'All')!
   return (
-    <div className="panel census-intro">
-      <h2>Bioconda catalogue · 22 December 2026</h2>
+    <>
+      <h3>Download coverage</h3>
       <p>
-        We screened 13,184 package names for a genomic purpose and a command-line interface. Of{' '}
-        <a href="#/software?cohort=candidates">{fmt(summary.packages)} candidates</a>,{' '}
-        {fmt(summary.eligibility.eligible)} were included in the genomic command-line set.{' '}
-        <a href="#/software?cohort=unresolved">{fmt(summary.eligibility.unresolved)} were not included</a>
-        .
+        Across all {fmt(summary.packages)} candidates, Bioconda recorded {fmt(all.recorded)} downloads
+        from November 2025 to October 2026. We had all twelve months of data for {fmt(all.complete)} packages.
+        Totals exclude missing months and include automated installations.{' '}
+        <a href="#/explore">Explore activity and documentation</a>
       </p>
-      <p>
-        {fmt(all.mapped)} names linked to <strong>{fmt(summary.repositories)} repositories</strong>.
-        These candidates recorded {fmt(all.recorded)} downloads from November 2025 to October 2026.
-        Only {fmt(all.complete)} names had data for all twelve months. Automated installations count
-        towards downloads.
-      </p>
-      <a href="#/explore">Explore activity and documentation</a> ·{' '}
-      <a href="#/methods">Evidence and limitations</a>
-    </div>
+    </>
   )
 }
 

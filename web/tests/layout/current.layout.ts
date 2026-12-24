@@ -20,6 +20,8 @@ test('December release and download', async ({ page: p }) => {
   for (const retired of ['data/dataset.json', 'data/views', 'figures-6-12.pdf'])
     expect(existsSync('dist/' + retired)).toBe(false)
   await p.goto('./#/')
+  await expect(p.locator('main h2').first()).toHaveText('Maintenance after publication')
+  await expect(p.locator('main')).not.toContainText('13,184')
   await expect(p.locator('.activity-columns strong')).toHaveText([
     '2,177',
     '1,690',
@@ -33,6 +35,13 @@ test('December release and download', async ({ page: p }) => {
   expect((await download).suggestedFilename()).toBe('seebot-december-2026.json')
   await p.getByLabel('Use dark mode').click()
   await check(p, 'overview-dark')
+})
+test('Catalogue selection and download coverage live together in Methods', async ({page}) => {
+  await page.goto('./#/methods?section=2')
+  const section = page.locator('.method-section').filter({hasText:'Catalogue screening'})
+  await expect(section).toContainText('13,184')
+  await expect(section).toContainText('35,110,959')
+  await expect(section.getByRole('link', {name:'1,319 included'})).toHaveAttribute('href','#/software?cohort=eligible')
 })
 test('Help figures, drilldown, and project record', async ({ page: p }) => {
   await p.goto('./#/')

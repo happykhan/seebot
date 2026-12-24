@@ -10,7 +10,7 @@ import metadata from './reportMetadata.json'
 import { Trends, trendEvidence } from './Trends'
 import { Copy, useParams } from './common'
 import {
-  CensusIntro,
+  CatalogueDownloads,
   CensusTables,
   ExtraChecks,
   EvidencePanel,
@@ -155,7 +155,7 @@ export function Overview() {
       <header className="row intro">
         <div>
           <h1>Genomic software practices</h1>
-          <p>December 2026 · Bioconda package screening and two selected software studies</p>
+          <p>Maintenance and usability of genomic software distributed through Bioconda</p>
         </div>
         <form
           className="search"
@@ -174,7 +174,6 @@ export function Overview() {
           <button>Search</button>
         </form>
       </header>
-      <CensusIntro />
       <div className="panel current-spread">
         <section>
           <h2>Maintenance after publication</h2>
@@ -1250,15 +1249,14 @@ export function Methods() {
               2,078 repositories, 176 unmapped
             </li>
             <li>
-              Genomic command-line software → {census.eligibility.eligible.toLocaleString('en-US')}{' '}
-              included, {census.eligibility.unresolved.toLocaleString('en-US')} not included
+              Genomic command-line software →{' '}
+              <a href="#/software?cohort=eligible">{census.eligibility.eligible.toLocaleString('en-US')} included</a>,{' '}
+              <a href="#/software?cohort=unresolved">{census.eligibility.unresolved.toLocaleString('en-US')} not included</a>
             </li>
           </ol>
         </figure>
         <p>
-          The original screen identified 1,918 names. Of 646 priority reviews, 380 were added, 97
-          concerned adjacent applications and 169 remained unresolved. We retained the 2,298
-          candidates for the download analysis. Inclusion required a documented genomic use and
+          Inclusion required a documented genomic use and
           evidence that the package supplies a user-facing command. We checked descriptions,
           recipes, source declarations, documentation and installed file inventories where available.
           Of the 979 names not included, 907 had insufficient evidence, 70 awaited adjudication
@@ -1267,9 +1265,10 @@ export function Methods() {
         <p>
           The catalogue includes suites and multiple names per repository. We count each stable
           repository identifier once in documentation summaries. Selecting a marker returns every
-          package linked to those repositories. Missing months are excluded from download sums. No
+          package linked to those repositories. No
           claim of exhaustive eligibility or human validation is made.
         </p>
+        <CatalogueDownloads />
         <h3>Independent masked screening</h3>
         <p>
           Two automated reviewers assessed the same 60 names in each stratum, masked to prior

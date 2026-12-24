@@ -95,11 +95,6 @@
 .current-home .intro {
   margin: 36px 0 30px;
 }
-.census-intro {
-  padding: clamp(20px, 4vw, 42px);
-  margin-bottom: 24px;
-}
-.census-intro p,
 .census-details p {
   max-width: 75ch;
 }
