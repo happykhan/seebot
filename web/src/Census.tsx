@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import summary from './censusSummary.json'
 import { Table } from './Study'
+import { maintenanceRecord } from './maintenanceRecords'
 import { Copy } from './common'
 
 export const reportURL = (name: string) =>
@@ -541,11 +542,9 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
       {full && (
         <>
           <h2>Assessment coverage</h2>
-          <p>
-            Outside the installed-command and stewardship samples. Command behaviour, input
-            handling, interpreter compatibility, source lint, issue histories and handover were
-            unassessed. Repository files cannot establish those results.
-          </p>
+          {maintenanceRecord(r.package) ? (
+            <p><a href={`#/study?tool=${encodeURIComponent(r.package)}`}>Stewardship record</a> · Activity, issues and handover evidence</p>
+          ) : <p>No repository linked to this package in the maintenance analysis.</p>}
           <a download href={reportURL(r.package)}>
             Download this report (JSON)
           </a>

@@ -237,7 +237,7 @@ const guidanceSections = [
     title: 'Maintenance and handover',
     introduction:
       'Tell users what support they can expect and give a new maintainer enough information to prepare a release.',
-    evidence: '54 of 60 READMEs had no identified maintenance statement.',
+    evidence: 'Review maintenance statements and activity across 1,314 repositories.',
     href: '#/study?section=5',
     items: [
       'Date the maintenance statement, list supported releases and set a review date. Mark expired declarations as unconfirmed.',
@@ -250,7 +250,7 @@ const guidanceSections = [
   {
     area: 'repository',
     title: 'Getting started',
-    evidence: 'Review the handover resources found in 60 repositories.',
+    evidence: 'Review the handover resources found in 1,314 repositories.',
     href: '#/study?section=4',
     introduction:
       'Help users understand, cite, install and contribute to the software before they run it.',

@@ -25,7 +25,7 @@
   --ink: var(--chart);
 }
 .history-series.orange {
-  --ink: var(--coral);
+  --ink: var(--gold);
 }
 .history-series.slate {
   --ink: var(--muted);

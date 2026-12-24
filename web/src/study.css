@@ -198,17 +198,17 @@
 .stack span {
   color: #101820;
 }
-.part0,
+.stacks .part0,
 .replies .part2 {
   background: var(--chart);
 }
-.part1 {
+.resources .part2 {
   background: var(--neutral);
 }
-.part2 {
+.resources .part1 {
   background: var(--gold);
 }
-.part3 {
+.stacks .part3 {
   background: var(--coral);
 }
 .replies .part0 {
@@ -216,9 +216,6 @@
 }
 .replies .part1 {
   background: var(--gold);
-}
-.replies .part3 {
-  background: var(--coral);
 }
 .replies .part2 {
   box-shadow: inset 2px 0 var(--paper);
@@ -264,10 +261,20 @@
   }
 }
 @container (max-width: 560px) {
-  .stack span {
+  .stacks .stack span {
+    font-size: 11px;
+    height: 24px;
+    line-height: 24px;
+  }
+  .stacks .stack span.narrow {
     font-size: 0;
-    line-height: 18px;
-    height: 18px;
+  }
+  .stack-key {
+    gap: 6px 12px;
+    font-size: 13px;
+  }
+  .stack-key i {
+    width: 12px;
   }
 }
 @media (max-width: 1100px) {

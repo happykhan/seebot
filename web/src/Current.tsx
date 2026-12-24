@@ -5,7 +5,7 @@ import { overview } from './Maintenance'
 import records from './verifiedCommands.json'
 import launchers from './launchers.json'
 import census from './censusSummary.json'
-import study from './study.json'
+import { maintenanceRecord } from './maintenanceRecords'
 import { eventLabel, Table } from './Study'
 import metadata from './reportMetadata.json'
 import { Trends, trendEvidence } from './Trends'
@@ -155,7 +155,7 @@ export function Overview() {
       <header className="row intro">
         <div>
           <h1>Genomic software practices</h1>
-          <p>Maintenance and usability of genomic software distributed through Bioconda</p>
+          <p>We studied <strong>1,319 genomic software packages</strong> on Bioconda to understand how they’re maintained and what helps people keep using them.</p>
         </div>
         <form
           className="search"
@@ -372,7 +372,7 @@ const catalog: Record<string, Metadata> = metadata
 const directory = Object.keys(metadata).map((id) => ({
   id,
   tool: records.find((t) => t.project === id),
-  steward: study.projects.find((s) => s.name === id),
+  steward: maintenanceRecord(id),
 }))
 const languages: Record<string, string> = {
   cpp: 'C++',
@@ -516,7 +516,7 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
   const { id, tool, steward: s } = entry
   const info = catalog[id]
   const doc = info.readme
-  const repo = tool?.repository ?? s!.repository
+  const repo = tool?.repository ?? s?.repository
   const studyUrl = `#/study?tool=${id}`
   const invalid = tool?.probes.find((p) => p.probe === 'invalid' && p.status === 'OBSERVED')
   const lang = tool && languages[tool.language]
@@ -527,23 +527,21 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
       'Maintenance and stewardship',
       s ? (
         <>
-          <p>
+          {s.date ? <p>
             Latest observed event:{' '}
             <a href={s.source}>
               {eventLabel(s.event)} on {s.date.slice(0, 10)}
             </a>
-            . {s.limited && 'Retrieval limits affected this record.'}
-          </p>
+          </p> : <p>No qualifying public event date available.</p>}
           <p>
-            README maintenance statement: {s.statement}. Public activity alone cannot establish
+            Future maintenance policy (provisional): {s.statement}. Public activity alone cannot establish
             support.
           </p>
           <a href={studyUrl}>Stewardship record</a> · Activity, issues and handover evidence
         </>
       ) : (
         <p>
-          Outside the 60-repository stewardship sample. Monthly activity alone cannot establish
-          maintenance status.
+          No repository linked to this package in the maintenance analysis.
         </p>
       ),
     ],
@@ -582,12 +580,6 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
           <p className="signal unknown">
             The initial README.md screen was unavailable. See Evidence and provenance for the
             expanded search across filenames and revisions.
-          </p>
-        )}
-        {s && (
-          <p>
-            <a href={s.readme}>Stewardship README</a> · AI-assisted contribution policy:{' '}
-            {s.aiPolicy} ({s.aiScope}).
           </p>
         )}
         {tool && (
@@ -799,9 +791,9 @@ function Report({ entry, suffix }: { entry: (typeof directory)[number]; suffix: 
               repository language: {lang}
             </>
           ) : (
-            <>Channel version {info.version} · Stewardship study only</>
+            <>Channel version {info.version} · {s ? 'Repository evidence' : 'Catalogue record'}</>
           )}{' '}
-          · <a href={repo}>Project repository</a>
+          {repo && <>· <a href={repo}>Project repository</a></>}
         </p>
         {tool && (
           <div className="report-checks">
@@ -910,7 +902,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
       cohort === 'command'
         ? !t
         : cohort === 'study'
-          ? !p?.steward
+          ? !maintenanceRecord(e.id)
           : cohort === 'candidates'
             ? !fixed
             : cohort && cohort !== e.cohort && cohort !== e.eligible
@@ -1042,7 +1034,7 @@ function Directory({ entries, id }: { entries: typeof import('./censusIndex.json
           <option value="eligible">Included</option>
           <option value="unresolved">Not included</option>
           <option value="command">Command study</option>
-          <option value="study">Stewardship study</option>
+          <option value="study">Maintenance records</option>
           <option value="pilot">Pilot outside screen</option>
         </select>
         <select

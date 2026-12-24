@@ -6,7 +6,7 @@ import { Measures, SourceValues } from './Measures'
 import { filterSoftware, softwareHref, type SoftwareFilters } from './projects'
 import { AdvisoryTable, failureExplanation, RuleRows } from './Reference'
 import type { ProjectSummary } from './types'
-import { studyMatch } from './Study'
+import { maintenanceRecord } from './maintenanceRecords'
 
 const sections = ['Repository', 'Usage', 'Source', 'History', 'Dependencies']
 const positions = new Map<string, { id: string; top: number }>()
@@ -20,7 +20,7 @@ function Report({ p, d, back }: { p: ProjectSummary; d: Index; back: string }) {
       selected.current.scrollIntoView({ block: 'center' })
   }, [p.id, check])
   const repo = p.repository
-  const pilot = studyMatch(repo.url)
+  const maintenance = maintenanceRecord(p.id)
   const coverage = p.dependency_advisories.observed
   const advisories = Array.isArray(coverage.runtime_advisories) ? coverage.runtime_advisories : []
   const snapshots = p.source_snapshots.filter((x) => x.snapshot_date === d.snapshot_date)
@@ -40,8 +40,8 @@ function Report({ p, d, back }: { p: ProjectSummary; d: Index; back: string }) {
         <h1>{p.name}</h1>
         <p>{p.description}</p>
         <div><a href={`#/usability?tool=${p.id}`}>Usability record · July 2026 pilot</a></div>
-        {pilot && (
-          <a href={`#/study?tool=${pilot.name}`}>Stewardship record · December 2026 pilot</a>
+        {maintenance && (
+          <a href={`#/study?tool=${encodeURIComponent(p.id)}`}>Stewardship record</a>
         )}
         <div className="mobilefacts">
           {p.installation.version} · {dateLabel(d.snapshot_date)} ·{' '}

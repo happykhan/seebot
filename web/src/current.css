@@ -164,6 +164,12 @@
 .current-home h1 {
   font-size: clamp(30px, 3.4vw, 46px);
 }
+.current-home .intro > div {
+  flex: 1 1 36rem;
+}
+.current-home .intro p {
+  max-width: 72ch;
+}
 .current-home .intro p,
 .current-spread section > p:first-of-type {
   font-size: 16px;

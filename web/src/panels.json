@@ -312,7 +312,7 @@
     "id": 9,
     "short": "File controls",
     "title": "Command-line error handling by input scenario",
-    "caption": "Exit status for 17 commands with matched results across all four input scenarios. Each column identifies the same executable and build throughout. Teal indicates a nonzero exit; orange with a white dash indicates zero. The matrix describes exits only. A nonzero exit can occur before the program reads the input.",
+    "caption": "Exit status for 17 commands with matched results across all four input scenarios. Each column identifies the same executable and build throughout. Blue indicates a nonzero exit; coral with a white dash indicates zero. The matrix describes exits only. A nonzero exit can occur before the program reads the input.",
     "head": [
       "Package",
       "Missing",

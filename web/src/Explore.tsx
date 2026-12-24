@@ -228,7 +228,7 @@ export function Overview({ d }: { d: Index }) {
             {d.projects.length} command-line tools reviewed · {dateLabel(d.snapshot_date)}
           </p>
           <a className="study-link" href="#/study">
-            Maintenance and handover study · 60 projects · December 2026
+            Maintenance and handover study · 1,314 repositories
           </a>
           <br />
           <a className="study-link" href="#/usability">
