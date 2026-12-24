@@ -34,15 +34,13 @@ test('December release and download', async ({ page: p }) => {
   for (const retired of ['data/dataset.json', 'data/views', 'figures-6-12.pdf'])
     expect(existsSync('dist/' + retired)).toBe(false)
   await p.goto('./#/')
-  await expect(p.locator('main h2').first()).toHaveText('Maintenance after publication')
+  await expect(p.locator('main h2').first()).toHaveText('Activity after repository creation')
   await expect(p.locator('main')).not.toContainText('13,184')
-  await expect(p.locator('.activity-columns strong')).toHaveText([
-    '4,174',
-    '3,884',
-    '3,027',
-    '1,965',
-    '1,271',
-  ])
+  await expect(p.locator('main')).toContainText('447 of 714 repositories')
+  await expect(p.locator('main')).toContainText('134 repositories')
+  await expect(p.locator('.activity-columns strong')).toHaveText(
+    ['68,574', '44,298', '28,373', '21,991', '17,250'],
+  )
   await check(p, 'overview')
   const download = p.waitForEvent('download')
   await p.getByText('Download December command checks').click()
@@ -84,6 +82,8 @@ test('Stewardship figures and records', async ({ page: p }) => {
   await expect(p.locator('.study section')).toHaveCount(6)
   await expect(p.locator('.study img[src*="scale/Figure-"]')).toHaveCount(5)
   await expect(p.locator('.study')).toContainText('76 repositories')
+  await expect(p.locator('.study a[href="./scale/longitudinal-coverage.csv"]')).toHaveCount(1)
+  await expect(p.locator('.study a[href="./scale/links.csv"]')).toHaveCount(1)
   await expect(p.locator('.study')).toContainText('with download data')
   await expect(p.locator('.study a[href="./scale/activity-coverage.csv"]')).toHaveCount(1)
   await expect(p.locator('.study a[href="./scale/handover.csv"]')).toHaveCount(1)

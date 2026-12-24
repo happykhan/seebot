@@ -39,7 +39,7 @@ const percent = (n: number, total: number) => `${((100 * n) / total).toFixed(1)}
 const years = [0, 1, 2, 3, 4]
 const yearLabels = years.map((y) => `Year ${y + 1}`)
 const topics = [
-  'Activity after publication',
+  'Five-year activity',
   'Downloads',
   'Replies and closures',
   'Handover',
@@ -580,7 +580,7 @@ function Records() {
 }
 
 const sectionTitles = [
-  'Maintenance activity in the first five years after publication',
+  'Five years of activity from repository creation and publication',
   'Recorded Bioconda downloads by time since last observed activity',
   'Issue replies and closures during the first year of follow-up',
   'Availability of resources for repository handover',

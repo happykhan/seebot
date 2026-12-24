@@ -1,23 +1,23 @@
 {
   "overview": {
     "totals": [
-      4174,
-      3884,
-      3027,
-      1965,
-      1271
+      68574,
+      44298,
+      28373,
+      21991,
+      17250
     ],
-    "projects": 76,
+    "projects": 714,
     "issues": 7902,
     "received": 4741,
     "replyProjects": 729,
     "closed": 4473,
     "replies": [
-      3612,
-      3227,
-      2760,
-      2266,
-      1714
+      7525,
+      11040,
+      11591,
+      11069,
+      9791
     ],
     "states": {
       "neither": 2126,
@@ -30,50 +30,134 @@
       "no eligible": 555,
       "sampled": 729,
       "unknown": 30
-    }
+    },
+    "publishedProjects": 134,
+    "activeYearFive": 447
   },
   "panels": [
     {
       "id": 1,
       "short": "Activity",
-      "title": "Activity by year from publication",
-      "caption": "Annual totals across 76 repositories (scope: paired). From year 1 to year 5, recorded commits went from 4,174 to 1,271 and issue replies from 3,612 to 1,714.",
+      "title": "Annual commits and issue replies from two starting dates",
+      "caption": "Each chart shows annual totals for the same repositories over five years. The scales differ. The two groups share 134 repositories. GitHub creation can reflect a move from another host, and publication can follow a software release by years.",
       "head": [
+        "Start",
         "Year",
         "Commits",
-        "Issue replies"
+        "Replies",
+        "Either event (repositories)"
       ],
       "rows": [
         [
+          "Creation",
           "1",
-          "4174",
-          "3612"
+          "68,574",
+          "7,525",
+          "650 / 714"
         ],
         [
+          "Creation",
           "2",
-          "3884",
-          "3227"
+          "44,298",
+          "11,040",
+          "594 / 714"
         ],
         [
+          "Creation",
           "3",
-          "3027",
-          "2760"
+          "28,373",
+          "11,591",
+          "557 / 714"
         ],
         [
+          "Creation",
           "4",
-          "1965",
-          "2266"
+          "21,991",
+          "11,069",
+          "504 / 714"
         ],
         [
+          "Creation",
           "5",
-          "1271",
-          "1714"
+          "17,250",
+          "9,791",
+          "447 / 714"
+        ],
+        [
+          "Publication",
+          "1",
+          "5,764",
+          "4,612",
+          "122 / 134"
+        ],
+        [
+          "Publication",
+          "2",
+          "4,607",
+          "3,916",
+          "110 / 134"
+        ],
+        [
+          "Publication",
+          "3",
+          "3,957",
+          "3,419",
+          "112 / 134"
+        ],
+        [
+          "Publication",
+          "4",
+          "3,280",
+          "2,878",
+          "93 / 134"
+        ],
+        [
+          "Publication",
+          "5",
+          "3,467",
+          "2,270",
+          "94 / 134"
+        ],
+        [
+          "Registry only",
+          "1",
+          "4,174",
+          "3,612",
+          "75 / 76"
+        ],
+        [
+          "Registry only",
+          "2",
+          "3,884",
+          "3,227",
+          "67 / 76"
+        ],
+        [
+          "Registry only",
+          "3",
+          "3,027",
+          "2,760",
+          "68 / 76"
+        ],
+        [
+          "Registry only",
+          "4",
+          "1,965",
+          "2,266",
+          "61 / 76"
+        ],
+        [
+          "Registry only",
+          "5",
+          "1,271",
+          "1,714",
+          "63 / 76"
         ]
       ],
-      "width": 2398,
-      "height": 982,
-      "results": "We could follow 76 repositories for five full years from the month of a linked publication. Together they recorded 4,174 commits in the first year and 1,271 in the fifth. Replies to issues changed from 3,612 to 1,714 over the same period.",
-      "methods": "The index paper is the earliest qualifying linked publication, which may differ from the first publication about the software. The repository had to exist at the start of the publication month. We counted commits by committer date for linked non-bot authors, and replies by project owners, members or collaborators other than the issue opener. Missing histories did not count as zero."
+      "width": 2878,
+      "height": 1648,
+      "results": "We followed 714 repositories from GitHub creation, including those without a linked publication. They recorded 68,574 commits in year one and 17,250 in year five. In year five, 447 recorded a commit or issue reply, including 72 that replied without a commit. The 134 repositories followed from a paper’s publication recorded 5,764 commits in year one and 3,467 in year five. In the publication group, the median fell from 15.5 to one commit per repository. Two repositories accounted for 1,920 of the 3,467 commits in year five.",
+      "methods": "Of 1,314 repositories, 1,284 were on GitHub and 729 were old enough to follow from the first full calendar month after creation. The 15 with issues disabled were excluded. We required 60 complete months of both event types through November 2026. The publication series starts in the Europe PMC publication month. We retained 76 repositories with registry-linked papers and added 58 of 58 links identified in an exploratory review of titles, abstracts and project citations. This was a selective search: a missing link leaves publication status unknown. The added links were reviewed by an AI assistant and may refer to later papers. For 75 repositories the month agreed with a second source (registry or Crossref). The CSV includes that subset and a separate analysis excluding forks. We counted commits by committer date for linked non-bot authors and issue replies by non-bot owners, members or collaborators other than the opener. We excluded pull requests from reply counts."
     },
     {
       "id": 2,

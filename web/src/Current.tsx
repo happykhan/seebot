@@ -176,13 +176,14 @@ export function Overview() {
       </header>
       <div className="panel current-spread">
         <section>
-          <h2>Maintenance after publication</h2>
+          <h2>Activity after repository creation</h2>
           <p>
-            Commit volume fell 70% from year one to year five. In year five, <strong>63 of 76 projects</strong>{' '}
-            still recorded a commit or issue reply.
+            In year five, <strong>{overview.activeYearFive} of {overview.projects} repositories</strong>{' '}
+            recorded a commit or project reply to an issue. This comparison includes software
+            with and without a linked paper.
           </p>
           <figure
-            aria-label="Total commits in each year after publication"
+            aria-label="Total commits in each year after GitHub repository creation"
             className="activity-columns"
           >
             {totals.map((n, i) => (
@@ -194,8 +195,9 @@ export function Overview() {
             ))}
           </figure>
           <p className="caption">
-            Total commits across the same 76 repositories with five complete years of commit
-            and issue reply histories, beginning in the publication month.
+            Total commits across the same {overview.projects} repositories, starting in the first
+            full month after GitHub creation. The separate publication analysis follows{' '}
+            {overview.publishedProjects} repositories.
           </p>
           <a href="#/study">Maintenance and handover study →</a>
         </section>
@@ -1333,9 +1335,14 @@ export function Methods() {
           Availability of evidence differs by check. The estimates apply to the assessed samples.
         </p>
         <p>
-          We counted activity through 22 December 2026, 17:25 UTC. The five-year analysis requires
-          a linked publication, a repository already present at the start of that month and complete
-          histories for both commits and replies. In the issue study we sampled up to 25 recent
+          We counted activity through 22 December 2026, 17:25 UTC. Each five-year comparison requires
+          60 complete months of both commits and issue replies. One starts in the month after
+          GitHub repository creation. The other starts in the month of a linked paper and requires
+          the repository to exist at the start of that month. The groups overlap. A repository
+          can predate its paper or move between hosts.
+        </p>
+        <p>
+          In the issue study we sampled up to 25 recent
           external user issues per repository opened from 1 January 2023 to 21 December 2025.
           We measured time to the first project reply and first closure separately, including
           issues that later reopened. Closure alone does not establish resolution.
