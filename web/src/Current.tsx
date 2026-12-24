@@ -235,7 +235,7 @@ export function Overview() {
         {[
           ['study', 'Maintenance', 'Follow repository activity, issue replies and handover guidance.'],
           ['usability', 'Usability', 'See how tools provide help, handle errors and document usage.'],
-          ['explore', 'Compare', 'Compare command responses across tools or focus on Python.'],
+          ['explore', 'Command checks', 'Compare command behaviour and help text across tools or focus on Python.'],
           ['software', 'Directory', 'Find a package, sort by downloads and inspect its records.'],
           ['methods', 'Methods', 'Check how we selected packages, ran tests and handled missing data.'],
           ['guidance', 'Checklist', 'Review your tool’s documentation, packaging and command behaviour.'],
@@ -318,7 +318,7 @@ export function Usability() {
             Six probes were affected by write restrictions in two installations. Three exceeded the
             time limit. All nine are excluded from the measured proportions.
           </p>
-          <a href="#/explore">Compare assessed tools →</a>
+          <a href="#/explore">Explore command checks →</a>
         </section>
     </StudyFigures>
   )
@@ -331,7 +331,7 @@ export function Explore() {
   return (
     <article className="panel current-explore">
       <div className="row">
-        <h1>Compare command checks</h1>
+        <h1>Command behaviour and help text</h1>
         <Copy />
       </div>
       <div className="tabs">

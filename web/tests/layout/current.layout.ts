@@ -20,7 +20,7 @@ test('Page labels keep existing links and identify the active page', async ({ pa
   await p.goto('./#/')
   const nav = p.getByRole('navigation', { name: 'Main' })
   for (const [slug, label] of [
-    ['study', 'Maintenance'], ['usability', 'Usability'], ['explore', 'Compare'],
+    ['study', 'Maintenance'], ['usability', 'Usability'], ['explore', 'Command checks'],
     ['software', 'Directory'], ['methods', 'Methods'], ['guidance', 'Checklist'], ['', 'Overview'],
   ]) {
     const link = nav.getByRole('link', { name: label, exact: true })
@@ -28,6 +28,7 @@ test('Page labels keep existing links and identify the active page', async ({ pa
     await link.click()
     await expect(link).toHaveAttribute('aria-current', 'page')
     await expect(p).toHaveTitle(`Seebot · ${label}`)
+    if (slug === 'explore') await expect(p.locator('main h1')).toHaveText('Command behaviour and help text')
   }
 })
 test('December release and download', async ({ page: p }) => {

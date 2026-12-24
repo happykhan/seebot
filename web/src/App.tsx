@@ -10,7 +10,7 @@ const routes = [
   ['overview', 'Overview'],
   ['study', 'Maintenance'],
   ['usability', 'Usability'],
-  ['explore', 'Compare'],
+  ['explore', 'Command checks'],
   ['software', 'Directory'],
   ['methods', 'Methods'],
   ['guidance', 'Checklist'],
