@@ -318,7 +318,7 @@ export function Explore() {
   return (
     <article className="panel current-explore">
       <div className="row">
-        <h1>Explore command checks</h1>
+        <h1>Compare command checks</h1>
         <Copy />
       </div>
       <div className="tabs">

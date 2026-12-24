@@ -38,11 +38,11 @@ const percent = (n: number, total: number) => `${((100 * n) / total).toFixed(1)}
 const years = [0, 1, 2, 3, 4]
 const yearLabels = years.map((y) => `Year ${y + 1}`)
 const topics = [
-  'After publication',
+  'Activity after publication',
   'Downloads',
-  'Issue replies',
+  'Replies and closures',
   'Handover',
-  'README statements',
+  'Maintenance statements',
   'Project records',
 ]
 const href = (i: number) => `#/study?section=${i + 1}`

@@ -6,7 +6,15 @@ import { Overview, Explore, Software, Methods, Usability } from './Current'
 import download from './verifiedCommands.json?url'
 import { Study } from './Study'
 
-const routes = ['Overview', 'Study', 'Usability', 'Explore', 'Software', 'Methods', 'Guidance']
+const routes = [
+  ['overview', 'Overview'],
+  ['study', 'Maintenance'],
+  ['usability', 'Usability'],
+  ['explore', 'Compare'],
+  ['software', 'Directory'],
+  ['methods', 'Methods'],
+  ['guidance', 'Checklist'],
+] as const
 function Reading({ guidance, children }: { guidance: boolean; children: React.ReactNode }) {
   const location = useLocation()
   const [titles, set] = useState<string[]>([])
@@ -36,6 +44,7 @@ export default function App() {
     ({ projects: 'software', about: 'guidance' } as Record<string, string>)[part] ??
     (part || 'overview')
   const [dark, toggle] = useState(document.documentElement.dataset.theme === 'dark')
+  const label = routes.find(([slug]) => slug === page)?.[1]
   useEffect(() => {
     const theme = dark ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
@@ -47,10 +56,10 @@ export default function App() {
   }, [dark])
   useLayoutEffect(() => {
     if (page !== 'software' || id) window.scrollTo(0, 0)
-    document.title = `Seebot · ${id ?? routes.find((r) => r.toLowerCase() === page) ?? 'Page not found'}`
-  }, [pathname, page, id])
+    document.title = `Seebot · ${id ?? label ?? 'Page not found'}`
+  }, [pathname, page, id, label])
   const invalid =
-    extra.length || (id && page !== 'software') || !routes.some((r) => r.toLowerCase() === page)
+    extra.length || (id && page !== 'software') || !label
   return (
     <>
       <header className="top">
@@ -59,11 +68,11 @@ export default function App() {
           Seebot
         </a>
         <nav aria-label="Main">
-          {routes.map((name, i) => (
+          {routes.map(([slug, name]) => (
             <a
-              key={name}
-              aria-current={name.toLowerCase() === page ? 'page' : undefined}
-              href={i ? '#/' + name.toLowerCase() : '#/'}
+              key={slug}
+              aria-current={slug === page ? 'page' : undefined}
+              href={slug === 'overview' ? '#/' : '#/' + slug}
             >
               {name}
             </a>

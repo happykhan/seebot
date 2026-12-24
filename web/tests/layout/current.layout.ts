@@ -16,6 +16,20 @@ async function check(p: Page, name: string) {
     await p.screenshot({ path: `${shots}/${name}-${p.viewportSize()?.width}.png`, fullPage: true })
   }
 }
+test('Page labels keep existing links and identify the active page', async ({ page: p }) => {
+  await p.goto('./#/')
+  const nav = p.getByRole('navigation', { name: 'Main' })
+  for (const [slug, label] of [
+    ['study', 'Maintenance'], ['usability', 'Usability'], ['explore', 'Compare'],
+    ['software', 'Directory'], ['methods', 'Methods'], ['guidance', 'Checklist'], ['', 'Overview'],
+  ]) {
+    const link = nav.getByRole('link', { name: label, exact: true })
+    await expect(link).toHaveAttribute('href', `#/${slug}`)
+    await link.click()
+    await expect(link).toHaveAttribute('aria-current', 'page')
+    await expect(p).toHaveTitle(`Seebot · ${label}`)
+  }
+})
 test('December release and download', async ({ page: p }) => {
   for (const retired of ['data/dataset.json', 'data/views', 'figures-6-12.pdf'])
     expect(existsSync('dist/' + retired)).toBe(false)
