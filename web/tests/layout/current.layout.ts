@@ -37,11 +37,11 @@ test('December release and download', async ({ page: p }) => {
   await expect(p.locator('main h2').first()).toHaveText('Maintenance after publication')
   await expect(p.locator('main')).not.toContainText('13,184')
   await expect(p.locator('.activity-columns strong')).toHaveText([
-    '2,177',
-    '1,690',
-    '1,088',
-    '667',
-    '509',
+    '4,174',
+    '3,884',
+    '3,027',
+    '1,965',
+    '1,271',
   ])
   await check(p, 'overview')
   const download = p.waitForEvent('download')
@@ -60,6 +60,10 @@ test('Catalogue selection and download coverage live together in Methods', async
 test('Help figures, drilldown, and project record', async ({ page: p }) => {
   await p.goto('./#/')
   await p.getByText(/Usability and Python study/).click()
+  await expect(p.locator('main')).toContainText('675 builds of 666 included packages')
+  await expect(p.locator('img[src*="scale/Figure-"]')).toHaveCount(7)
+  await p.getByText('Exit codes for 17 commands').click()
+  await expect(p.locator('#panel-9').locator('..').locator('tbody tr')).toHaveCount(17)
   await expect(p.locator('.current-plot a')).toHaveCount(18)
   await expect(p.getByText('6 / 68', { exact: true })).toHaveCount(1)
   await check(p, 'usability')
@@ -78,6 +82,11 @@ test('Stewardship figures and records', async ({ page: p }) => {
   await p.goto('./#/')
   await p.getByText(/Maintenance and handover study/).click()
   await expect(p.locator('.study section')).toHaveCount(6)
+  await expect(p.locator('.study img[src*="scale/Figure-"]')).toHaveCount(5)
+  await expect(p.locator('.study')).toContainText('76 repositories')
+  await expect(p.locator('.study')).toContainText('1,210 with download data')
+  await expect(p.locator('.study')).toContainText('410 repositories flagged for review')
+  await p.locator('.sample-detail > summary').nth(1).click()
   await expect(p.locator('.scatter .point')).toHaveCount(60)
   await expect(p.locator('.resources .stack-row')).toHaveCount(14)
   await expect(p.locator('.replies .stack-row').last()).toContainText('62.2%')

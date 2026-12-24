@@ -1,724 +1,835 @@
 [
- {
-  "id": 6,
-  "short": "Documentation",
-  "title": "Documentation and releases",
-  "caption": "Of 70 pilot repositories, 61 mentioned installation and 54 included usage or example markers. These searches cover root documents only.",
-  "head": [
-   "Indicator",
-   "Yes",
-   "Assessed"
-  ],
-  "rows": [
-   [
-    "README retrieved",
-    "70",
-    "70"
-   ],
-   [
-    "Root licence file",
-    "65",
-    "70"
-   ],
-   [
-    "Installation terms",
-    "61",
-    "70"
-   ],
-   [
-    "Published release tag in snapshot",
-    "59",
-    "69"
-   ],
-   [
-    "Usage or example markers",
-    "54",
-    "70"
-   ],
-   [
-    "Citation or DOI markers",
-    "42",
-    "70"
-   ],
-   [
-    "Documentation URL pattern",
-    "29",
-    "70"
-   ],
-   [
-    "Root changelog or history file",
-    "33",
-    "70"
-   ]
-  ],
-  "width": 1980,
-  "height": 1116
- },
- {
-  "id": 7,
-  "short": "Standard checks",
-  "title": "Standard switches and diagnostics",
-  "caption": "Five installations received both help switches. The 67 responses represent 62 installations. Numeric and unwritable-output checks remain unassessed.",
-  "head": [
-   "Indicator",
-   "Yes",
-   "Assessed"
-  ],
-  "rows": [
-   [
-    "--help returned help text",
-    "56",
-    "56"
-   ],
-   [
-    "-h returned help text",
-    "11",
-    "11"
-   ],
-   [
-    "--version printed the package version",
-    "45",
-    "47"
-   ],
-   [
-    "No arguments: printed a response",
-    "65",
-    "65"
-   ],
-   [
-    "Unknown option: nonzero exit",
-    "61",
-    "66"
-   ],
-   [
-    "Help switch: exit code 0",
-    "61",
-    "67"
-   ],
-   [
-    "Help switch: output on stdout only",
-    "49",
-    "67"
-   ],
-   [
-    "Unknown option: output on stderr only",
-    "53",
-    "66"
-   ],
-   [
-    "Unknown option: explicit help direction",
-    "30",
-    "66"
-   ],
-   [
-    "Installation terms",
-    "61",
-    "70"
-   ],
-   [
-    "Usage or example markers",
-    "54",
-    "70"
-   ],
-   [
-    "Both installation and usage markers",
-    "52",
-    "70"
-   ],
-   [
-    "Documentation URL pattern",
-    "29",
-    "70"
-   ],
-   [
-    "Citation or DOI markers",
-    "42",
-    "70"
-   ],
-   [
-    "Invalid numeric value: nonzero exit",
-    "—",
-    "0"
-   ],
-   [
-    "Missing file: nonzero exit",
-    "33",
-    "33"
-   ],
-   [
-    "Empty file: nonzero exit",
-    "24",
-    "32"
-   ],
-   [
-    "Unwritable output: nonzero exit",
-    "—",
-    "0"
-   ]
-  ],
-  "width": 1980,
-  "height": 1980
- },
- {
-  "id": 8,
-  "short": "Seemann",
-  "title": "Ten recommendations for command-line tools",
-  "caption": "All 65 interpretable bare invocations produced output. Rows 6–9 describe wording a reader could find. Implementation remains uncertain.",
-  "head": [
-   "Indicator",
-   "Yes",
-   "Assessed"
-  ],
-  "rows": [
-   [
-    "Any output on either stream",
-    "65",
-    "65"
-   ],
-   [
-    "Help keyword with either tested switch",
-    "62",
-    "62"
-   ],
-   [
-    "Package version string with either switch",
-    "47",
-    "50"
-   ],
-   [
-    "Unknown option: stderr only",
-    "53",
-    "66"
-   ],
-   [
-    "Unknown option: nonzero exit",
-    "61",
-    "66"
-   ],
-   [
-    "Help states a value constraint",
-    "4",
-    "68"
-   ],
-   [
-    "Resource directory override mentioned",
-    "3",
-    "68"
-   ],
-   [
-    "Help presents a subcommand interface",
-    "17",
-    "68"
-   ],
-   [
-    "Help describes a dependency check",
-    "1",
-    "68"
-   ],
-   [
-    "Named help command without java -jar",
-    "3",
-    "3"
-   ]
-  ],
-  "width": 1980,
-  "height": 1452
- },
- {
-  "id": 9,
-  "short": "File controls",
-  "title": "Responses to four file conditions",
-  "caption": "All 31 commands returned a nonzero exit for a missing file. For an empty file, 23 did so. An exit code alone cannot identify the cause.",
-  "head": [
-   "Package",
-   "Missing",
-   "Empty",
-   "Punctuation",
-   "JSON"
-  ],
-  "rows": [
-   [
-    "any2fasta",
-    "255",
-    "255",
-    "255",
-    "255"
-   ],
-   [
-    "augustus",
-    "1",
-    "1",
-    "1",
-    "0"
-   ],
-   [
-    "bcftools",
-    "255",
-    "255",
-    "255",
-    "255"
-   ],
-   [
-    "cutadapt",
-    "1",
-    "0",
-    "1",
-    "1"
-   ],
-   [
-    "cyvcf2",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "deeptools",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "dendropy",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "diamond",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "famsa",
-    "255",
-    "255",
-    "255",
-    "255"
-   ],
-   [
-    "fastp",
-    "255",
-    "0",
-    "0",
-    "0"
-   ],
-   [
-    "fasttree",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "foldseek",
-    "1",
-    "0",
-    "0",
-    "0"
-   ],
-   [
-    "genometools-genometools",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "igv-reports",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "itsxpress",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "minced",
-    "1",
-    "0",
-    "0",
-    "0"
-   ],
-   [
-    "mlst",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "muscle",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "pasta",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "primer3",
-    "255",
-    "253",
-    "252",
-    "252"
-   ],
-   [
-    "prodigal",
-    "5",
-    "9",
-    "9",
-    "9"
-   ],
-   [
-    "pyfaidx",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "pyrodigal",
-    "1",
-    "0",
-    "1",
-    "1"
-   ],
-   [
-    "samsift",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "samtools",
-    "1",
-    "1",
-    "1",
-    "1"
-   ],
-   [
-    "seqtk",
-    "1",
-    "0",
-    "0",
-    "0"
-   ],
-   [
-    "star",
-    "104",
-    "104",
-    "104",
-    "104"
-   ],
-   [
-    "stringtie",
-    "1",
-    "0",
-    "0",
-    "0"
-   ],
-   [
-    "trnascan-se",
-    "2",
-    "25",
-    "255",
-    "255"
-   ],
-   [
-    "vcftools",
-    "1",
-    "0",
-    "0",
-    "0"
-   ],
-   [
-    "yacrd",
-    "1",
-    "1",
-    "1",
-    "1"
-   ]
-  ],
-  "width": 1980,
-  "height": 1022
- },
- {
-  "id": 10,
-  "short": "Packaging",
-  "title": "Python packaging and versions",
-  "caption": "Among 21 projects, 18 declared dependencies. The installed interpreter and the repository declaration come from different records.",
-  "head": [
-   "Indicator",
-   "Yes",
-   "Assessed"
-  ],
-  "rows": [
-   [
-    "Literal project version",
-    "11",
-    "21"
-   ],
-   [
-    "Console script declaration",
-    "16",
-    "21"
-   ],
-   [
-    "Python version constraint",
-    "14",
-    "21"
-   ],
-   [
-    "Root pyproject.toml",
-    "11",
-    "21"
-   ],
-   [
-    "Explicit build backend",
-    "11",
-    "21"
-   ],
-   [
-    "Root requirements.txt",
-    "6",
-    "21"
-   ],
-   [
-    "Dependency declaration",
-    "18",
-    "21"
-   ],
-   [
-    "Optional dependency groups",
-    "7",
-    "21"
-   ],
-   [
-    "Dependency groups table",
-    "1",
-    "21"
-   ],
-   [
-    "Installed Python 3.8",
-    "1",
-    "21"
-   ],
-   [
-    "Installed Python 3.9",
-    "2",
-    "21"
-   ],
-   [
-    "Installed Python 3.12",
-    "5",
-    "21"
-   ],
-   [
-    "Installed Python 3.13",
-    "4",
-    "21"
-   ],
-   [
-    "Installed Python 3.14",
-    "9",
-    "21"
-   ],
-   [
-    "Help",
-    "21",
-    "21"
-   ],
-   [
-    "Unknown option",
-    "19",
-    "21"
-   ],
-   [
-    "No arguments",
-    "20",
-    "21"
-   ],
-   [
-    "Version",
-    "15",
-    "21"
-   ]
-  ],
-  "width": 1980,
-  "height": 1411
- },
- {
-  "id": 11,
-  "short": "Python practices",
-  "title": "Python tests and entry scripts",
-  "caption": "Fifteen projects defined test functions in the paths examined. We found 20 primary scripts or modules and left one unresolved.",
-  "head": [
-   "Indicator",
-   "Yes",
-   "Assessed",
-   "No",
-   "Unknown"
-  ],
-  "rows": [
-   [
-    "Constraint admits a Python 3.10–3.15 initial release",
-    "14",
-    "14",
-    "0",
-    "7"
-   ],
-   [
-    "Test function in a selected test path",
-    "15",
-    "21",
-    "6",
-    "0"
-   ],
-   [
-    "Actions matrix with multiple Python versions and pytest",
-    "5",
-    "21",
-    "16",
-    "0"
-   ],
-   [
-    "Import of logging in selected Python files",
-    "11",
-    "21",
-    "10",
-    "0"
-   ],
-   [
-    "Package __main__.py in selected source",
-    "5",
-    "21",
-    "16",
-    "0"
-   ],
-   [
-    "Absolute Python path in a shebang",
-    "0",
-    "21",
-    "21",
-    "0"
-   ],
-   [
-    "Direct CLI call at module level in the primary script",
-    "0",
-    "20",
-    "20",
-    "1"
-   ],
-   [
-    "Code invoking a package installer",
-    "2",
-    "21",
-    "19",
-    "0"
-   ]
-  ],
-  "width": 1980,
-  "height": 1377
- },
- {
-  "id": 12,
-  "short": "Coding criteria",
-  "title": "Python coding criteria",
-  "caption": "The checks cover 817 selected files across 21 projects. Each rule contributes its own result. Configuration alone cannot show whether a check ran.",
-  "head": [
-   "Indicator",
-   "Yes",
-   "Assessed"
-  ],
-  "rows": [
-   [
-    "No line-length findings at 100 characters",
-    "2",
-    "21"
-   ],
-   [
-    "No local variable naming violations flagged",
-    "3",
-    "21"
-   ],
-   [
-    "No import ordering or formatting issues flagged",
-    "2",
-    "21"
-   ],
-   [
-    "No multiple imports on one line flagged",
-    "15",
-    "21"
-   ],
-   [
-    "No missing module docstrings flagged",
-    "1",
-    "21"
-   ],
-   [
-    "No missing function docstrings flagged",
-    "2",
-    "21"
-   ],
-   [
-    "No missing class docstrings flagged",
-    "3",
-    "21"
-   ],
-   [
-    "No unused imports flagged",
-    "5",
-    "21"
-   ],
-   [
-    "No unused local variables flagged",
-    "8",
-    "21"
-   ],
-   [
-    "No bare except clauses flagged",
-    "10",
-    "21"
-   ],
-   [
-    "No mutable default arguments flagged",
-    "12",
-    "21"
-   ],
-   [
-    "Root linter file or pyproject tool table",
-    "4",
-    "21"
-   ],
-   [
-    "Pre-commit configuration file",
-    "3",
-    "21"
-   ],
-   [
-    "Named lint or format command in Actions",
-    "4",
-    "21"
-   ]
-  ],
-  "width": 1980,
-  "height": 1760
- }
+  {
+    "id": 6,
+    "short": "Documentation",
+    "title": "User documentation and release information",
+    "caption": "Documentation and releases in the repositories linked to Table S1. Dots show the percentage with each feature among repositories with assessable evidence. Counts give the numerator and denominator. README indicators describe wording, while licence and changelog checks describe filenames.",
+    "head": [
+      "Indicator",
+      "Yes",
+      "Assessed",
+      "No",
+      "Unassessed"
+    ],
+    "rows": [
+      [
+        "README retrieved",
+        "1314",
+        "1314",
+        "0",
+        "0"
+      ],
+      [
+        "Root licence file",
+        "1235",
+        "1284",
+        "49",
+        "30"
+      ],
+      [
+        "Installation terms",
+        "1235",
+        "1314",
+        "79",
+        "0"
+      ],
+      [
+        "Published release tag",
+        "1166",
+        "1284",
+        "118",
+        "30"
+      ],
+      [
+        "Usage or example markers",
+        "1242",
+        "1314",
+        "72",
+        "0"
+      ],
+      [
+        "Citation or DOI markers",
+        "778",
+        "1314",
+        "536",
+        "0"
+      ],
+      [
+        "Documentation URL pattern",
+        "412",
+        "1314",
+        "902",
+        "0"
+      ],
+      [
+        "Root changelog or history file",
+        "361",
+        "1284",
+        "923",
+        "30"
+      ]
+    ],
+    "width": 3300,
+    "height": 1935,
+    "results": "All 1,314 repositories had readable README files. Usage or example markers appeared in 1,242, installation terms in 1,235, citation markers in 778 and documentation URL patterns in 412. Of 1,284 repositories with assessable root listings, 1,235 had a licence file and 361 had a changelog or history file. A published release tag appeared in 1,166 of 1,284 assessable release snapshots. These screens leave the usability of instructions and links unresolved.",
+    "methods": "We linked all 1,319 included package names to retained repository identifiers and revisions. Three names lacked a pin and two pairs shared repositories, leaving 1,314 distinct repositories. We screened the pinned README for installation, usage, citation and documentation markers, checked root filenames, and identified published, tagged, non-draft releases through 22 December 2026. We excluded unavailable records separately for each check. Documentation contributed to eligibility, which may favour well-documented projects."
+  },
+  {
+    "id": 7,
+    "short": "Standard checks",
+    "title": "Command-line interface features and user guidance",
+    "caption": "Standard command invocations, diagnostics, repository guidance and file checks. Dots show the share of interpretable observations meeting the stated condition. Each switch has its own denominator. Help-stream rows count invocations, repository rows count distinct pinned repositories and the other assessed rows count builds. Unassessed rows have no interpretable trials.",
+    "head": [
+      "Indicator",
+      "Yes",
+      "Assessed",
+      "No",
+      "Unassessed"
+    ],
+    "rows": [
+      [
+        "--help returned help text",
+        "427",
+        "429",
+        "2",
+        "905"
+      ],
+      [
+        "-h returned help text",
+        "134",
+        "136",
+        "2",
+        "1198"
+      ],
+      [
+        "--version printed the package version",
+        "187",
+        "193",
+        "6",
+        "1141"
+      ],
+      [
+        "No arguments: printed a response",
+        "38",
+        "38",
+        "0",
+        "1296"
+      ],
+      [
+        "Unknown option: nonzero exit",
+        "533",
+        "558",
+        "25",
+        "776"
+      ],
+      [
+        "Help switch: exit code 0",
+        "560",
+        "565",
+        "5",
+        "40"
+      ],
+      [
+        "Help switch: output on stdout only",
+        "474",
+        "565",
+        "91",
+        "40"
+      ],
+      [
+        "Unknown option: output on stderr only",
+        "491",
+        "558",
+        "67",
+        "776"
+      ],
+      [
+        "Unknown option: explicit help direction",
+        "19",
+        "37",
+        "18",
+        "1297"
+      ],
+      [
+        "Installation terms",
+        "1235",
+        "1314",
+        "79",
+        "0"
+      ],
+      [
+        "Usage or example markers",
+        "1242",
+        "1314",
+        "72",
+        "0"
+      ],
+      [
+        "Both installation and usage markers",
+        "1178",
+        "1314",
+        "136",
+        "0"
+      ],
+      [
+        "Documentation URL pattern",
+        "412",
+        "1314",
+        "902",
+        "0"
+      ],
+      [
+        "Citation or DOI markers",
+        "778",
+        "1314",
+        "536",
+        "0"
+      ],
+      [
+        "Invalid numeric value: nonzero exit",
+        "—",
+        "0",
+        "—",
+        "1334"
+      ],
+      [
+        "Missing file: nonzero exit",
+        "18",
+        "18",
+        "0",
+        "1316"
+      ],
+      [
+        "Empty file: nonzero exit",
+        "13",
+        "17",
+        "4",
+        "1317"
+      ],
+      [
+        "Unwritable output: nonzero exit",
+        "—",
+        "0",
+        "—",
+        "1334"
+      ]
+    ],
+    "width": 3300,
+    "height": 3216,
+    "results": "Across 675 probed builds representing 666 names, help keywords appeared in 427 of 429 interpretable --help responses and 134 of 136 -h responses. Five builds contributed both spellings. Of 565 help invocations, 560 exited successfully and 474 used stdout alone. The package version appeared in 187 of 193 --version responses. An unknown option led to a nonzero exit in 533 of 558 builds; 491 used stderr alone. Of the 37 reviewed responses, 19 explicitly directed readers to help. Both installation and usage markers appeared in 1,178 of 1,314 repositories. Invalid numeric values and unwritable paths remained untested.",
+    "methods": "Among Table S1 names, we combined 38 pilot builds and 637 extension builds under identical command definitions. Nine names contributed different builds in both groups. We matched the package, artifact, executable and lock, retained the exact argument list, and counted interpretable responses. The unknown switch was --seebot-invalid-option. Explicit help directions required the original reader review. We measured the two README markers together on the same repository and evaluated each inert file scenario separately."
+  },
+  {
+    "id": 8,
+    "short": "Seemann",
+    "title": "Evidence for Seemann’s ten CLI recommendations",
+    "caption": "Reader observations for ten command-line recommendations, adapted from Seemann (GigaScience 2, 15, 2013; doi:10.1186/2047-217X-2-15; CC BY 2.0). Counts refer to builds with interpretable evidence for each row. Blue counts in rows 6–9 are exploratory wording proxies. They cannot establish behavioural compliance.",
+    "head": [
+      "Indicator",
+      "Yes",
+      "Assessed",
+      "No",
+      "Unassessed"
+    ],
+    "rows": [
+      [
+        "Any output on either stream",
+        "38",
+        "38",
+        "0",
+        "1296"
+      ],
+      [
+        "Help keyword with either tested switch",
+        "556",
+        "560",
+        "4",
+        "774"
+      ],
+      [
+        "Package version string with either switch",
+        "188",
+        "194",
+        "6",
+        "1140"
+      ],
+      [
+        "Unknown option: stderr only",
+        "491",
+        "558",
+        "67",
+        "776"
+      ],
+      [
+        "Unknown option: nonzero exit",
+        "533",
+        "558",
+        "25",
+        "776"
+      ],
+      [
+        "Help states a value constraint",
+        "7",
+        "562",
+        "555",
+        "772"
+      ],
+      [
+        "Resource directory override mentioned",
+        "8",
+        "561",
+        "553",
+        "773"
+      ],
+      [
+        "Help presents a subcommand interface",
+        "109",
+        "562",
+        "453",
+        "772"
+      ],
+      [
+        "Help describes a dependency check",
+        "3",
+        "562",
+        "559",
+        "772"
+      ],
+      [
+        "Named help command without java -jar",
+        "6",
+        "6",
+        "0",
+        "1328"
+      ]
+    ],
+    "width": 3300,
+    "height": 2361,
+    "results": "All 38 interpretable bare invocations produced output. Standard help returned a keyword on 556 of 560 builds, and version output contained the package version on 188 of 194. Of 562 original help responses, seven mentioned value constraints, 109 showed subcommand syntax and three described dependency checks. Eight of 561 assessable help and README records mentioned a resource override. All six interpretable Java help calls used a named launcher. Parameter enforcement, resource portability, PATH contents and startup checks remain unverified.",
+    "methods": "We counted any output from a dedicated bare invocation and counted each build once when either tested standard switch supplied a help keyword (-h or --help) or package version (-v or --version). We recorded stream use and exit status separately for unknown options. For rows 6–9 we used retained wording screens on original help responses, including nonstandard forms, adding README evidence for resource overrides. The Java check examined the command used to request help."
+  },
+  {
+    "id": 9,
+    "short": "File controls",
+    "title": "Command-line error handling by input scenario",
+    "caption": "Exit status for 17 commands with matched results across all four input scenarios. Each column identifies the same executable and build throughout. Teal indicates a nonzero exit; orange with a white dash indicates zero. The matrix describes exits only. A nonzero exit can occur before the program reads the input.",
+    "head": [
+      "Package",
+      "Missing",
+      "Empty",
+      "Punctuation",
+      "JSON"
+    ],
+    "rows": [
+      [
+        "bcftools",
+        "255",
+        "255",
+        "255",
+        "255"
+      ],
+      [
+        "cyvcf2",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "deeptools",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "genometools-genometools",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "itsxpress",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "mlst",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "primer3",
+        "255",
+        "253",
+        "252",
+        "252"
+      ],
+      [
+        "prodigal",
+        "5",
+        "9",
+        "9",
+        "9"
+      ],
+      [
+        "samsift",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "samtools",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "trnascan-se",
+        "2",
+        "25",
+        "255",
+        "255"
+      ],
+      [
+        "yacrd",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "augustus",
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "cutadapt",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "fastp",
+        "255",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "seqtk",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "vcftools",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "width": 3300,
+    "height": 2052,
+    "results": "The 17 eligible commands supplied 68 matched observations. All 17 exited nonzero for a missing file, 13 for a zero-byte file, 14 for malformed text and 13 for the wrong format. Eight observations across two commands contained tracebacks. The available evidence does not verify input-specific rejection or diagnostic adequacy for every cell.",
+    "methods": "We intersected Table S1 with the original four-scenario pilot controls and required a matched observation for a missing file, a zero-byte file, malformed text and a file in the wrong format. Of 31 commands with complete sets, 14 fell outside the included names. The extension supplied no eligible file trials. MetaPhlAn supplied only the missing-file observation and contributes to that row of Figure 7. We grouped columns by exit pattern, kept each build fixed across rows and retained diagnostic cues and traceback markers separately."
+  },
+  {
+    "id": 10,
+    "short": "Packaging",
+    "title": "Python packaging, interpreter versions and diagnostic coverage",
+    "caption": "Packaging and dependency declarations in 650 Python-leading repositories (A, C), installed interpreter series (B) and original diagnostic coverage (D). Repository rows use assessable pins, interpreter bars count installations with a recorded Python version, and diagnostic rows cover all 414 linked installations. Other includes unattempted, failed and inconclusive observations.",
+    "head": [
+      "Indicator",
+      "Yes",
+      "Assessed",
+      "No",
+      "Unassessed"
+    ],
+    "rows": [
+      [
+        "Literal project version",
+        "202",
+        "413",
+        "211",
+        "237"
+      ],
+      [
+        "Console script declaration",
+        "283",
+        "422",
+        "139",
+        "228"
+      ],
+      [
+        "Python version constraint",
+        "267",
+        "423",
+        "156",
+        "227"
+      ],
+      [
+        "Root pyproject.toml",
+        "312",
+        "650",
+        "338",
+        "0"
+      ],
+      [
+        "Explicit build backend",
+        "300",
+        "650",
+        "350",
+        "0"
+      ],
+      [
+        "Root requirements.txt",
+        "112",
+        "650",
+        "538",
+        "0"
+      ],
+      [
+        "Dependency declaration",
+        "264",
+        "427",
+        "163",
+        "223"
+      ],
+      [
+        "Optional dependency groups",
+        "141",
+        "404",
+        "263",
+        "246"
+      ],
+      [
+        "Dependency groups table",
+        "19",
+        "650",
+        "631",
+        "0"
+      ],
+      [
+        "Installed Python 2.7",
+        "10",
+        "413",
+        "403",
+        "1"
+      ],
+      [
+        "Installed Python 3.5",
+        "1",
+        "413",
+        "412",
+        "1"
+      ],
+      [
+        "Installed Python 3.6",
+        "9",
+        "413",
+        "404",
+        "1"
+      ],
+      [
+        "Installed Python 3.7",
+        "4",
+        "413",
+        "409",
+        "1"
+      ],
+      [
+        "Installed Python 3.8",
+        "9",
+        "413",
+        "404",
+        "1"
+      ],
+      [
+        "Installed Python 3.9",
+        "9",
+        "413",
+        "404",
+        "1"
+      ],
+      [
+        "Installed Python 3.10",
+        "22",
+        "413",
+        "391",
+        "1"
+      ],
+      [
+        "Installed Python 3.11",
+        "29",
+        "413",
+        "384",
+        "1"
+      ],
+      [
+        "Installed Python 3.12",
+        "51",
+        "413",
+        "362",
+        "1"
+      ],
+      [
+        "Installed Python 3.13",
+        "165",
+        "413",
+        "248",
+        "1"
+      ],
+      [
+        "Installed Python 3.14",
+        "19",
+        "413",
+        "394",
+        "1"
+      ],
+      [
+        "Installed Python 3.15",
+        "85",
+        "413",
+        "328",
+        "1"
+      ],
+      [
+        "Help",
+        "298",
+        "414",
+        "116",
+        "0"
+      ],
+      [
+        "Unknown option",
+        "295",
+        "414",
+        "119",
+        "0"
+      ],
+      [
+        "No arguments",
+        "12",
+        "414",
+        "402",
+        "0"
+      ],
+      [
+        "Version",
+        "86",
+        "414",
+        "328",
+        "0"
+      ]
+    ],
+    "width": 3300,
+    "height": 2469,
+    "results": "Of 650 repositories, 312 had a root pyproject.toml and 300 declared a build backend. A literal version was identifiable in 202 of 413 assessable repositories, console scripts in 283 of 422 and dependency declarations in 264 of 427. Of 413 inventories with Python records, 165 listed Python 3.13, the most frequent series. One installation lacked a Python record. Across 414 installations, 298 had interpretable help output, 295 an unknown-option response, 86 a version response and 12 a bare-command response. These counts describe coverage; inventories do not identify which interpreter a launcher selected.",
+    "methods": "We classified repositories by the host’s primary language and used their Table S1 source pins. We combined retained manifest and setup observations, allowing a positive witness but requiring adequate file coverage for a negative. We linked 414 installations across 410 names by package and artifact, kept different builds separate and read Python versions from installed inventories. We counted interpretable original responses to each diagnostic scenario, including 52 inventory-only installations in the coverage denominator. The installed release can differ from the repository revision."
+  },
+  {
+    "id": 11,
+    "short": "Python practices",
+    "title": "Python repository conventions and source indicators",
+    "caption": "Counts of Python-leading repositories with, without or lacking evidence for each stated indicator. Each row totals 650 current pins. Panel B asks whether a specified pattern was absent from assessed files. Unknown includes unexamined files, unresolved targets, missing specifications and a workflow parsing error.",
+    "head": [
+      "Indicator",
+      "Yes",
+      "Assessed",
+      "No",
+      "Unassessed"
+    ],
+    "rows": [
+      [
+        "Constraint admits a Python 3.10–3.15 initial release",
+        "267",
+        "267",
+        "0",
+        "383"
+      ],
+      [
+        "Test function in a selected test path",
+        "58",
+        "93",
+        "35",
+        "557"
+      ],
+      [
+        "Actions matrix with multiple Python versions and pytest",
+        "88",
+        "649",
+        "561",
+        "1"
+      ],
+      [
+        "Import of logging in selected Python files",
+        "4",
+        "10",
+        "6",
+        "640"
+      ],
+      [
+        "Package __main__.py in selected source",
+        "23",
+        "93",
+        "70",
+        "557"
+      ],
+      [
+        "No absolute Python path detected in shebangs",
+        "10",
+        "10",
+        "0",
+        "640"
+      ],
+      [
+        "No direct module-level CLI call in the primary script",
+        "10",
+        "11",
+        "1",
+        "639"
+      ],
+      [
+        "No package installer invocation detected",
+        "10",
+        "10",
+        "0",
+        "640"
+      ]
+    ],
+    "width": 3300,
+    "height": 2286,
+    "results": "All 267 interpretable constraints admitted at least one target release. Selected test paths contained a qualifying function in 58 of 93 repositories, and 23 of 93 had a package __main__.py. Among 649 interpretable workflow screens, 88 combined a Python matrix with pytest. Four of ten source reviews found a logging import. Ten of 11 primary scripts lacked a direct module-level CLI call. No absolute Python shebang or installer invocation was recorded in the ten assessable repositories for each check. These small subsets cannot establish population-wide source practices.",
+    "methods": "We tested whether declared constraints admitted at least one initial Python release from 3.10 through 3.15. The test screen required a function beginning with test in selected test paths. A workflow match required a literal multi-version Python matrix and a recognized pytest command in the same job. We used selected source inventories and retained source reviews for logging, package entry files, shebangs, direct module-level CLI calls and installer invocations. For the three avoidance checks we reversed the event counts only for assessed files."
+  },
+  {
+    "id": 12,
+    "short": "Coding criteria",
+    "title": "Python projects meeting each coding criterion",
+    "caption": "Proportion of assessable Python projects meeting each coding criterion. Panels A–C require zero findings for the specified rule in selected files. Panel D records configuration or a named workflow command. Each bar reports its own denominator and percentage; no combined score was calculated.",
+    "head": [
+      "Indicator",
+      "Yes",
+      "Assessed",
+      "No",
+      "Unassessed"
+    ],
+    "rows": [
+      [
+        "No line-length findings at 100 characters",
+        "5",
+        "88",
+        "83",
+        "562"
+      ],
+      [
+        "No local variable naming violations flagged",
+        "2",
+        "10",
+        "8",
+        "640"
+      ],
+      [
+        "No import ordering or formatting issues flagged",
+        "7",
+        "88",
+        "81",
+        "562"
+      ],
+      [
+        "No multiple imports on one line flagged",
+        "8",
+        "10",
+        "2",
+        "640"
+      ],
+      [
+        "No missing module docstrings flagged",
+        "0",
+        "10",
+        "10",
+        "640"
+      ],
+      [
+        "No missing function docstrings flagged",
+        "1",
+        "10",
+        "9",
+        "640"
+      ],
+      [
+        "No missing class docstrings flagged",
+        "1",
+        "10",
+        "9",
+        "640"
+      ],
+      [
+        "No unused imports flagged",
+        "30",
+        "88",
+        "58",
+        "562"
+      ],
+      [
+        "No unused local variables flagged",
+        "5",
+        "10",
+        "5",
+        "640"
+      ],
+      [
+        "No bare except clauses flagged",
+        "5",
+        "10",
+        "5",
+        "640"
+      ],
+      [
+        "No mutable default arguments flagged",
+        "7",
+        "10",
+        "3",
+        "640"
+      ],
+      [
+        "Root linter file or pyproject tool table",
+        "92",
+        "650",
+        "558",
+        "0"
+      ],
+      [
+        "Pre-commit configuration file",
+        "53",
+        "650",
+        "597",
+        "0"
+      ],
+      [
+        "Named lint or format command in Actions",
+        "85",
+        "649",
+        "564",
+        "1"
+      ]
+    ],
+    "width": 3300,
+    "height": 2946,
+    "results": "Among 88 fully assessed projects, five had no line-length findings at 100 characters, seven had no import-order or formatting findings and 30 had no unused-import findings. Among ten projects with the additional checks, none was free of missing module docstring findings. Linter configuration appeared in 92 of 650 repositories and pre-commit configuration in 53. Of 649 assessable workflow records, 85 contained a recognized lint or format command. A rule can produce zero findings when the relevant construct is absent; configuration alone cannot establish enforcement.",
+    "methods": "We reused existing Ruff 0.15.21 and Pylint 3.3.8 results for matching source pins, file scopes and rule definitions. For E501, I001 and F401 we combined ten current pilot pins, 74 original recovery projects and four later projects, consolidating the module and script scopes for CheckM. We excluded four untestable scopes and one error. Eight further code rules had matching evidence on ten current pins. We separately assessed linter configuration, pre-commit files and named workflow steps. No linter or project was rerun."
+  }
 ]

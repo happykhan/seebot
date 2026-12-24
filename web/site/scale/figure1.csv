@@ -1,0 +1,6 @@
+scope,year,repositories,commits,commitsMedian,commitsParticipating,replies,repliesMedian,repliesParticipating,commitMonths,commitMonthsMedian,commitMonthsParticipating,replyMonths,replyMonthsMedian,replyMonthsParticipating,activeMonths,activeMonthsMedian,activeMonthsParticipating
+paired,1,76,4174,23.5,69,3612,14.0,61,460,6.0,69,431,5.0,61,582,8.0,75
+paired,2,76,3884,14.0,63,3227,16.0,60,368,4.0,63,430,6.0,60,535,8.0,67
+paired,3,76,3027,11.0,63,2760,10.5,59,328,3.5,63,351,3.5,59,473,6.0,68
+paired,4,76,1965,3.5,51,2266,5.0,50,241,2.0,51,296,2.0,50,383,4.0,61
+paired,5,76,1271,3.0,50,1714,5.5,53,203,2.0,50,274,2.0,53,340,3.0,63

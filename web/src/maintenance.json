@@ -1,0 +1,291 @@
+{
+  "overview": {
+    "totals": [
+      4174,
+      3884,
+      3027,
+      1965,
+      1271
+    ],
+    "projects": 76,
+    "issues": 7902,
+    "received": 4741,
+    "replyProjects": 729,
+    "closed": 4473,
+    "replies": [
+      3612,
+      3227,
+      2760,
+      2266,
+      1714
+    ],
+    "states": {
+      "neither": 2126,
+      "replyOnly": 1303,
+      "closureOnly": 1035,
+      "both": 3438,
+      "unknown": 0
+    },
+    "coverage": {
+      "no eligible": 555,
+      "sampled": 729,
+      "unknown": 30
+    }
+  },
+  "panels": [
+    {
+      "id": 1,
+      "short": "Activity",
+      "title": "Activity by year from publication",
+      "caption": "Annual totals across 76 repositories (scope: paired). From year 1 to year 5, recorded commits went from 4,174 to 1,271 and issue replies from 3,612 to 1,714.",
+      "head": [
+        "Year",
+        "Commits",
+        "Issue replies"
+      ],
+      "rows": [
+        [
+          "1",
+          "4174",
+          "3612"
+        ],
+        [
+          "2",
+          "3884",
+          "3227"
+        ],
+        [
+          "3",
+          "3027",
+          "2760"
+        ],
+        [
+          "4",
+          "1965",
+          "2266"
+        ],
+        [
+          "5",
+          "1271",
+          "1714"
+        ]
+      ],
+      "width": 2398,
+      "height": 982,
+      "results": "We could follow 76 repositories for five full years from the month of a linked publication. Together they recorded 4,174 commits in the first year and 1,271 in the fifth. Replies to issues changed from 3,612 to 1,714 over the same period.",
+      "methods": "The index paper is the earliest qualifying linked publication, which may differ from the first publication about the software. The repository had to exist at the start of the publication month. We counted commits by committer date for linked non-bot authors, and replies by project owners, members or collaborators other than the issue opener. Missing histories did not count as zero."
+    },
+    {
+      "id": 2,
+      "short": "Downloads",
+      "title": "Recorded downloads and observed activity",
+      "caption": "Each point represents one repository (1,210 shown). Triangles indicate truncated activity searches (795 shown); the full history was not searched. 247 of 1,210 repositories have missing download months. Recorded downloads do not measure unique users.",
+      "head": [
+        "Search window",
+        "Repositories",
+        "Plotted",
+        "Missing download months (repositories)"
+      ],
+      "rows": [
+        [
+          "Exhausted",
+          "415",
+          "415",
+          "125"
+        ],
+        [
+          "Truncated",
+          "795",
+          "795",
+          "122"
+        ]
+      ],
+      "width": 2407,
+      "height": 1375,
+      "results": "We found a qualifying activity date for 1,274 of 1,284 GitHub repositories. Of the 1,210 with download data, 379 had no observed qualifying event in the preceding two years. Their packages accounted for 1,244,647 of 22,199,945 recorded downloads. Searches were truncated for 199 of these 379 repositories.",
+      "methods": "We used the latest observed non-bot commit by author date, merge, associated issue or pull request reply, or associated review. We examined up to 100 commits and 25 recently updated issues and pull requests each, with up to 15 comments or reviews per connection. We excluded releases. A search limit can make activity appear older than it was. This measure differs from the default-branch commit dates used for the full catalogue."
+    },
+    {
+      "id": 3,
+      "short": "Issues",
+      "title": "Replies and closures over time",
+      "caption": "Outcomes at each deadline for 7,902 sampled issues across 729 repositories. By 365 days, 3,438 had both a reply and a closure, 2,126 had neither and 0 had unknown outcomes. Closure does not establish resolution.",
+      "head": [
+        "Deadline",
+        "Neither",
+        "Reply only",
+        "Both",
+        "Closure only",
+        "Unknown"
+      ],
+      "rows": [
+        [
+          "7 days",
+          "3574",
+          "2164",
+          "1581",
+          "583",
+          "0"
+        ],
+        [
+          "30 days",
+          "2944",
+          "1973",
+          "2245",
+          "740",
+          "0"
+        ],
+        [
+          "90 days",
+          "2530",
+          "1711",
+          "2768",
+          "893",
+          "0"
+        ],
+        [
+          "180 days",
+          "2311",
+          "1520",
+          "3103",
+          "968",
+          "0"
+        ],
+        [
+          "365 days",
+          "2126",
+          "1303",
+          "3438",
+          "1035",
+          "0"
+        ]
+      ],
+      "width": 2230,
+      "height": 1195,
+      "results": "Within one year, 4,741 of 7,902 issues received a project reply and 4,473 closed. A reply without closure occurred for 1,303 issues and closure without a recorded project reply for 1,035.",
+      "methods": "We sampled up to 25 external user issues per repository, newest first, from 1 January 2023 to 21 December 2025. We examined up to 300 issues per repository. The first closure counted even if an issue reopened. We found eligible issues for 729 repositories and none for 555. Eligibility was unknown for 30."
+    },
+    {
+      "id": 4,
+      "short": "Markers",
+      "title": "Automated text markers for maintenance tasks",
+      "caption": "Automated text markers across 1,314 repositories. Strong and weak refer to text matches. Unknown indicates insufficient evidence. The search does not verify that a build or test works.",
+      "head": [
+        "Indicator",
+        "Strong",
+        "Weak",
+        "No marker",
+        "Unknown"
+      ],
+      "rows": [
+        [
+          "Source build",
+          "682",
+          "97",
+          "39",
+          "496"
+        ],
+        [
+          "Test command",
+          "236",
+          "27",
+          "133",
+          "918"
+        ],
+        [
+          "Tests",
+          "105",
+          "40",
+          "47",
+          "1122"
+        ],
+        [
+          "Contribution guide",
+          "95",
+          "14",
+          "150",
+          "1055"
+        ],
+        [
+          "Release instructions",
+          "33",
+          "0",
+          "163",
+          "1118"
+        ]
+      ],
+      "width": 2482,
+      "height": 1132,
+      "results": "In the 1,314 repositories, 779 had wording about building or installing the software locally, 263 mentioned a test command or runner and 33 had a release marker. The search for release guidance was incomplete for 1,118 repositories, so we cannot estimate how often projects provided that guidance across the whole set.",
+      "methods": "We searched the pinned README for every repository, additional documents where available and 197 complete source archives. Strong and weak matches distinguish specific phrases from more general terms. The searches did not establish that a command worked. A negative result required sufficient coverage of the relevant files."
+    },
+    {
+      "id": 5,
+      "short": "Statements",
+      "title": "Maintenance statements and observed activity",
+      "caption": "Statement categories by review status and activity recency (1,314 repositories). Cells show counts; shading uses log(1 + count). Review status appears before the category. Unknown categories do not establish the absence of a statement.",
+      "head": [
+        "Review status",
+        "Statement category",
+        "Within 2 years",
+        "Older",
+        "Unknown"
+      ],
+      "rows": [
+        [
+          "AI contextual review",
+          "conditional maintenance",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "AI contextual review",
+          "continued maintenance",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "AI contextual review",
+          "explicit end decision",
+          "2",
+          "1",
+          "0"
+        ],
+        [
+          "AI contextual review",
+          "old copy frozen",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "AI contextual review",
+          "restricted maintenance",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "AI contextual review",
+          "unestablished",
+          "304",
+          "91",
+          "6"
+        ],
+        [
+          "no search hit",
+          "statement unknown",
+          "586",
+          "286",
+          "32"
+        ]
+      ],
+      "width": 2176,
+      "height": 1086,
+      "results": "Of 410 repositories flagged for review, 59 had a relevant statement about maintenance, support or project status. One offered continued fixes and support, two offered maintenance as time allowed and one limited its scope. Three announced an end to maintenance or updates and two froze an old repository after moving. For 401 reviewed repositories the future policy remained unclear. Another 904 had no search hit.",
+      "methods": "An AI-assisted contextual review examined 1,425 matched lines in 729 documents. The classifications are provisional and have not been independently validated by people. We distinguished statements about the project itself from references to a dependency, feature or predecessor. Activity covers the two years to 22 December 2026. We could not date the statements or establish whether an event followed a statement."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+review,category,repositories,within2Years,olderObserved,unknown
+AI contextual review,conditional maintenance,2,1,1,0
+AI contextual review,continued maintenance,1,1,0,0
+AI contextual review,explicit end decision,3,2,1,0
+AI contextual review,old copy frozen,2,0,0,2
+AI contextual review,restricted maintenance,1,1,0,0
+AI contextual review,unestablished,401,304,91,6
+no search hit,statement unknown,904,586,286,32

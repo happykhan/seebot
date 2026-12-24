@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { InclusionTable } from './InclusionTable'
 import { StudyFigures } from './StudyFigures'
+import { overview } from './Maintenance'
 import records from './verifiedCommands.json'
 import launchers from './launchers.json'
 import census from './censusSummary.json'
@@ -147,8 +148,7 @@ function Plot({
 }
 
 export function Overview() {
-  const years = study.projects.flatMap((p) => (p.years ? [p.years] : []))
-  const totals = [0, 1, 2, 3, 4].map((i) => years.reduce((n, p) => n + p[i].commits, 0))
+  const totals = overview.totals
   const [query, set] = useState('')
   return (
     <div className="current-home">
@@ -178,7 +178,7 @@ export function Overview() {
         <section>
           <h2>Maintenance after publication</h2>
           <p>
-            Commit volume fell 77% over five years. In year five, <strong>28 of 37 projects</strong>{' '}
+            Commit volume fell 70% from year one to year five. In year five, <strong>63 of 76 projects</strong>{' '}
             still recorded a commit or issue reply.
           </p>
           <figure
@@ -194,24 +194,36 @@ export function Overview() {
             ))}
           </figure>
           <p className="caption">
-            Total commits across the same 37 projects with five years of follow-up, drawn from 60
-            repositories.
+            Total commits across the same 76 repositories with five complete years of commit
+            and issue reply histories, beginning in the publication month.
           </p>
           <a href="#/study">Maintenance and handover study →</a>
         </section>
         <section>
-          <h2>Information in terminal help</h2>
+          <h2>Command-line responses</h2>
           <p>
-            Of 68 interpretable help outputs, <strong>57 had a usage or synopsis heading</strong>{' '}
-            and six contained an example heading.
+            Of 555 builds with both responses, <strong>526 returned zero for help and a nonzero
+            status for an unknown option</strong>.
           </p>
-          <Plot
-            title="Help text markers"
-            rows={[help[0], help[3], help[1], help[4], help[5], help[2]]}
-          />
+          <figure className="current-plot" aria-label="Command-line checks">
+            {([
+              ['Help text with --help', 427, 429],
+              ['Help text with -h', 134, 136],
+              ['Help exited zero', 560, 565],
+              ['Help on stdout only', 474, 565],
+              ['Version text', 187, 193],
+              ['Unknown option: nonzero exit', 533, 558],
+            ] as const).map(([label,n,total]) => (
+              <a key={label} href="#/usability?section=7">
+                <span>{label}</span>
+                <i aria-hidden="true"><b style={{width:`${100*n/total}%`}} /></i>
+                <strong>{n} / {total}</strong>
+              </a>
+            ))}
+          </figure>
           <p className="caption">
-            The command study covers 70 tools. Two help responses were affected by the read-only
-            installation.
+            We tested 675 builds of 666 included packages. Each row counts interpretable
+            responses to that check. Some builds supplied both help switches.
           </p>
           <a href="#/usability">Usability and Python study →</a>
         </section>
@@ -219,15 +231,15 @@ export function Overview() {
       <section className="current-index">
         <div>
           <h2>Explore the evidence</h2>
-          <p>Two repositories appear in both studies. Each analysis reports its own denominator.</p>
+          <p>Each analysis reports the packages, repositories or builds with usable evidence.</p>
         </div>
         <div>
           <a href="#/study?section=3">Issue replies and closures</a>
-          <p>291 of 650 issues received a qualifying reply within a year.</p>
+          <p>{overview.received.toLocaleString('en-GB')} of {overview.issues.toLocaleString('en-GB')} issues received a qualifying reply within a year.</p>
         </div>
         <div>
-          <a href="#/usability?section=3">Python diagnostics</a>
-          <p>Review warning and traceback checks for 21 Python projects.</p>
+          <a href="#/usability?section=11">Python practices</a>
+          <p>Explore test and packaging evidence across 650 Python repositories.</p>
         </div>
         <div>
           <a href="#/guidance">Maintainer checklist</a>
@@ -1215,6 +1227,15 @@ export function Methods() {
       <div className="method-section">
         <h2>Dated evidence release</h2>
         <p>
+          <a href="./scale/maintenance.zip" download>Download the evidence for Figures 1–5 (ZIP)</a>.
+          Extract the files and run <code>python3 verify.py</code> to check the maintenance results.
+        </p>
+        <p>
+          <a href="./scale/usability.zip" download>Download the evidence for Figures 6–12 (ZIP)</a>.
+          Extract the files and run <code>python3 verify.py</code> to check the 87 criteria,
+          paired responses and matched file controls.
+        </p>
+        <p>
           Release <code>{census.release}</code>. The channel snapshot and maintenance cutoff are 22
           December 2026 at 17:25:24 UTC. Repository documents and installed interfaces were assessed
           on 23–24 December.
@@ -1306,9 +1327,18 @@ export function Methods() {
       <div className="method-section">
         <h2>Study populations</h2>
         <p>
-          The stewardship pilot follows 60 repositories through 22 December 2026. The command study
-          covers 70 tools on 23 December, including 21 primarily Python projects. Two repositories
-          appear in both samples. Neither sample estimates prevalence across Bioconda.
+          Of 1,319 included packages, 1,316 linked to 1,314 distinct repositories. We counted
+          each repository once for documentation and maintenance. The command analyses cover
+          675 tested builds of 666 included packages. Nine packages contributed two builds.
+          Availability of evidence differs by check. The estimates apply to the assessed samples.
+        </p>
+        <p>
+          We counted activity through 22 December 2026, 17:25 UTC. The five-year analysis requires
+          a linked publication, a repository already present at the start of that month and complete
+          histories for both commits and replies. In the issue study we sampled up to 25 recent
+          external user issues per repository opened from 1 January 2023 to 21 December 2025.
+          We measured time to the first project reply and first closure separately, including
+          issues that later reopened. Closure alone does not establish resolution.
         </p>
         <a href="#/study">Stewardship definitions and project records</a>
       </div>
@@ -1322,14 +1352,16 @@ export function Methods() {
         </p>
         <p>
           We used the documented help and available version invocations, a common unknown option and
-          eligible invocations without arguments. Six probes encountered read-only installation
-          paths and three timed out. These nine results are unassessed.
+          eligible invocations without arguments. Timeouts, installation restrictions and errors
+          in the measurement process are kept separate from interpretable responses. A successful
+          exit status cannot establish scientific correctness.
         </p>
       </div>
       <div className="method-section">
         <h2>Changes and corrections</h2>
-        <p>24 December 2026: Table S1 documents package selection. The usability analysis covers
-          70 pilot and 639 additional installations. Support routes require explicit directions
+        <p>24 December 2026: Table S1 documents package selection. The directory retains all
+          709 tested builds across 700 names, including those outside the genomic set.
+          Support routes require explicit directions
           for questions, feedback or bug reports.</p>
         <p>
           23 December 2026: the directory now includes the fixed candidate set and a separate

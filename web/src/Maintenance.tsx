@@ -1,0 +1,45 @@
+import data from './maintenance.json'
+import './figures.css'
+
+export const overview = data.overview
+
+export function MaintenancePanel({ index }: { index: number }) {
+  const p = data.panels[index]
+  if (!p) return (
+    <>
+      <p>
+        <a href="#/software?cohort=eligible">Browse all 1,319 included packages</a> or
+        download the repository records for the maintenance analyses.
+      </p>
+      <p>
+        <a href="./scale/repositories.csv" download>Repository coverage (CSV)</a><br/>
+        <a href="./scale/figure2.csv" download>Activity and download observations (CSV)</a><br/>
+        <a href="./scale/issue-coverage.csv" download>Issue sampling by repository (CSV)</a><br/>
+        <a href="./scale/maintenance.zip" download>All maintenance tables and verification code (ZIP)</a>
+      </p>
+    </>
+  )
+  return (
+    <>
+      <p>{p.results}</p>
+      <a href={`./scale/Figure-${p.id}.svg`} aria-label={`Open Figure ${p.id} at full size`}>
+        <img src={`./scale/Figure-${p.id}.svg`} width={p.width} height={p.height} alt={p.title} loading="lazy" />
+      </a>
+      <p className="caption">{p.caption}</p>
+      <details>
+        <summary>Data and definitions</summary>
+        <p>{p.methods}</p>
+        <div className="study-scroll" tabIndex={0} role="region" aria-label={p.title}>
+          <table>
+            <thead><tr>{p.head.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+            <tbody>{p.rows.map(([label,...cells],i) => <tr key={i}>
+              <th scope="row">{label}</th>
+              {cells.map((cell,j) => <td key={j}>{cell}</td>)}
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <a href={`./scale/figure${p.id}.csv`} download>Download Figure {p.id} data (CSV)</a>
+      </details>
+    </>
+  )
+}

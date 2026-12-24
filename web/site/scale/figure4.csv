@@ -1,0 +1,20 @@
+series,indicator,state,repositories,total
+marker,build,no marker,39,1314
+marker,build,strong,682,1314
+marker,build,unknown,496,1314
+marker,build,weak,97,1314
+marker,test_command,no marker,133,1314
+marker,test_command,strong,236,1314
+marker,test_command,unknown,918,1314
+marker,test_command,weak,27,1314
+marker,tests,no marker,47,1314
+marker,tests,strong,105,1314
+marker,tests,unknown,1122,1314
+marker,tests,weak,40,1314
+marker,contributing,no marker,150,1314
+marker,contributing,strong,95,1314
+marker,contributing,unknown,1055,1314
+marker,contributing,weak,14,1314
+marker,release,no marker,163,1314
+marker,release,strong,33,1314
+marker,release,unknown,1118,1314

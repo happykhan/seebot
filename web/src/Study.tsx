@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Copy, dateLabel, useParams } from './common'
 import data from './study.json'
+import { MaintenancePanel } from './Maintenance'
 import './study.css'
 
 const { projects, bars } = data
@@ -583,7 +584,7 @@ const sectionTitles = [
   'Annual Bioconda downloads by time since last observed activity',
   'Issue replies and closures during the first year of follow-up',
   'Availability of resources for repository handover',
-  'README maintenance statements and observed repository activity',
+  'Maintenance commitments and observed repository activity',
   'Project records',
 ]
 export function Study() {
@@ -616,13 +617,12 @@ export function Study() {
           </a>
         ))}
       </nav>
-      <article className="panel study">
-        <h1>Maintenance and handover in 60 Bioconda projects</h1>
-        <p>Public GitHub activity through 22 December 2026 · Exploratory pilot</p>
+      <article className="panel study study-figures">
+        <h1>Maintenance and handover of genomic software</h1>
         <p>
-          We selected 15 genomic command-line projects from each of four groups by time since last
-          commit, balancing download volume within each group. These findings describe this sample
-          only. The <a href="#/usability">command-line checks</a> cover a separate cohort.
+          We linked 1,316 included packages to 1,314 repositories. The analyses below use
+          different subsets depending on publication dates, observable history and the documents
+          available. Activity was measured through 22 December 2026.
         </p>
         {[Publication, Downloads, Replies, Handover, Statements, Records].map((Content, i) => (
           <section key={topics[i]}>
@@ -630,7 +630,16 @@ export function Study() {
               {i < 5 && <span>Figure {i + 1}. </span>}
               {sectionTitles[i]}
             </h2>
-            <Content />
+            <MaintenancePanel index={i} />
+            <details className="sample-detail">
+              <summary>Selected sample: {topics[i].toLowerCase()} in 60 projects</summary>
+              <p>
+                This separate sample includes 15 projects in each of four groups by time since
+                the last commit. It includes projects outside Table S1 and uses different
+                denominators from the full analysis above.
+              </p>
+              <Content />
+            </details>
           </section>
         ))}
       </article>
