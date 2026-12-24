@@ -466,7 +466,17 @@ function Details({ r, full }: { r: Evidence; full: boolean }) {
               {Object.entries(repo.files).map(([k, v]) => (
                 <div key={k}>
                   <dt>{files[k]}</dt>
-                  <dd>{v ?? <Signal value={false} />}</dd>
+                  <dd>
+                    {v ? (
+                      <a
+                        href={`${repo.repository}/${k === 'testsDirectory' ? 'tree' : 'blob'}/${repo.revision}/${encodeURIComponent(v)}`}
+                      >
+                        {v}
+                      </a>
+                    ) : (
+                      <Signal value={false} />
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

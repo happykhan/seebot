@@ -5,6 +5,19 @@ const entries: typeof import('../../src/censusIndex.json') = JSON.parse(
 )
 const summary = JSON.parse(readFileSync('src/censusSummary.json', 'utf8'))
 
+test('Repository files and directories link to the reviewed commit', async ({ page }) => {
+  await page.goto('./#/software/acinetoscope')
+  const root = 'https://github.com/bbeckley-hub/acinetoscope/blob/571a97124f6041a3dda883797168769a4e4b954c'
+  for (const file of ['CITATION.cff', 'CONTRIBUTING.md', 'LICENSE']) {
+    await expect(page.getByRole('link', { name: file, exact: true })).toHaveAttribute('href', `${root}/${file}`)
+  }
+  await expect(page.locator('.result-list').getByText('No match', {exact:true}).first()).toBeVisible()
+  await page.goto('./#/software/10x_bamtofastq')
+  await expect(page.getByRole('link', {name:'test', exact:true})).toHaveAttribute(
+    'href', 'https://github.com/10XGenomics/bamtofastq/tree/5569e27deca4a9ec6e3aeeaa170814e6b0711541/test',
+  )
+})
+
 test('Directory sorts recorded downloads across pages and preserves filters', async ({page,isMobile}) => {
   await page.goto('./#/software?page=2')
   const top = page.locator('.tool-row').first()
