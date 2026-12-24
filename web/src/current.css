@@ -182,8 +182,7 @@
 .current-spread h2 {
   font-size: clamp(22px, 2vw, 28px);
 }
-.current-spread strong,
-.current-index strong {
+.current-spread strong {
   color: var(--text);
 }
 .current-spread .caption {
@@ -218,13 +217,38 @@
 }
 .current-index {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
   margin: 40px 0;
 }
-.current-index > div {
+.current-index h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 18px;
+}
+.current-index > a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+  gap: 6px 16px;
   border-top: 1px solid var(--neutral);
-  padding-top: 18px;
+  padding: 16px 0 20px;
+  font-size: 17px;
+  text-decoration: none;
+}
+.current-index > a span:last-child {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.current-index > a:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+.current-index > a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .current-plot {
   margin: 10px 0;
@@ -608,7 +632,6 @@
 @media (max-width: 600px) {
   .current-index {
     grid-template-columns: 1fr;
-    gap: 10px;
     margin-top: 24px;
   }
   .current-spread {

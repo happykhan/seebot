@@ -230,24 +230,23 @@ export function Overview() {
           <a href="#/usability">Usability and Python study →</a>
         </section>
       </div>
-      <section className="current-index">
-        <div>
-          <h2>Explore the evidence</h2>
-          <p>Each analysis reports the packages, repositories or builds with usable evidence.</p>
-        </div>
-        <div>
-          <a href="#/study?section=3">Issue replies and closures</a>
-          <p>{overview.received.toLocaleString('en-GB')} of {overview.issues.toLocaleString('en-GB')} issues received a qualifying reply within a year.</p>
-        </div>
-        <div>
-          <a href="#/usability?section=11">Python practices</a>
-          <p>Explore test and packaging evidence across 650 Python repositories.</p>
-        </div>
-        <div>
-          <a href="#/guidance">Maintainer checklist</a>
-          <p>Review documentation, handover, packaging and command behaviour.</p>
-        </div>
-      </section>
+      <nav className="current-index" aria-labelledby="explore-evidence">
+        <h2 id="explore-evidence">Explore the evidence</h2>
+        {[
+          ['study', 'Maintenance', 'Follow repository activity, issue replies and handover guidance.'],
+          ['usability', 'Usability', 'See how tools provide help, handle errors and document usage.'],
+          ['explore', 'Compare', 'Compare command responses across tools or focus on Python.'],
+          ['software', 'Directory', 'Find a package, sort by downloads and inspect its records.'],
+          ['methods', 'Methods', 'Check how we selected packages, ran tests and handled missing data.'],
+          ['guidance', 'Checklist', 'Review your tool’s documentation, packaging and command behaviour.'],
+        ].map(([slug, title, description]) => (
+          <a key={slug} href={`#/${slug}`} aria-labelledby={`explore-${slug}`}>
+            <strong id={`explore-${slug}`}>{title}</strong>
+            <span aria-hidden="true">→</span>
+            <span>{description}</span>
+          </a>
+        ))}
+      </nav>
     </div>
   )
 }

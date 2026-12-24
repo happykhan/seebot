@@ -38,6 +38,13 @@ test('December release and download', async ({ page: p }) => {
   await expect(p.locator('main')).not.toContainText('13,184')
   await expect(p.locator('main')).toContainText('447 of 714 repositories')
   await expect(p.locator('main')).toContainText('134 repositories')
+  const index = p.getByRole('navigation', { name: 'Explore the evidence' })
+  const destinations = p.getByRole('navigation', { name: 'Main' }).locator('a:not([aria-current])')
+  await expect(index.getByRole('link')).toHaveCount(6)
+  for (const link of await destinations.all()) {
+    await expect(index.getByRole('link', {name: await link.innerText(), exact: true}))
+      .toHaveAttribute('href', (await link.getAttribute('href'))!)
+  }
   await expect(p.locator('.activity-columns strong')).toHaveText(
     ['68,574', '44,298', '28,373', '21,991', '17,250'],
   )
